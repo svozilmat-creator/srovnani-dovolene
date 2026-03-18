@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoyageAI — Porovnání dovolených</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080A12;--bg2:#0F1120;--bg3:#161926;--bg4:#1D2135;
+  --card:#111420;--card2:#181C2E;
+  --gold:#F0A500;--gold-lt:#FFCC55;--gold-dim:#8A6000;
+  --terra:#E06848;--terra-lt:#F5956E;
+  --sage:#3DB870;--sage-lt:#6DD496;
+  --ink:#EDE8E0;--ink2:#A8A09A;--ink3:#60584F;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.11);
+  --sh:rgba(0,0,0,.6);
+  --safe1:#C84040;--safe2:#D07830;--safe3:#C8B020;--safe4:#3AA860;--safe5:#20A060;
+  --r:20px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 5% 0%,rgba(240,165,0,.07) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 70% at 95% 100%,rgba(224,104,72,.06) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 60% at 50% 50%,rgba(61,184,112,.025) 0%,transparent 70%);
+}
+
+/* ─── HEADER ─── */
+header{
+  padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,10,18,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#FFD980 0%,var(--gold) 40%,var(--terra-lt) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo-sub{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-top:.08rem}
+.header-right{text-align:right;font-size:.7rem;color:var(--ink3);line-height:1.7}
+.header-right b{color:var(--gold);font-weight:600}
+@media(max-width:560px){.header-right{display:none}}
+
+main{max-width:1140px;margin:0 auto;padding:2rem 1.5rem 8rem}
+
+/* ─── INPUT PANEL ─── */
+.input-panel{
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+  border:1px solid var(--border2);border-radius:var(--r);
+  padding:1.8rem 2rem 1.7rem;margin-bottom:2rem;
+  box-shadow:0 8px 48px var(--sh),inset 0 1px 0 rgba(255,255,255,.07);
+  position:relative;overflow:hidden;
+}
+.input-panel::before{
+  content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.13),transparent 70%);pointer-events:none;
+}
+.input-panel::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,104,72,.09),transparent 70%);pointer-events:none;
+}
+.panel-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;
+  margin-bottom:1.4rem;
+  background:linear-gradient(90deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:.01em;
+}
+.form-grid{display:grid;grid-template-columns:1fr 145px 95px 95px auto;gap:.75rem;align-items:end}
+@media(max-width:860px){.form-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:.3rem}
+label{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
+
+select,input[type=number]{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;
+  padding:.58rem .9rem;
+  border:1px solid var(--border2);border-radius:10px;
+  background:rgba(255,255,255,.04);color:var(--ink);
+  outline:none;transition:border-color .2s,background .2s,box-shadow .2s;
+  appearance:none;-webkit-appearance:none;
+}
+select:hover,input:hover{background:rgba(255,255,255,.07)}
+select:focus,input:focus{
+  border-color:var(--gold);background:rgba(240,165,0,.06);
+  box-shadow:0 0 0 3px rgba(240,165,0,.12);
+}
+select option{background:#161926;color:var(--ink)}
+.btn-add{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;
+  padding:.58rem 1.6rem;letter-spacing:.04em;
+  background:linear-gradient(135deg,#FFD060,var(--gold),#D08500);
+  color:#080A12;border:none;border-radius:10px;cursor:pointer;align-self:end;
+  box-shadow:0 4px 20px rgba(240,165,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:all .2s;white-space:nowrap;
+}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(240,165,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-add:active{transform:scale(.96)}
+
+/* ─── SORT / TOOLBAR ─── */
+.toolbar{display:none;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:.6rem}
+.toolbar.vis{display:flex}
+.toolbar-left{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.res-label{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--ink2);font-style:italic}
+.sort-btns{display:flex;gap:.35rem}
+.sort-btn{
+  font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:7px;
+  padding:.25rem .65rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all .18s;
+}
+.sort-btn:hover,.sort-btn.active{color:var(--gold);border-color:rgba(240,165,0,.4);background:rgba(240,165,0,.07)}
+.btn-clear{
+  font-size:.72rem;color:var(--ink3);background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:8px;
+  padding:.28rem .75rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;
+}
+.btn-clear:hover{color:var(--terra);border-color:var(--terra);background:rgba(224,104,72,.07)}
+
+/* ─── GRID ─── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem}
+
+/* ─── CARD ─── */
+.card{
+  background:var(--card);border-radius:var(--r);overflow:hidden;position:relative;
+  animation:up .4s ease both;
+  transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s;
+  box-shadow:0 4px 28px rgba(0,0,0,.5);
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+  border:1px solid var(--border);transition:border-color .3s;z-index:1;
+}
+.card:hover{transform:translateY(-5px)}
+.card:hover::before{border-color:var(--card-accent-color,rgba(240,165,0,.25))}
+.card:hover{box-shadow:0 16px 48px rgba(0,0,0,.65),0 0 0 1px var(--card-accent-color,rgba(240,165,0,.15)),0 0 60px -10px var(--card-accent-color,rgba(240,165,0,.1))}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Card hero – gradient header band */
+.card-hero{
+  height:90px;width:100%;position:relative;overflow:hidden;
+  background:var(--hero-grad,linear-gradient(135deg,#1A1D2E,#252840));
+}
+.card-hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 30%,var(--card) 100%);
+}
+.card-hero-flag{
+  position:absolute;top:50%;right:1.4rem;transform:translateY(-60%);
+  font-size:3.2rem;line-height:1;z-index:2;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));
+  animation:flagFloat 4s ease-in-out infinite;
+}
+@keyframes flagFloat{0%,100%{transform:translateY(-60%)}50%{transform:translateY(-65%)}}
+.card-hero-dest{
+  position:absolute;bottom:0;left:0;right:0;padding:.85rem 1.4rem .6rem;z-index:2;
+}
+.dest-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;
+  line-height:1.1;color:#fff;letter-spacing:-.02em;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.dest-meta{font-size:.7rem;color:rgba(255,255,255,.6);margin-top:.2rem;display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:center}
+
+.ribbon{
+  position:absolute;top:10px;left:1.2rem;z-index:10;
+  background:linear-gradient(135deg,var(--sage),#208A45);color:#fff;
+  font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:.22rem .65rem;border-radius:0 0 7px 7px;
+  box-shadow:0 3px 12px rgba(32,168,96,.5);
+}
+.btn-rm{
+  position:absolute;top:.8rem;right:.8rem;z-index:10;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);
+  cursor:pointer;color:rgba(255,255,255,.5);font-size:.8rem;padding:.28rem .42rem;border-radius:6px;transition:all .18s;
+}
+.btn-rm:hover{color:var(--terra);border-color:var(--terra);background:rgba(224,104,72,.2)}
+
+/* ─── BADGES ─── */
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;padding:.7rem 1.2rem .2rem}
+.badge{
+  font-size:.61rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .58rem;border-radius:20px;border:1px solid;white-space:nowrap;
+}
+.badge-vibe{background:rgba(240,165,0,.1);border-color:rgba(240,165,0,.22);color:var(--gold)}
+.badge-info{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--ink2)}
+.badge-visa{background:rgba(61,184,112,.08);border-color:rgba(61,184,112,.2);color:var(--sage-lt)}
+.badge-visa.warn{background:rgba(240,185,0,.08);border-color:rgba(240,185,0,.2);color:#F0C040}
+.badge-visa.hard{background:rgba(200,64,64,.08);border-color:rgba(200,64,64,.2);color:#E07878}
+.badge-budget{background:rgba(224,104,72,.08);border-color:rgba(224,104,72,.2);color:var(--terra-lt)}
+
+/* ─── SAFETY ─── */
+.safety-row{
+  margin:0 1.2rem .65rem;padding:.55rem .85rem;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;
+  display:flex;align-items:center;gap:.7rem;
+}
+.safety-bar{
+  flex-shrink:0;width:70px;height:6px;
+  background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;
+}
+.safety-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.safety-bar-fill.s1{width:20%;background:var(--safe1)}
+.safety-bar-fill.s2{width:40%;background:linear-gradient(90deg,var(--safe1),var(--safe2))}
+.safety-bar-fill.s3{width:60%;background:linear-gradient(90deg,var(--safe2),var(--safe3))}
+.safety-bar-fill.s4{width:80%;background:linear-gradient(90deg,var(--safe3),var(--safe4))}
+.safety-bar-fill.s5{width:100%;background:linear-gradient(90deg,var(--safe4),var(--safe5))}
+.safety-label{font-size:.74rem;color:var(--ink2);line-height:1.3}
+.safety-label b{font-weight:700;display:block;margin-bottom:.05rem}
+.safety-label span{font-size:.67rem;color:var(--ink3)}
+
+/* ─── BEST MONTHS ─── */
+.months-row{
+  margin:0 1.2rem .65rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+}
+.months-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.month-chip{
+  font-size:.63rem;padding:.15rem .42rem;border-radius:12px;font-weight:600;
+  background:rgba(61,184,112,.12);border:1px solid rgba(61,184,112,.25);color:var(--sage-lt);
+}
+
+/* ─── WEATHER ─── */
+.weather-box{
+  margin:0 1.2rem .65rem;
+  display:flex;align-items:center;gap:.7rem;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;
+  padding:.55rem .85rem;
+}
+.weather-icon{font-size:1.65rem;line-height:1;flex-shrink:0}
+.weather-info{flex:1;min-width:0}
+.weather-month-lbl{font-size:.59rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.12rem}
+.weather-temp{font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.weather-desc{font-size:.74rem;color:var(--ink2);margin-top:.08rem;line-height:1.3}
+
+/* ─── CARD BODY ─── */
+.card-body{padding:0 1.2rem 1.4rem}
+.cost-section-title{font-size:.59rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem;padding-top:.1rem}
+
+/* Cost items with mini-bar */
+.ci{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  padding:.32rem 0;gap:.5rem;
+  border-bottom:1px solid rgba(255,255,255,.035);
+  position:relative;
+}
+.ci:last-of-type{border:none}
+.ci-lbl{color:var(--ink2);display:flex;align-items:center;gap:.32rem;font-size:.81rem}
+.ci-ico{font-size:.85rem;opacity:.8}
+.ci-right{text-align:right}
+.ci-val{font-weight:600;color:var(--ink);font-size:.81rem;white-space:nowrap}
+.ci-eur{font-weight:400;font-size:.68rem;color:var(--ink3)}
+.ci-minibar{height:2px;background:rgba(255,255,255,.07);border-radius:1px;margin-top:.3rem;overflow:hidden}
+.ci-minibar-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--terra),var(--gold));opacity:.7;transition:width .6s ease}
+
+/* ─── PROGRESS BAR ─── */
+.bar-wrap{height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;margin:.55rem 0 .4rem}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--terra),var(--gold));border-radius:2px;transition:width .9s cubic-bezier(.25,.46,.45,.94)}
+
+/* ─── TOTAL ─── */
+.total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem .9rem;
+  background:linear-gradient(135deg,rgba(240,165,0,.08),rgba(224,104,72,.05));
+  border:1px solid rgba(240,165,0,.14);border-radius:12px;
+  margin:.2rem 0 .4rem;
+}
+.total-lbl{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim)}
+.total-val{text-align:right}
+.total-kc{
+  font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;
+  color:var(--gold);line-height:1;letter-spacing:-.02em;
+}
+.total-sub{font-size:.66rem;color:var(--ink3);margin-top:.15rem}
+.ppd{text-align:right;font-size:.68rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+/* ─── LANG TIP ─── */
+.lang-tip{
+  display:flex;align-items:flex-start;gap:.5rem;
+  font-size:.76rem;color:var(--ink2);line-height:1.45;
+  padding:.5rem .75rem;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:9px;
+  margin-bottom:.75rem;
+}
+.lang-tip-ico{flex-shrink:0;font-size:1rem;margin-top:.05rem}
+
+/* ─── COMMENT ─── */
+.comment{
+  padding:.75rem .9rem;
+  background:rgba(255,255,255,.025);border-radius:10px;
+  font-size:.81rem;line-height:1.65;color:var(--ink2);
+  border-left:3px solid var(--sage);
+  margin-bottom:.75rem;
+}
+.comment-lbl{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-lt);margin-bottom:.28rem}
+
+/* ─── PILLS ─── */
+.pills{display:flex;flex-wrap:wrap;gap:.26rem;margin-bottom:.75rem}
+.pill{
+  font-size:.69rem;padding:.18rem .5rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:20px;color:var(--ink2);transition:all .15s;cursor:default;
+}
+.pill:hover{background:rgba(240,165,0,.1);border-color:rgba(240,165,0,.3);color:var(--gold-lt)}
+
+/* ─── MUST SEE ─── */
+.must-see{border-top:1px solid var(--border);padding-top:.85rem}
+.must-see-toggle{
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  padding:.1rem 0 .5rem;user-select:none;
+}
+.must-see-title{font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-lt);display:flex;align-items:center;gap:.4rem}
+.must-see-chevron{font-size:.7rem;color:var(--ink3);transition:transform .25s}
+.must-see-chevron.open{transform:rotate(180deg)}
+.must-see-body{overflow:hidden;transition:max-height .35s ease,opacity .3s ease;max-height:0;opacity:0}
+.must-see-body.open{max-height:1800px;opacity:1}
+.must-see-list{list-style:none;display:flex;flex-direction:column;gap:.28rem;padding-bottom:.2rem}
+.must-see-list li{
+  font-size:.8rem;line-height:1.5;display:flex;gap:.5rem;align-items:flex-start;
+  color:var(--ink2);padding:.28rem .4rem;border-radius:7px;transition:background .15s;
+  counter-increment:ms-counter;
+}
+.must-see-list li:hover{background:rgba(255,255,255,.04)}
+.ms-num{
+  flex-shrink:0;width:16px;height:16px;border-radius:4px;
+  background:rgba(224,104,72,.18);border:1px solid rgba(224,104,72,.25);
+  font-size:.6rem;font-weight:800;color:var(--terra-lt);
+  display:flex;align-items:center;justify-content:center;margin-top:.15rem;
+}
+
+/* ─── EMPTY ─── */
+.empty-state{text-align:center;padding:5rem 2rem;color:var(--ink3)}
+.empty-state .ei{font-size:4rem;margin-bottom:1.2rem;opacity:.5;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.empty-state h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--ink2);margin-bottom:.5rem}
+.empty-state p{font-size:.85rem;color:var(--ink3);max-width:340px;margin:0 auto}
+
+/* ─── COMPARISON TABLE ─── */
+.cmp-section{display:none;margin-top:2.8rem}
+.cmp-section.vis{display:block}
+.cmp-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:1rem;color:var(--ink2);font-style:italic;letter-spacing:.01em}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);box-shadow:0 4px 32px var(--sh)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.76rem}
+thead th{
+  background:var(--bg3);padding:.65rem .9rem;text-align:left;
+  font-size:.6rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink3);border-bottom:1px solid var(--border);
+}
+tbody td{padding:.55rem .9rem;border-bottom:1px solid rgba(255,255,255,.035);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border:none}
+tbody tr:hover td{background:rgba(255,255,255,.03);color:var(--ink)}
+.cheapest-badge{
+  font-size:.56rem;background:rgba(61,184,112,.14);color:var(--sage-lt);
+  border:1px solid rgba(61,184,112,.28);
+  padding:.1rem .42rem;border-radius:4px;margin-left:.4rem;vertical-align:middle;font-weight:700;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Voyage<em style="font-style:italic;-webkit-text-fill-color:var(--terra-lt)">AI</em></div>
+    <div class="logo-sub">Porovnání dovolených · 60+ destinací</div>
+  </div>
+  <div class="header-right">
+    Orientační ceny z ČR · <b>kurz 25,3 Kč/€</b><br>
+    letenky · ubytování · jídlo · služby
+  </div>
+</header>
+
+<main>
+  <div class="input-panel">
+    <div class="panel-title">✦ Přidat destinaci</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Destinace</label>
+        <select id="selDest"><option value="">— vyberte zemi —</option></select>
+      </div>
+      <div class="field">
+        <label>Měsíc cesty</label>
+        <select id="selMonth">
+          <option value="0">leden</option><option value="1">únor</option>
+          <option value="2">březen</option><option value="3">duben</option>
+          <option value="4" selected>květen</option><option value="5">červen</option>
+          <option value="6">červenec</option><option value="7">srpen</option>
+          <option value="8">září</option><option value="9">říjen</option>
+          <option value="10">listopad</option><option value="11">prosinec</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Počet nocí</label>
+        <input type="number" id="inDays" min="1" max="90" value="7">
+      </div>
+      <div class="field">
+        <label>Osob</label>
+        <select id="selPersons">
+          <option value="1">1 osoba</option>
+          <option value="2" selected>2 osoby</option>
+          <option value="3">3 osoby</option>
+          <option value="4">4 osoby</option>
+          <option value="5">5 osob</option>
+          <option value="6">6 osob</option>
+        </select>
+      </div>
+      <button class="btn-add" onclick="addCard()">＋ Přidat</button>
+    </div>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <div class="res-label" id="resLabel"></div>
+      <div class="sort-btns">
+        <button class="sort-btn active" data-sort="added"    onclick="setSort('added')">Přidáno</button>
+        <button class="sort-btn"        data-sort="price"    onclick="setSort('price')">Cena ↑</button>
+        <button class="sort-btn"        data-sort="price_d"  onclick="setSort('price_d')">Cena ↓</button>
+        <button class="sort-btn"        data-sort="safety"   onclick="setSort('safety')">Bezpečnost</button>
+        <button class="sort-btn"        data-sort="name"     onclick="setSort('name')">A–Z</button>
+        <button class="sort-btn"        data-sort="flight"   onclick="setSort('flight')">Let ↑</button>
+      </div>
+    </div>
+    <button class="btn-clear" onclick="clearAll()">× Vymazat vše</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty-state" id="emptyEl">
+    <div class="ei">🌍</div>
+    <h3>Přidejte první destinaci</h3>
+    <p style="font-size:.88rem">Vyberte zemi, měsíc, počet nocí a osob — srovnáme vše za vás.</p>
+  </div>
+
+  <div class="cmp-section" id="cmpSection">
+    <div class="cmp-title">Srovnávací přehled</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Destinace</th><th>Noci</th><th>Osob</th><th>Měsíc</th>
+            <th>Letenky</th><th>Ubytování</th><th>Jídlo&amp;pití</th><th>Služby</th><th>Celkem</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+const MONTHS = ["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+
+const DB = {
+
+// ════════════════════════ EVROPA ════════════════════════
+
+"Španělsko":{flag:"🇪🇸",flight_pp:120,hotel_night:90,food_pp:35,services_pp:25,color:"#F4A261",vibe:"Slunečná",
+  comment:"Španělsko okouzlí stovkami kilometrů pláží, živou flamenco kulturou a skvělým jídlem. Nejlepší čas je květen–červen nebo září. Tapas, sangría a siesta jsou součástí života.",
+  act:["La Sagrada Família","tapas & sangría","pláže Costa Brava","flamenco show","Alhambra Granada"],
+  must_see:[
+    "🏛️ Sagrada Família – nedostavěná bazilika Gaudího v Barceloně, rezervuj vstupenky předem online",
+    "🏰 Alhambra v Granadě – maurský palácový komplex s nádvořím lvů, lístky mizí týdny dopředu",
+    "🌊 Pláže Costa Brava nebo Costa Dorada – průzračné Středomoří s malebnými rybářskými vesnicemi",
+    "🎭 Flamenco show v Seville nebo Madridu – autentické vystoupení v malém tablaou, ne v turistické restauraci",
+    "🍷 Ochutnávka vína v La Rioja – projížďka vinařstvími s degustací přímo ve sklípku",
+    "🏙️ Barrio Gótico v Barceloně – gotická čtvrť s úzkými uličkami, starobylými kostely a skrytými náměstíčky",
+    "🌅 Západ slunce z Cap de Formentor na Mallorce – jeden z nejkrásnějších výhledů v celém Španělsku",
+    "🐂 Průvod nebo slavnost San Fermín v Pamploně (červenec) – pokud tě nezajímá běh s býky, stačí atmosféra",
+    "🥘 Paella Valenciana přímo ve Valencii – opravdová paella s králíkem a fazolemi, ne turistická verze",
+    "⛷️ Sierra Nevada nebo Pyreneje – lyžování s výhledem na Středomoří, unikátní kombinace"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"10 °C",desc:"Chladné, deštivé, vhodné pro města"},
+    {icon:"🌤️",temp:"12 °C",desc:"Mírné, slunečno s přeháňkami"},
+    {icon:"🌤️",temp:"15 °C",desc:"Příjemné jarní počasí"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé a slunečné, málo turistů"},
+    {icon:"☀️",temp:"23 °C",desc:"Ideální – teplé moře, bez davu"},
+    {icon:"☀️",temp:"28 °C",desc:"Horké, pláže plné turistů"},
+    {icon:"🔆",temp:"33 °C",desc:"Velmi horko, hlučné letoviska"},
+    {icon:"🔆",temp:"33 °C",desc:"Vrchol sezóny, horko a davy"},
+    {icon:"☀️",temp:"27 °C",desc:"Příjemné teplo, méně turistů"},
+    {icon:"🌤️",temp:"21 °C",desc:"Teplé, ideální pro výlety"},
+    {icon:"🌦️",temp:"15 °C",desc:"Mírné, deštivější"},
+    {icon:"🌦️",temp:"11 °C",desc:"Chladné, klidná města"}
+  ]},
+
+"Itálie":{flag:"🇮🇹",flight_pp:130,hotel_night:110,food_pp:40,services_pp:30,color:"#E76F51",vibe:"Romantická",
+  comment:"Itálie je zemí gastronomie, umění a nezapomenutelné architektury. Řím, Florencie, Benátky – každé město má svůj charakter. Ideální jaro nebo podzim, léto bývá přeplněné.",
+  act:["Koloseum & Forum Romanum","gondola Benátky","pizza Neapol","Uffizi Florencie","jezero Como"],
+  must_see:[
+    "🏛️ Koloseum a Forum Romanum v Římě – rezervuj vstupenku online, obejdi frontu a jdi časně ráno",
+    "🛶 Gondola nebo traghetto v Benátkách – traghetto stojí zlomek ceny gondoly a překoná tě přes Velký kanál",
+    "🍕 Pravá neapolská pizza v Di Matteo nebo Sorbillo – tlustší okraj, San Marzano rajčata, mozzarella di bufala",
+    "🌅 Západ slunce z Piazzale Michelangelo ve Florencii – nejlepší panorama celého města zdarma",
+    "🎨 Galleria degli Uffizi – Botticelliho Zrození Venuše a stovky dalších renesančních mistrů, rezervace nutná",
+    "🏔️ Výlet na Vesuv a do Pompejí – procházka vymřelým antickým městem s dokonale zachovalými ulicemi",
+    "🏖️ Cinque Terre – pět barevných vesniček na skalnatém pobřeží Ligurie, pěšky mezi nimi za 4–5 hodin",
+    "🍷 Chianti vinařství v Toskánsku – cyklovýlet nebo pronájem auta mezi vinicemi a středověkými hrady",
+    "🚠 Lanovka na Capri a výhled z Monte Solaro – ostrov nad Neapolí s azurovými jeskyněmi",
+    "🍦 Gelato z opravdové gelaterie – hledej kufry s poklopem a nepodbarvené zmrzliny"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"7 °C",desc:"Chladné, deštivé, málo turistů"},
+    {icon:"🌤️",temp:"9 °C",desc:"Mírné, přechodné počasí"},
+    {icon:"🌤️",temp:"13 °C",desc:"Probouzející se jaro"},
+    {icon:"☀️",temp:"18 °C",desc:"Příjemné teplo, kvetoucí příroda"},
+    {icon:"☀️",temp:"23 °C",desc:"Ideální – teplé a slunečné"},
+    {icon:"☀️",temp:"28 °C",desc:"Horko, turistická sezóna naplno"},
+    {icon:"🔆",temp:"32 °C",desc:"Velmi horko, města dusná"},
+    {icon:"🔆",temp:"31 °C",desc:"Horko, pláže přeplněné"},
+    {icon:"☀️",temp:"26 °C",desc:"Zlatý podzim, méně turistů"},
+    {icon:"🌤️",temp:"19 °C",desc:"Příjemné, barevné listy"},
+    {icon:"🌦️",temp:"13 °C",desc:"Deštivé, klidnější"},
+    {icon:"🌨️",temp:"8 °C",desc:"Chladné, Alpy zasněžené"}
+  ]},
+
+"Řecko":{flag:"🇬🇷",flight_pp:140,hotel_night:85,food_pp:30,services_pp:25,color:"#2196F3",vibe:"Středomořská",
+  comment:"Řecko je synonymem azurového moře, bílých vesnic a antických ruin. Santorini a Mykonos jsou ikonické, Rhodos nebo Kréta nabídnou méně turistů a stejně krásné pláže.",
+  act:["západ slunce Santorini","Akropolis Athény","plachtění ostrovy","mořské plody","starověká Olympie"],
+  must_see:[
+    "🏛️ Akropolis při svítání – doraz první hodinu po otevření, světlo je nádherné a turistů minimum",
+    "🌅 Západ slunce v Oia na Santorini – přijď hodinu před západem, obsaď místo a čekej – stojí to za to",
+    "⛵ Plachtění mezi Kykladami – pronájem plachetnice nebo katamaránu na týden je nezapomenutelný zážitek",
+    "🏺 Muzeum Akropole v Athénách – moderní budova s doslova průzračnou podlahou nad vykopávkami",
+    "🐙 Čerstvé chobotnice na drátěném plůtku u přístavu – typický řecký obraz a delikatesa",
+    "🏊 Navagio Beach (Zátokou vraku) na Zakynthosu – přístup jen lodí, tyrkysová voda a vrak v písku",
+    "🦉 Starověká Olympie – rodiště olympijských her, projdi tunelem do stadionu, kde závodili atleti před 2700 lety",
+    "🧀 Ochutnávka místní kuchyně – spanakopita, moussaka, souvlaki a nevynechej loukoumádes (medové koblihy)",
+    "🚢 Výlet na vulkanický ostrov Nea Kameni v Santorini – výstup do kráteru a koupel v teplé vulkanické vodě",
+    "🌿 Meteora – byzantské kláštery na skalních útvarech, výhled jako z jiného světa"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"10 °C",desc:"Chladné, deštivé"},
+    {icon:"🌦️",temp:"11 °C",desc:"Mírné, nestabilní"},
+    {icon:"🌤️",temp:"14 °C",desc:"Jarní probuzení"},
+    {icon:"☀️",temp:"19 °C",desc:"Příjemné, málo turistů"},
+    {icon:"☀️",temp:"24 °C",desc:"Ideální, teplé moře"},
+    {icon:"☀️",temp:"29 °C",desc:"Horko, sezóna začíná"},
+    {icon:"🔆",temp:"33 °C",desc:"Vedro, přeplněné ostrovy"},
+    {icon:"🔆",temp:"33 °C",desc:"Vrchol sezóny"},
+    {icon:"☀️",temp:"28 °C",desc:"Skvělé, moře teplé"},
+    {icon:"🌤️",temp:"22 °C",desc:"Příjemné podzimní teplo"},
+    {icon:"🌦️",temp:"16 °C",desc:"Deštivější, turistů méně"},
+    {icon:"🌦️",temp:"12 °C",desc:"Chladné, klidné"}
+  ]},
+
+"Chorvatsko":{flag:"🇭🇷",flight_pp:80,hotel_night:95,food_pp:35,services_pp:25,color:"#26A69A",vibe:"Přímořská",
+  comment:"Chorvatsko je oblíbená destinace Čechů – dostupné autem, nádherné Jadranské moře. Dubrovník, Split a Plitvická jezera jsou absolutní povinnost.",
+  act:["hradby Dubrovníku","Plitvická jezera","ostrovy Brač & Hvar","šnorchlování","seafood Split"],
+  must_see:[
+    "🏰 Hradby Dubrovníku – chůze po celém obvodu hradeb, výhled na město i moře, jdi brzo ráno",
+    "💧 Plitvická jezera – projdi celý okruh (12 km), vodopády jsou nejkrásnější z dolní trasy",
+    "⛵ Pronájem lodi nebo kajaku na ostrovech Brač, Hvar, Korčula – objevuj skryté zátoky sám",
+    "🌊 Zlatni Rat (Zlatý roh) na Brači – ikonická oblázková pláž, která mění tvar podle proudu",
+    "🏙️ Diokleciánův palác ve Splitu – lidé žijí přímo uvnitř starobylého římského paláce",
+    "🦑 Večeře u moře v Trogiru nebo Stonu – ústřice ze Stonského zálivu jsou nejlepší v Jaderském moři",
+    "🚤 Výlet na Modrá jeskyně na ostrůvku Biševo – světelný efekt v jeskyni je nezapomenutelný",
+    "🏔️ Paklenica národní park – skalní lezení nebo pěší turistika v kaňonech nad Adriatikem",
+    "🍷 Prstac nebo Dingač – chorvatská vína z polostrova Pelješac, ochutnej přímo ve vinařství",
+    "🌆 Západ slunce z pevnosti Klis nad Splitem – výhled na celé pobřeží, filmové lokace Hry o trůny"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"8 °C",desc:"Chladné, deštivé"},
+    {icon:"🌤️",temp:"10 °C",desc:"Mírné, přechodné"},
+    {icon:"🌤️",temp:"13 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé, vhodné pro výlety"},
+    {icon:"☀️",temp:"23 °C",desc:"Skvělé, moře se prohřívá"},
+    {icon:"☀️",temp:"27 °C",desc:"Horko, davy turistů"},
+    {icon:"🔆",temp:"31 °C",desc:"Vrchol sezóny, přeplněno"},
+    {icon:"🔆",temp:"30 °C",desc:"Horko, davy"},
+    {icon:"☀️",temp:"25 °C",desc:"Ideální konec léta"},
+    {icon:"🌤️",temp:"19 °C",desc:"Příjemný podzim"},
+    {icon:"🌦️",temp:"13 °C",desc:"Deštivé"},
+    {icon:"🌨️",temp:"8 °C",desc:"Chladné, uzavřená letoviska"}
+  ]},
+
+"Francie":{flag:"🇫🇷",flight_pp:150,hotel_night:130,food_pp:45,services_pp:40,color:"#AB47BC",vibe:"Elegantní",
+  comment:"Francie nabídne vše – Paříž pro kulturu, Provence pro klid, Côte d'Azur pro luxus. Francouzská gastronomie a víno jsou světovou třídou.",
+  act:["Eiffelova věž","Louvre","levandulová Provence","Cannes & Riviera","vinařství Bordeaux"],
+  must_see:[
+    "🗼 Eiffelova věž při setmění – LED světelná show každou hodinu, pohled od Trocadéra je nejkrásnější",
+    "🎨 Louvre – Mona Lisa je malá, ale sál Denon obsahuje stovky jiných skvostů, přijď v úterý ráno",
+    "🥐 Ranní croissant v místní boulangerie – pravý máslový croissant s café au lait je povinný rituál",
+    "🏰 Zámek Versailles – zahrady jsou zdarma, palác vyžaduje vstupenku, jdi ve středu (méně turistů)",
+    "🍷 Saint-Émilion nebo Médoc – ochutnávka Bordeaux přímo ve sklípku châteaux, ideálně na kole",
+    "🏔️ Chamonix a výhled z Aiguille du Midi – lanovka do 3 842 m, výhled na Mont Blanc a Alpy",
+    "🌻 Levandulová pole v Provence (červen–červenec) – Plateau de Valensole nebo Sault, ranní světlo je magické",
+    "🎭 Katedrála Notre-Dame po rekonstrukci – znovuotevřená v prosinci 2024 po požáru",
+    "🦞 Bouillabaisse v Marseille – pravý rybí guláš s rouille a croutons, původní recept chrání asociace rybářů",
+    "🛤️ Sainte-Chapelle v Paříži – gotická kaple s nejkrásnějšími vitrážemi na světě, turistů méně než v Notre-Dame"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"5 °C",desc:"Chladné, deštivé Paříž"},
+    {icon:"🌤️",temp:"7 °C",desc:"Mírné, nestabilní"},
+    {icon:"🌤️",temp:"11 °C",desc:"Jarní, kvetoucí parky"},
+    {icon:"☀️",temp:"16 °C",desc:"Příjemné, málo dešťů"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé, ideální pro města"},
+    {icon:"☀️",temp:"24 °C",desc:"Horké na jihu, Paříž příjemná"},
+    {icon:"🔆",temp:"27 °C",desc:"Léto, Riviera přeplněná"},
+    {icon:"🔆",temp:"27 °C",desc:"Vrchol léta"},
+    {icon:"☀️",temp:"22 °C",desc:"Zlatý podzim, víno sklizeň"},
+    {icon:"🌤️",temp:"16 °C",desc:"Příjemné, barevná příroda"},
+    {icon:"🌦️",temp:"10 °C",desc:"Deštivé, klidnější"},
+    {icon:"🌦️",temp:"6 °C",desc:"Chladné, Vánoce v Paříži"}
+  ]},
+
+"Portugalsko":{flag:"🇵🇹",flight_pp:150,hotel_night:95,food_pp:30,services_pp:30,color:"#66BB6A",vibe:"Klidná",
+  comment:"Portugalsko bývá označováno za nejpříjemnější zemi Evropy. Lisabon s tramvajemi, Porto s portským vínem a Algarve s útesy – vše za rozumné peníze.",
+  act:["tramvaj č.28 Lisabon","portské víno Porto","útesy Algarve","surf Nazaré","Sintra zámky"],
+  must_see:[
+    "🚋 Tramvaj č. 28 v Lisabonu – projet celou trasu Alfamou, ale nastup na začátku nebo jdi pěšky",
+    "🏰 Sintra – zámek Pena s barevnými věžemi ve mlze, doporučujeme jít za deštivého rána pro atmosféru",
+    "🍷 Degustace portského v Porto – lodní sklepy Vila Nova de Gaia, Taylor\'s nebo Ramos Pinto nabídnou tour",
+    "🌊 Praia da Marinha v Algarve – jeskynní oblouky a tyrkysová voda, přístup po schodech dolů ze skály",
+    "🎵 Fado v lisabonském Bairro Alto – autentická fado restaurace s živou hudbou, booking nutný",
+    "🏄 Surf u Nazaré nebo Peniche – Nazaré má největší vlny světa (říjen–únor), Peniche je pro surfaře",
+    "🐟 Bacalhau (treska) v podomácku vařené restauraci – 365 receptů, zkus bacalhau à Brás s vejci a bramborami",
+    "🌉 Most Dom Luís I. v Portu při setmění – výhled z horního patra mostu na osvětlené lodní sklepy",
+    "🏛️ Mosteiro dos Jerónimos v Belému – nejkrásnější manuelinská gotika v Evropě, vstup zdarma v neděli",
+    "🥐 Pastel de Nata přímo z pece v Pastéis de Belém – originální recept z roku 1837, jez teplé s cukrem"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"12 °C",desc:"Mírné, občasný déšť"},
+    {icon:"🌤️",temp:"13 °C",desc:"Příjemné, nestabilní"},
+    {icon:"🌤️",temp:"16 °C",desc:"Jarní, krásné pro hiking"},
+    {icon:"☀️",temp:"19 °C",desc:"Příjemné teplo"},
+    {icon:"☀️",temp:"22 °C",desc:"Ideální, slunno"},
+    {icon:"☀️",temp:"26 °C",desc:"Teplé, pláže ideální"},
+    {icon:"🔆",temp:"29 °C",desc:"Horko, sezóna vrcholí"},
+    {icon:"🔆",temp:"29 °C",desc:"Vrchol léta, davy"},
+    {icon:"☀️",temp:"26 °C",desc:"Skvělý září, méně turistů"},
+    {icon:"🌤️",temp:"21 °C",desc:"Příjemné podzimní teplo"},
+    {icon:"🌦️",temp:"16 °C",desc:"Deštivější"},
+    {icon:"🌦️",temp:"13 °C",desc:"Mírné Vánoce"}
+  ]},
+
+"Rakousko":{flag:"🇦🇹",flight_pp:60,hotel_night:100,food_pp:38,services_pp:27,color:"#EF5350",vibe:"Kulturní",
+  comment:"Vídeň nabídne světovou operu a muzea, Halstatt pohádkový alpský klid. Dostanete se autem z ČR – letenky nepotřebujete.",
+  act:["Vídeňská opera","muzea Vídeň","Halstatt","Schönbrunn","alpská turistika"],
+  must_see:[
+    "🎭 Vídeňská státní opera – lístky od 3 € (stání) nebo vstupenky na generální zkoušky, dress code povinný",
+    "🏰 Schönbrunn – projdi zahrady zdarma, vylez na Gloriette pro panorama Vídně",
+    "🏘️ Halstatt – nejfotografovanější vesnice světa, přijď před 8. ráno nebo po 17. pro klidnou atmosféru",
+    "🎨 Klimt v Muzeu Belvedere – Polibek je o kus menší než si myslíš, ale zlatá technika ohromí",
+    "🍰 Sachertorte přímo v Café Sacher – originální recept ve vídeňské kavárně, ke kávě dle vídeňské tradice",
+    "🚂 Výlet vlakem na Semmering – první horská železnice světa (UNESCO), výhled na Alpy",
+    "🎶 Mozarteum nebo Festspiele v Salcburku – město Mozarta s pevností Hohensalzburg a historickým centrem",
+    "⛷️ Skipass Arlberg nebo Kitzbühel – jedno z nejlepších lyžařských středisek v Alpách",
+    "🏔️ Grossglockner vysokohorská silnice – průjezd nejvyšší silnicí Rakouska s výhledem na ledovec",
+    "🎠 Prater a Riesenrad – velké kolo z roku 1897, výhled na Vídeň a bezplatný vstup do parku"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-2 °C",desc:"Zima, sníh v Alpách, lyžování"},
+    {icon:"❄️",temp:"0 °C",desc:"Zima, možný sníh ve Vídni"},
+    {icon:"🌤️",temp:"6 °C",desc:"Chladné jaro"},
+    {icon:"🌤️",temp:"12 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"17 °C",desc:"Teplé, kvetoucí louky"},
+    {icon:"☀️",temp:"21 °C",desc:"Příjemné léto"},
+    {icon:"☀️",temp:"24 °C",desc:"Léto, jezera ideální"},
+    {icon:"☀️",temp:"23 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"18 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"12 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"5 °C",desc:"Deštivé, šedivé"},
+    {icon:"❄️",temp:"1 °C",desc:"Vánoční trhy, romantika"}
+  ]},
+
+"Švýcarsko":{flag:"🇨🇭",flight_pp:130,hotel_night:180,food_pp:70,services_pp:40,color:"#FF7043",vibe:"Luxusní",
+  comment:"Švýcarsko je jednou z nejdražších destinací světa, ale nabídne nepopsatelnou krásu Alp a dokonalou infrastrukturu. Vlaky jezdí přesně na minutu.",
+  act:["Jungfraujoch","Ženevské jezero","Zermatt & Matterhorn","fondue & raclette","Lucernské jezero"],
+  must_see:[
+    "🚂 Glacier Express nebo Bernina Express – panoramatický vlak přes Alpy, rezervace nutná, výhled neuvěřitelný",
+    "⛰️ Jungfraujoch (3 454 m) – výlet vlakem na střechu Evropy, výhled na ledovec Aletsch",
+    "🦁 Matterhorn z Zermattu – výhled na ikonický štít, pěšky na Schwarzsee nebo lanovkou",
+    "🧀 Fondue nebo raclette v alpské chatě – originální prostředí s dřevěnými trámy a ohňem",
+    "🛶 Plavba po Lucernském jezeře – parníkem kolem Mt. Pilatus nebo Rigi, výstup lanovkou nahoru",
+    "🏙️ Staré město Bernu (UNESCO) – arkády, středověké fontány a výhled z věže na Alpy",
+    "🍫 Čokoládová tour v Broc nebo Vevey – továrna Cailler, nejstarší čokoládovna Švýcarska",
+    "🌊 Koupání v Rýně v Basileji – místní plavou proudem s voděodolným vakem na oblečení",
+    "🎿 Verbier nebo Davos – světová lyžařská střediska se skvělou aprés-ski scénou",
+    "⌚ Prohlídka hodinářské dílny v Ženevě nebo La Chaux-de-Fonds – UNESCO město hodinářů"
+  ],
+  weather:[
+    {icon:"⛷️",temp:"-5 °C",desc:"Lyžování v plném proudu"},
+    {icon:"⛷️",temp:"-3 °C",desc:"Sníh, skvělé sjezdovky"},
+    {icon:"🌤️",temp:"3 °C",desc:"Jarní oblevování"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jarní, alpské louky kvetou"},
+    {icon:"☀️",temp:"14 °C",desc:"Teplé, turistika"},
+    {icon:"☀️",temp:"18 °C",desc:"Skvělé pro hiking"},
+    {icon:"☀️",temp:"21 °C",desc:"Léto v Alpách"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé léto, koupání v jezerech"},
+    {icon:"🌤️",temp:"15 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"9 °C",desc:"Chladnoucí, barevné listy"},
+    {icon:"🌨️",temp:"3 °C",desc:"Sníh ve vyšších polohách"},
+    {icon:"❄️",temp:"-2 °C",desc:"Zima, lyžování začíná"}
+  ]},
+
+"Norsko":{flag:"🇳🇴",flight_pp:160,hotel_night:150,food_pp:55,services_pp:45,color:"#42A5F5",vibe:"Dobrodružná",
+  comment:"Norsko ohromí fjordy, polárními záříemi v zimě a půlnočním sluncem v létě. Drahá destinace, ale zážitky jsou ojedinělé. Bergen je skvělou základnou.",
+  act:["fjordy Geirangerfjord","polární záře","Bergen rybí trh","Trolltunga trek","kajak ve fjordech"],
+  must_see:[
+    "⛵ Norské fjordy – plavba z Bergenu do Flåmu (Nærøyfjord, UNESCO) nebo Sognefjordu",
+    "🌌 Polární záře v Tromsø nebo Lofotách (září–březen) – doporučujeme organizovaný tour mimo světelné znečištění",
+    "🚂 Flamsbana – nejkrásnější horská železnice světa z Myrdalu do Flåmu, 20 km štěrbin a vodopádů",
+    "🐋 Velrybí safari z Andenes nebo Tromsø – keporkaci a vorvaně, sezóna říjen–leden",
+    "🏔️ Trolltunga trek – 22 km tam a zpět, výhled z útsu nad fjordem, fyzicky náročné, start brzo ráno",
+    "🌅 Půlnoční slunce nad Lofoty (červen–červenec) – fotit ve 2 v noci za zlatého světla",
+    "🏘️ Bryggen v Bergenu (UNESCO) – barevné dřevěné hansovní domy u přístavu, večer méně turistů",
+    "🦐 Čerstvé krevety přímo z lodě na nábřeží Bergenu – nejlevnější a nejlepší mořské plody v Norsku",
+    "🎿 Geilo nebo Hemsedal – norská lyžařská střediska s výbornou stopovanou a norskou atmosférou",
+    "🪓 Muzeum Vikingských lodí v Oslu – originální dřevěné vikingské lodi z 9. století v perfektním stavu"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-3 °C",desc:"Polární záře, sníh, tma"},
+    {icon:"❄️",temp:"-2 °C",desc:"Polární záře, zimní krajina"},
+    {icon:"🌦️",temp:"2 °C",desc:"Chladné, déšť a sníh"},
+    {icon:"🌤️",temp:"7 °C",desc:"Jaro přichází, delší dny"},
+    {icon:"🌤️",temp:"12 °C",desc:"Příjemné, příroda se probouzí"},
+    {icon:"☀️",temp:"17 °C",desc:"Půlnoční slunce, fjordy"},
+    {icon:"☀️",temp:"20 °C",desc:"Nejlepší čas, slunce nonstop"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé léto, turistika"},
+    {icon:"🌤️",temp:"13 °C",desc:"Podzim, barevné listy"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé, šeří se"},
+    {icon:"🌨️",temp:"2 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-1 °C",desc:"Polární záře sezóna začíná"}
+  ]},
+
+"Island":{flag:"🇮🇸",flight_pp:200,hotel_night:140,food_pp:60,services_pp:30,color:"#26C6DA",vibe:"Epická",
+  comment:"Island je planeta sama pro sebe – gejzíry, vodopády, lávová pole a polární záře nebo půlnoční slunce. Vyžaduje pronájem auta a pečlivé plánování.",
+  act:["polární záře","Zlatý okruh (Geysir, Gullfoss)","Modrá laguna","ledovcová jezera Jökulsárlón","velrybí safari"],
+  must_see:[
+    "🌌 Polární záře – jeď mimo Reykjavík, nejlépe k jezeru Þingvallavatn, výstraha aurora borealis app",
+    "💧 Zlatý okruh za jeden den – Þingvellir (trhání tektonických desek), Geysir (erupty každých 5–10 min) a Gullfoss",
+    "🛁 Modrá laguna nebo Sky Laguna – geotermální bazény s minerální vodou, Sky Laguna levnější a méně turistů",
+    "🚗 Ring Road (Route 1) – objet celý ostrov autem za 7–10 dní, každý den jiná krajina",
+    "🌊 Jökulsárlón – laguna s plovoucími ledovci, vedle ní Diamond Beach s ledovci na černém písku",
+    "🐦 Papuchálci na Látrabjarg (červen–srpen) – největší ptačí útes Evropy, papuchálci fotit zblízka",
+    "🏊 Plavání v horkých pramenech v divočině – Landmannalaugar, Reykjadalur nebo Hrunalaug",
+    "🌋 Výstup na sopku Snæfellsjökull – místo Verneovy Cesty do středu Země, výhled na poloostrov",
+    "🎣 Rybolov na lososu v řece – Island je ráj pro rybáře, přidej se k organizovanému tour",
+    "🐳 Velrybí safari z Húsavíku – nejlepší místo pro pozorování velryb v Evropě"
+  ],
+  weather:[
+    {icon:"🌌",temp:"-1 °C",desc:"Polární záře, sníh, vichry"},
+    {icon:"🌌",temp:"0 °C",desc:"Polární záře, divoké počasí"},
+    {icon:"🌨️",temp:"1 °C",desc:"Nestabilní, možná záře"},
+    {icon:"🌦️",temp:"4 °C",desc:"Chladné, delší dny"},
+    {icon:"🌤️",temp:"8 °C",desc:"Jaro, vichry mírnější"},
+    {icon:"☀️",temp:"12 °C",desc:"Půlnoční slunce"},
+    {icon:"☀️",temp:"13 °C",desc:"Nejlepší čas – krátká noc"},
+    {icon:"☀️",temp:"13 °C",desc:"Teplé islandské léto"},
+    {icon:"🌤️",temp:"9 °C",desc:"Podzim, první záře"},
+    {icon:"🌦️",temp:"5 °C",desc:"Nestabilní, záře možná"},
+    {icon:"🌌",temp:"2 °C",desc:"Polární záře sezóna"},
+    {icon:"🌌",temp:"0 °C",desc:"Temno a záře – mystická atmosféra"}
+  ]},
+
+"Maďarsko":{flag:"🇭🇺",flight_pp:50,hotel_night:60,food_pp:22,services_pp:13,color:"#FFA726",vibe:"Dostupná",
+  comment:"Budapešť je jedním z nejhezčích měst Evropy a přitom výrazně levnější než západ. Termální lázně, parlament nad Dunajem a živá noční scéna. Autem jen 3 hodiny z Brna.",
+  act:["lázně Széchenyi","parlament & Dunaj","Ruin bary","hrad Buda","tokajské víno"],
+  must_see:[
+    "♨️ Lázně Széchenyi – největší termální komplex v Evropě, žluté barvy, venkovní bazény i v zimě",
+    "🏰 Hrad Buda a Rybářský bašta – výhled na Parlament a Dunaj, nejkrásnější za soumraku",
+    "🌉 Řetězový most v noci – přechod pěšky, nejkrásnější osvětlení v centru",
+    "🎶 Maďarská státní opera – lístek za zlomek ceny vídeňské opery, interiér srovnatelný",
+    "🍺 Ruin bary v VII. okrese – Szimpla Kert je nejslavnější, Instant nebo Fogas Ház jsou alternativy",
+    "🍜 Guláš a langos z pouličního stánku – autentická kuchyně, vyzkoušej Nagycsarnok (Velká tržnice)",
+    "🚢 Dunajský výlet lodí – panorama Budapešti z vody, večerní plavba s osvětlenými budovami",
+    "🏘️ Szentendre – malé umělecké město 20 km od Budapešti, barokní kostelíky a galerie",
+    "🍷 Tokajské víno – výlet do vinné oblasti Tokaj (2,5 h), degustace Aszú v místním sklepě",
+    "⛪ Synagoga na Dohány utca – největší synagoga v Evropě s muzeem holokaustu v Budapešti"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-1 °C",desc:"Chladné, možný sníh"},
+    {icon:"🌦️",temp:"2 °C",desc:"Mrzne, deštivo"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"16 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"21 °C",desc:"Příjemné léto"},
+    {icon:"☀️",temp:"25 °C",desc:"Teplé léto"},
+    {icon:"🔆",temp:"28 °C",desc:"Horko, Budapešť parná"},
+    {icon:"🔆",temp:"27 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"22 °C",desc:"Zlatý podzim, sklizeň vína"},
+    {icon:"🌤️",temp:"14 °C",desc:"Příjemný podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé, šedivé"},
+    {icon:"❄️",temp:"1 °C",desc:"Vánoční trhy na náměstí"}
+  ]},
+
+"Polsko":{flag:"🇵🇱",flight_pp:40,hotel_night:55,food_pp:20,services_pp:12,color:"#EF5350",vibe:"Kulturní",
+  comment:"Polsko je podceňovaná destinace s bohatou historií. Kraków s Wawelským hradem a solnými doly, Varšava s rekonstruovaným starým městem, Gdaňsk u Baltského moře.",
+  act:["Wawelský hrad Kraków","solné doly Wieliczka","Gdaňsk staré město","Varšava centrum","Mazurská jezera"],
+  must_see:[
+    "🏰 Wawelský hrad v Krakově – sídlo polských králů s katedrálou a dračí jeskyní pod hradem",
+    "⛏️ Solné doly Wieliczka (UNESCO) – 300 m pod zemí, solné sochy, kaple a podzemní jezero",
+    "😢 Auschwitz-Birkenau – povinná zastávka pro pochopení evropské historie, guide nutný",
+    "🏙️ Rynek Główny v Krakově – největší středověké náměstí v Evropě, Sukiennice a věž radnice",
+    "🎸 Kazimierz – původní židovská čtvrť v Krakově, galerie, kavárny a hudební bary",
+    "🌊 Gdaňsk a Baltské moře – hansovní město s nádhernou Długou ulicí a zlatou bránou",
+    "🏖️ Polský jantarový pobřeží – hledání jantaru na plážích Sopotu nebo Gdaňsku po bouři",
+    "🏔️ Tatry a Zakopane – vlak nebo bus z Krakova, pěší turistika nebo sáně v zimě",
+    "🍻 Pivovar Tyskie nebo Żywiec – prohlídka pivovaru s degustací, polský zálitek na pivo",
+    "🦬 Białowieża – poslední prales nížinné Evropy (UNESCO), evropský bizon v přirozeném prostředí"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-2 °C",desc:"Zima, sníh možný"},
+    {icon:"🌨️",temp:"0 °C",desc:"Chladné, přechodné"},
+    {icon:"🌤️",temp:"6 °C",desc:"Jarní, proměnlivé"},
+    {icon:"🌤️",temp:"13 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé, krásné"},
+    {icon:"☀️",temp:"22 °C",desc:"Léto v plném proudu"},
+    {icon:"☀️",temp:"24 °C",desc:"Teplé léto"},
+    {icon:"☀️",temp:"23 °C",desc:"Příjemné léto"},
+    {icon:"🌤️",temp:"18 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"12 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"5 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"0 °C",desc:"Vánoční atmosféra"}
+  ]},
+
+"Bulharsko":{flag:"🇧🇬",flight_pp:110,hotel_night:50,food_pp:18,services_pp:12,color:"#8D6E63",vibe:"Ekonomická",
+  comment:"Bulharsko nabídne slunné černomořské pláže za zlomek ceny španělské riviéry. Slunečné pobřeží a Zlaté písky jsou oblíbená levná letoviska.",
+  act:["pláže Zlaté písky","staré město Nesebar","Plovdiv stará čtvrť","Rilský klášter","vodní sporty"],
+  must_see:[
+    "🏖️ Zlaté písky nebo Slunečné pobřeží – pláže Černého moře, méně drahé než Středomoří",
+    "⛪ Rilský klášter (UNESCO) – největší klášter na Balkáně, freskám se nedá uvěřit, výlet z Sofie nebo Plovdivu",
+    "🏙️ Starý Plovdiv – kopce s barevnými zrekonstruovanými domy, antický amfiteátr uprostřed města",
+    "🥩 Mezze a skaraf – bulharská hostina s bílým sýrem, dipem a místním vínem",
+    "⛷️ Bansko – lyžování v Pirinském pohoří, ski resort s bulharskou cenovou hladinou",
+    "🕌 Sofia – Alexandr Něvský katedrála, rotunda sv. Jiří (nejstarší budova v Sofii) a podzemní antika",
+    "🌹 Kazan­lăk a Růžové údolí (květen) – výroba růžového oleje, festival růží, nejlevnější parfémový suvenýr",
+    "🏺 Staré město Nesebar (UNESCO) – středověké město na poloostrově s byzantskými kostely",
+    "🍷 Vinařská oblast Melnik – nejmenší bulharské město s monumentálními pískovcovými skalami",
+    "🏊 Primorsko nebo Tsarevo – klidnější bulharské letovisko s čistší vodou a méně turisty"
+  ],
+  weather:[
+    {icon:"❄️",temp:"2 °C",desc:"Zima, lyžování v Bansku"},
+    {icon:"🌦️",temp:"4 °C",desc:"Chladné, proměnlivé"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"15 °C",desc:"Příjemné, vhodné pro města"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé, pláže se otevírají"},
+    {icon:"☀️",temp:"26 °C",desc:"Léto, pláže plné"},
+    {icon:"🔆",temp:"30 °C",desc:"Horko, vrchol sezóny"},
+    {icon:"🔆",temp:"30 °C",desc:"Horké, přeplněno"},
+    {icon:"☀️",temp:"24 °C",desc:"Příjemné, moře teplé"},
+    {icon:"🌤️",temp:"17 °C",desc:"Klidný podzim"},
+    {icon:"🌦️",temp:"10 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"3 °C",desc:"Zima, lyžování"}
+  ]},
+
+"Rumunsko":{flag:"🇷🇴",flight_pp:90,hotel_night:55,food_pp:18,services_pp:12,color:"#FFB300",vibe:"Tajemná",
+  comment:"Rumunsko překvapí středověkými hrady, karpatskou přírodou a přívětivými cenami. Drakulův hrad Bran, staré město Sibiu a divoká příroda jsou skryté poklady Evropy.",
+  act:["hrad Bran (Drakulův)","staré město Sibiu","Bukurešť centrum","Karpaty trek","Maramureš dřevěné kostely"],
+  must_see:[
+    "🧛 Hrad Bran (Drakulův) – gotický hrad v Karpatech, muzeum s dobovým nábytkem, klíšé ale fascinující",
+    "🏙️ Sibiu – jedno z nejhezčích historických center ve střední Evropě, německá architektura, méně turistů",
+    "🌄 Transfăgărășan – jedna z nejkrásnějších silnic světa, průjezd přes Karpaty (otevřená červen–říjen)",
+    "🏛️ Peles Castle – pohádkový zámek v lese u Sinaie, nejkrásnější výzdoba interiérů v Rumunsku",
+    "🏘️ Maramureš – region se dřevěnými kostely (UNESCO) a tradiční rolnickou kulturou",
+    "🐻 Medvědi u Brašova – divoká medvěda lze vidět na okraji města večer, pozorování z bezpečí",
+    "🦅 Delta Dunaje (UNESCO) – třídenní výlet lodí mezi rákosinami, 300 druhů ptáků",
+    "🍺 Caru cu bere v Bukurešti – secesní pivovarská restaurace z roku 1879, jeden z nejkrásnějších interiérů v EU",
+    "🎭 Atheneum v Bukurešti – neoklasicistní koncertní sál, vstup na zkoušky nebo na večerní koncert",
+    "🌲 Retezat nebo Bucegi NP – méně známé národní parky s výbornou pěší turistikou"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-3 °C",desc:"Zima, sníh v Karpatech"},
+    {icon:"❄️",temp:"-1 °C",desc:"Chladné, mrzne"},
+    {icon:"🌤️",temp:"6 °C",desc:"Jaro přichází"},
+    {icon:"🌤️",temp:"13 °C",desc:"Teplé jarní dny"},
+    {icon:"☀️",temp:"19 °C",desc:"Krásné jaro"},
+    {icon:"☀️",temp:"24 °C",desc:"Léto, příjemné"},
+    {icon:"☀️",temp:"27 °C",desc:"Teplé léto"},
+    {icon:"☀️",temp:"26 °C",desc:"Horké léto"},
+    {icon:"🌤️",temp:"20 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"13 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"6 °C",desc:"Deštivé, pochmurné"},
+    {icon:"❄️",temp:"-1 °C",desc:"Zima, sníh"}
+  ]},
+
+"Albánie":{flag:"🇦🇱",flight_pp:130,hotel_night:45,food_pp:15,services_pp:10,color:"#EC407A",vibe:"Objevitelská",
+  comment:"Albánie je jedním z nejlevnějších a nejméně navštěvovaných koutů Evropy. Jónské moře, starověká Berat a Gjirokastër jsou skryté poklady.",
+  act:["pláže Ksamil","Berat UNESCO","Gjirokastër UNESCO","jachting Jónské moře","čerstvé ryby"],
+  must_see:[
+    "🏖️ Ksamil a Jónské pobřeží – průzračná tyrkysová voda a skoro prázdné pláže za pakatelní peníze",
+    "🏛️ Butrint (UNESCO) – antické řecké a římské město v laguně, jeden z nejlépe dochovaných areálů v Evropě",
+    "🕌 Gjirokastër (UNESCO) – osmanské horské město s kamennou dlažbou, výhled na kaňon Drinos",
+    "⛪ Berat (UNESCO) – město tisíce oken, byzantské centrum s kamennou věží nad řekou",
+    "🍢 Qofte a byrek – albánská street food klasika, byrek (slaný závin) za méně než 50 korun",
+    "⛵ Výlet na ostrov Sazan nebo do přístavu Vlorë – vojenská základna otevřená pro turisty",
+    "🏔️ Valbona Valley National Park – trek přes průsmyk Valbona-Theth, nejkrásnější trek na Balkáně",
+    "🏰 Krujë – hrad národního hrdiny Skanderbega s muzeem odporu vůči osmanům",
+    "🍷 Albánská vína z oblasti Berat nebo Permet – víno skoro bez turistické přirážky",
+    "🌊 Riviera albánského Jónu – Dhërmi, Himara, Lukova – vesnice na skalnatém pobřeží s výjimečnými zátokami"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"9 °C",desc:"Mírné, deštivé"},
+    {icon:"🌤️",temp:"11 °C",desc:"Proměnlivé"},
+    {icon:"🌤️",temp:"14 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé, málo turistů"},
+    {icon:"☀️",temp:"24 °C",desc:"Skvělé, moře teplé"},
+    {icon:"☀️",temp:"29 °C",desc:"Horko, pláže plné"},
+    {icon:"🔆",temp:"33 °C",desc:"Vedro, vrchol sezóny"},
+    {icon:"🔆",temp:"32 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"26 °C",desc:"Příjemné, méně turistů"},
+    {icon:"🌤️",temp:"20 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"14 °C",desc:"Deštivé"},
+    {icon:"🌦️",temp:"10 °C",desc:"Mírná zima"}
+  ]},
+
+"Černá Hora":{flag:"🇲🇪",flight_pp:120,hotel_night:65,food_pp:25,services_pp:15,color:"#5C6BC0",vibe:"Divoká",
+  comment:"Miniaturní zemí s maxi zážitky – Kotorský záliv, středověká opevněná města a divočina NP Durmitor. Kombinace hor a moře na malém prostoru.",
+  act:["Kotorský záliv","staré město Kotor","NP Durmitor","pláže Budva","rafting řeka Tara"],
+  must_see:[
+    "⛪ Staré město Kotor (UNESCO) – středověké hradby, výstup na pevnost Sv. Jana (1 350 schodů), výhled na záliv",
+    "🌊 Kotorský záliv při západ slunce – plavba loďkou kolem zálivu nebo výhled z mostu na Virpazar",
+    "🏔️ Durmitor NP a Černé jezero – trek po kaňonech, černé jezero odráží borovice a sněžné vrcholy",
+    "🚣 Rafting v kaňonu řeky Tara – nejhlubší kaňon Evropy (1 300 m), celodenní rafting tur",
+    "🎿 Žabljak v zimě – skicentrum na 1 450 m, sníh do dubna, ceny daleko nižší než Alpy",
+    "🏖️ Sveti Stefan – malebný ostrov-hotýlek na pobřeží, fotit z pevniny (přístup jen pro hosty hotelu)",
+    "🦞 Čerstvé mořské plody v Herceg Novi nebo Perast – ústřice a mušle přímo z Kotorského zálivu",
+    "🏝️ Ostrovní kostelíky na Kotorském zálivu – Our Lady of the Rocks dostupná lodí z Perastu",
+    "🎭 Budva stará čtvrť večer – střední věk hradeb, kavárny a živá hudba na terasách u moře",
+    "🌿 Prokletije NP – méně navštěvovaný, divoká příroda na hranici s Albánií, trek Grebaje Valley"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"8 °C",desc:"Mírné, deštivé"},
+    {icon:"🌤️",temp:"10 °C",desc:"Příjemné, proměnlivé"},
+    {icon:"🌤️",temp:"13 °C",desc:"Jarní"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé, vhodné pro hiking"},
+    {icon:"☀️",temp:"23 °C",desc:"Skvělé, moře teplé"},
+    {icon:"☀️",temp:"28 °C",desc:"Horko, sezóna plno"},
+    {icon:"🔆",temp:"31 °C",desc:"Vrchol sezóny, davy"},
+    {icon:"🔆",temp:"31 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"26 °C",desc:"Ideální září"},
+    {icon:"🌤️",temp:"19 °C",desc:"Příjemný podzim"},
+    {icon:"🌦️",temp:"13 °C",desc:"Deštivé"},
+    {icon:"🌦️",temp:"9 °C",desc:"Mírná zima"}
+  ]},
+
+"Srbsko":{flag:"🇷🇸",flight_pp:90,hotel_night:50,food_pp:18,services_pp:12,color:"#C62828",vibe:"Živá",
+  comment:"Srbsko s Bělehradem je jedním z nejlepších evropských destinací pro noční život. Floating kluby na Sávě, pevnost Kalemegdan a bohatá balkánská kuchyně jsou zážitkem.",
+  act:["pevnost Kalemegdan","kluby na Sávě","Novi Sad & Exit festival","Zlatibor horský resort","Niš historické centrum"],
+  must_see:[
+    "🏰 Pevnost Kalemegdan v Bělehradě – výhled na soutok Sávy a Dunaje, muzeum a zahrada",
+    "🎶 Ada Ciganlija – říční ostrov v Bělehradě, plážový život a sporty v létě, oblíbený u místních",
+    "🚢 Floating kluby na Sávě – noční scéna bez vstupného, místní DJové, open air v létě",
+    "🏛️ Novi Sad a Tvrđava – druhé největší město, citadela s výhledem na Dunaj, sídlo festivalu Exit",
+    "🍺 Pivnice a kafana – tradiční srbská restaurace s živou hudbou, rakija (slivovitz) a grilovaným masem",
+    "⛪ Pravoslavné kláštery Studenica (UNESCO) – středověké fresky z 12. století v srdci Šumadije",
+    "🌲 Zlatibor – horský resort s tradičními dřevěnými domky, vhodný pro rodiny i pěší turistiku",
+    "🥩 Ćevapi nebo pljeskavica – nejlepší gril v balkánské tradici, Kafana Ask nebo Šešir Moj v Bělehradě",
+    "🏺 Muzeum Nikoly Tesly v Bělehradě – originální dokumenty a vynálezy, skvělá expozice",
+    "🎪 Exit Festival v Novém Sadu (červenec) – jeden z nejlepších letních festivalů v Evropě"
+  ],
+  weather:[
+    {icon:"❄️",temp:"1 °C",desc:"Chladné, možný sníh"},
+    {icon:"🌦️",temp:"4 °C",desc:"Mrzne, deštivo"},
+    {icon:"🌤️",temp:"10 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"16 °C",desc:"Příjemné teplo"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"25 °C",desc:"Léto v Bělehradě"},
+    {icon:"🔆",temp:"28 °C",desc:"Horko, noční život"},
+    {icon:"🔆",temp:"28 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"22 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"14 °C",desc:"Příjemný podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"2 °C",desc:"Zima, slavnostní atmosféra"}
+  ]},
+
+"Slovinsko":{flag:"🇸🇮",flight_pp:80,hotel_night:85,food_pp:30,services_pp:20,color:"#43A047",vibe:"Zelená",
+  comment:"Slovinsko je nejzelenější zemí Evropy – jezero Bled, Triglavský národní park, Lublaň a jaskyne Postojna. Malá ale neskutečně krásná destinace ideální pro hiking.",
+  act:["jezero Bled","Triglavský NP","Lublaň centrum","jeskyně Postojna","Soča řeka rafting"],
+  must_see:[
+    "🏰 Bledský hrad nad jezerem Bled – výhled na ostrůvek s kostelíkem, přijď za mlhy pro pohádkovou atmosféru",
+    "⛪ Ostrůvek na jezeře Bled – přeplavat nebo pletjno (dřevěná loď), zvoň zvon a splní se ti přání",
+    "🏔️ Triglav NP a Soča řeka – nefritově zelená říčka, nejkrásnější říční barva v Alpách",
+    "🚣 Kajak nebo rafting na Soči – průzračná voda, peřeje i klidné úseky, teplota vody 12–16 °C",
+    "🦅 Výhled z Ojstrice nebo Šmarne gore nad Lublaní – pěšky hodinu za výhled na celou kotlinu",
+    "🏙️ Lublaň – auto-free centrum s barevnými mosty, tržnice, zmrzlina Cacao a Plečnikovy stavby",
+    "🕳️ Postojna jeskyně nebo Škocján (UNESCO) – největší jeskynní systémy v Evropě, jízda mini-vlakem",
+    "🍷 Brda nebo Kras vinařský region – slovinský Collio, zelené pahorkatiny s vynikající Malvazií",
+    "🦭 Morje – slovinský kousek Jadranu u Pirana a Portorože, staré benátské centrum Piranu",
+    "🎭 Lipica – bílí lipicánští koně, nejstarší koňský chov v Evropě, předvádění drezury"
+  ],
+  weather:[
+    {icon:"❄️",temp:"0 °C",desc:"Zima, sníh v horách"},
+    {icon:"🌨️",temp:"2 °C",desc:"Chladné, lyžování"},
+    {icon:"🌤️",temp:"8 °C",desc:"Jaro, rozmrzání"},
+    {icon:"🌤️",temp:"13 °C",desc:"Jarní, kvetoucí příroda"},
+    {icon:"☀️",temp:"18 °C",desc:"Ideální pro hiking"},
+    {icon:"☀️",temp:"22 °C",desc:"Teplé, jezera příjemná"},
+    {icon:"☀️",temp:"25 °C",desc:"Léto, turistická sezóna"},
+    {icon:"☀️",temp:"24 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"18 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"12 °C",desc:"Barevné listy"},
+    {icon:"🌦️",temp:"6 °C",desc:"Deštivé, mlhavé"},
+    {icon:"❄️",temp:"1 °C",desc:"Zima, lyžování"}
+  ]},
+
+"Bosna a Hercegovina":{flag:"🇧🇦",flight_pp:110,hotel_night:50,food_pp:18,services_pp:12,color:"#1565C0",vibe:"Autentická",
+  comment:"Bosna překvapí osmanskou architekturou Sarajeva, nádherným mostem v Mostaru a netknutou přírodou řeky Neretvy. Autentická balkánská atmosféra s velmi přívětivými cenami.",
+  act:["Stari Most Mostar","Sarajevo Baščaršija","řeka Neretva","Blagaj tekija","Kravice vodopády"],
+  must_see:[
+    "🌉 Stari Most v Mostaru – přemostění Neretvy z roku 1566, skoky do řeky z mostu za horka",
+    "🕌 Sarajevo Baščaršija – osmanský bazar, čaj s baklavou v Morice Han caravanserai",
+    "⛪ Sarajevo muzeum holokaustu a obléhání – velmi silná expozice o obléhání 1992–1996",
+    "🌊 Kravice vodopády – přírodní vodopády jako z Karibiku, koupání v bazénech pod nimi",
+    "🏺 Stari Grad Blagaj a tekija – dervišský klášter u pramene Bune v skalní stěně",
+    "🍖 Cevapi v Sarajevu – nejlepší na Balkáně, Aščinica Hodžić nebo Bravadžiluk ulice",
+    "🏰 Hrad Počitelj – osmanská pevnost nad Neretvou, jedna z nejlépe dochovaných na Balkáně",
+    "🌲 Národní park Sutjeska – divoká příroda s původním pralesem Perućica (UNESCO)",
+    "☕ Bosanská káva – přijde v džezvě s cukor a lokum (tureckými sladkostmi), pij pomalu",
+    "🎭 Sarajevský filmový festival (srpen) – jeden z nejprestižnějších filmových festivalů v Evropě"
+  ],
+  weather:[
+    {icon:"❄️",temp:"1 °C",desc:"Chladné, sníh možný"},
+    {icon:"🌦️",temp:"3 °C",desc:"Mrzne, deštivo"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"15 °C",desc:"Příjemné teplo"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé, krásné"},
+    {icon:"☀️",temp:"25 °C",desc:"Horko na jihu"},
+    {icon:"🔆",temp:"28 °C",desc:"Léto, vedro"},
+    {icon:"🔆",temp:"28 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"22 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"14 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"1 °C",desc:"Zima"}
+  ]},
+
+"Makedonie":{flag:"🇲🇰",flight_pp:120,hotel_night:45,food_pp:15,services_pp:10,color:"#FF6F00",vibe:"Neobjevená",
+  comment:"Severní Makedonie s jezerem Ohrid (UNESCO) a historickým Skopje je velmi dostupnou a autentickou destinací. Místní kuchyně a víno jsou na vysoké úrovni za nízké ceny.",
+  act:["jezero Ohrid UNESCO","Skopje centrum","Bitola historická","Mavrovo NP","makedonské víno"],
+  must_see:[
+    "🌊 Ohrid (UNESCO) – starobylé město u nejčistšího jezera Balkánu, plaváš a vidíš dno z 20 m hloubky",
+    "⛪ Kostel Sv. Jana Kaněo – byzantský kostelík na skále nad Ohridským jezerem, nejfotografovanější místo",
+    "🏙️ Skopje – kontroverzní projekt Skopje 2014, antické sochy a barokní budovy v novém osmičkovém čtvrti",
+    "🌄 Mavrovo NP – lyžování v zimě nebo treky na Golem Korab, nejvyšší horu Makedonie",
+    "🍷 Tikveš vinařství – největší vinná oblast Makedonie, Vranec (červené) je národní specifičnost",
+    "🏺 Heraklea Lynkestis – antické město pod Bito­lí s mozaikami z 5. století",
+    "🛶 Plavba lodem po Ohridském jezeře – výlet na kostel Sv. Nauma na jižním konci jezera",
+    "🥙 Tavče gravče – zapékaná fazole v hlíněném hrnci, makedonie národní jídlo",
+    "🏔️ Pelister NP – nejstarší národní park v Makedonii, horské jezero Big Lake na 2 218 m",
+    "🎵 Galička – tradiční horská vesnice nad Ohridem, nejstarší žijící komunita s balkánskou hudbou"
+  ],
+  weather:[
+    {icon:"❄️",temp:"2 °C",desc:"Chladné, sníh"},
+    {icon:"🌦️",temp:"5 °C",desc:"Mrzne, nestabilní"},
+    {icon:"🌤️",temp:"11 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"17 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"22 °C",desc:"Příjemné léto"},
+    {icon:"☀️",temp:"27 °C",desc:"Teplé, jezero skvělé"},
+    {icon:"🔆",temp:"31 °C",desc:"Horko, léto vrcholí"},
+    {icon:"🔆",temp:"30 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"24 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"16 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"9 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"3 °C",desc:"Zima"}
+  ]},
+
+"Slovensko":{flag:"🇸🇰",flight_pp:30,hotel_night:65,food_pp:22,services_pp:13,color:"#2E7D32",vibe:"Přírodní",
+  comment:"Slovensko je za rohem a překvapí nádhernou přírodou – Vysoké Tatry, kaňony Slovenského ráje a historická Bratislava. Autem dostupné, ceny příznivé.",
+  act:["Vysoké Tatry","Slovenský ráj (ferraty)","Bratislava centrum","Bojnický zámek","Dunajec rafting"],
+  must_see:[
+    "⛰️ Vysoké Tatry – Rysy (2 499 m) nebo Kriváň, nejdostupnější alpský trek pro průměrné turisty z ČR",
+    "🏕️ Slovenský ráj – ferraty, řetízky a schodiště v kaňonech, jedinečný zážitek v Evropě",
+    "🏰 Bojnický zámek – nejnavštěvovanější zámek SK, gotický pohádkový hrad s vodním příkopem",
+    "🦬 Národní park Muránska Planina – karst, jeskyně a skalní plošiny bez turistů",
+    "🕌 Banská Štiavnica (UNESCO) – hornické město s dominantou hradu a rybníků (tajchů)",
+    "🚣 Rafting Dunajec na hranici s Polskem – pramicí přes kaňon na polsko-slovenské hranici",
+    "🍺 Bratislava pivní kultura – Mestský Pivovar nebo Bratislavský Meštiansky Pivovar, čerstvé české pivo",
+    "🏛️ Bratislavský hrad – výhled na Dunaj a přehradu Čunovo, Národní muzeum uvnitř",
+    "🌿 Pieniny NP – romantický kaňon Dunajce, nenápadný ale velmi fotogenický",
+    "🎭 Drevené artikulárne kostoly (UNESCO) – dřevěné evangelické kostely na východním Slovensku"
+  ],
+  weather:[
+    {icon:"⛷️",temp:"-4 °C",desc:"Lyžování ve Vysokých Tatrách"},
+    {icon:"⛷️",temp:"-2 °C",desc:"Sníh, lyžování"},
+    {icon:"🌤️",temp:"5 °C",desc:"Jarní tání"},
+    {icon:"🌤️",temp:"12 °C",desc:"Příjemné jaro"},
+    {icon:"☀️",temp:"17 °C",desc:"Teplé, turistika"},
+    {icon:"☀️",temp:"21 °C",desc:"Léto, ideální pro hory"},
+    {icon:"☀️",temp:"23 °C",desc:"Teplé léto"},
+    {icon:"☀️",temp:"23 °C",desc:"Léto v plném proudu"},
+    {icon:"🌤️",temp:"17 °C",desc:"Zlatý podzim"},
+    {icon:"🌤️",temp:"11 °C",desc:"Barevné listy"},
+    {icon:"🌦️",temp:"4 °C",desc:"Deštivé"},
+    {icon:"❄️",temp:"-1 °C",desc:"Sníh, lyžování začíná"}
+  ]},
+
+"Nizozemsko":{flag:"🇳🇱",flight_pp:130,hotel_night:120,food_pp:40,services_pp:30,color:"#FF7043",vibe:"Urbánní",
+  comment:"Amsterdam je světoznámý – kanály, muzea (Rijksmuseum, Van Gogh), tulipánová pole v dubnu a výjimečná gastronomická scéna. Kolo je nejlepší dopravní prostředek.",
+  act:["kanály Amsterdamu","Rijksmuseum & Van Gogh","tulipánová pole Keukenhof","sýrový trh Alkmaar","Delft a Haag"],
+  must_see:[
+    "🌷 Keukenhof (březen–květen) – 7 mil tulipánů na 32 hektarech, největší zahrada na světě, koupit vstupenku online",
+    "🚲 Cyklovýlet Amsterdam-Haarlem – 20 km podél větrných mlýnů a tulipánových polí",
+    "🖼️ Rijksmuseum – Rembrandt, Vermeer, Noční hlídka. Rezervuj online, fronta obejde hodiny",
+    "🌊 Keukenhof nebo Zaanse Schans – vesnice větrných mlýnů 15 km od Amsterdamu",
+    "🧀 Sýrový trh v Alkmaaru (pátek ráno, duben–září) – tradiční vážení a prodej Goud a Edam",
+    "⚗️ NEMO Science Museum – nejlepší vědecké muzeum v Evropě, nevynechej střechu s výhledem",
+    "🛶 Kanál tour v Amsterdamu – pronájem kanoe nebo elektro-loďky (od 15 € na hodinu), svoboda trasy",
+    "🌃 Amsterdam světelný festival (zima) – projekce a světelné instalace na kanálech",
+    "🏰 Delft – město Vermeera s modrým porcelánem, kratší výlet z Amsterdamu nebo Haagu",
+    "🐟 Haring (sled) z pouličního stánku – čerstvý solený sleď s cibulí, tradiční hollandjský snack"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"4 °C",desc:"Chladné, deštivé"},
+    {icon:"🌦️",temp:"5 °C",desc:"Mírné, nestabilní"},
+    {icon:"🌤️",temp:"8 °C",desc:"Jarní, tulipány kvetou"},
+    {icon:"🌤️",temp:"12 °C",desc:"Tulipánová sezóna!"},
+    {icon:"☀️",temp:"16 °C",desc:"Příjemné, terasy otevřeny"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"21 °C",desc:"Nejlepší letní měsíc"},
+    {icon:"🌤️",temp:"21 °C",desc:"Teplé, oblíbené"},
+    {icon:"🌤️",temp:"17 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"12 °C",desc:"Deštivé, větrné"},
+    {icon:"🌦️",temp:"7 °C",desc:"Šedivé, mlhavé"},
+    {icon:"🌦️",temp:"5 °C",desc:"Chladné, vánoční trhy"}
+  ]},
+
+"Belgie":{flag:"🇧🇪",flight_pp:130,hotel_night:110,food_pp:42,services_pp:28,color:"#F9A825",vibe:"Gurmánská",
+  comment:"Belgie je rájem pro milovníky piva, čokolády a francouzských hranolků. Bruges s kanály, Gent, Brusel s Atomiem a Grand Place jsou povinné zastávky.",
+  act:["Grand Place Brusel","Bruges kanály","čokoládárny a pivovary","Gent centrum","muzeum čokolády"],
+  must_see:[
+    "🍺 Prohlídka pivovaru – Cantillon v Bruselu (lambic), Westmalle nebo Chimay (trappistické pivo)",
+    "🏙️ Grand Place Brusel – nejkrásnější náměstí v Evropě, zlaté radniční věže, kavárna pod arkádami",
+    "🛶 Kanály v Bruggách – projíždět loďkou nebo pěšky po Rozenhoedkaai při zlatém světle",
+    "🍫 Čokoládárna – Pierre Marcolini nebo Neuhaus pro prémiové bonbóny, neutrácí v turistických obchodech",
+    "🎨 Muzea a komiks v Bruselu – Magritte Museum, Centre Belge de la Bande Dessinée (Tintin!)",
+    "🏙️ Gent – méně turistů než Bruggy, nádherné nábřeží Graslei a katedrála sv. Bava s Van Eyckovou oltářní deskou",
+    "🍟 Belgické hranolky – Maison Antoine v Bruselu nebo stánky v Bruggách, s fritesaus (mayo)",
+    "🌺 Atomium a Mini-Europe – ikonická belgická stavba z roku 1958 a miniatury evropských monument",
+    "🍽️ Karbonade flamande (vlámský guláš na pivu) – typické vlámské jídlo z hovězího dušeného v tmavém pivu",
+    "🏆 UEFA Euro nebo Liège Waffle – opravdová liège vafle je hustá, sladká a jí se z ruky, ne turistická"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"4 °C",desc:"Chladné, deštivé"},
+    {icon:"🌦️",temp:"5 °C",desc:"Mírné, nestabilní"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jarní, příjemné"},
+    {icon:"🌤️",temp:"13 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"17 °C",desc:"Příjemné léto"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé, slunečno"},
+    {icon:"☀️",temp:"22 °C",desc:"Nejlepší letní měsíc"},
+    {icon:"☀️",temp:"22 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"18 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"12 °C",desc:"Deštivé"},
+    {icon:"🌦️",temp:"7 °C",desc:"Šedivé"},
+    {icon:"🌦️",temp:"4 °C",desc:"Vánoční trhy, chladno"}
+  ]},
+
+"Dánsko":{flag:"🇩🇰",flight_pp:150,hotel_night:130,food_pp:55,services_pp:35,color:"#C62828",vibe:"Severská",
+  comment:"Dánsko je kolébkou hygge – přátelská pohoda, design, gastronomie a pohoda u moře. Kodaň je jedním z nejatraktivnějších měst světa, zámek Kronborg a ostrovy jsou skvělé.",
+  act:["Kodaň – Nyhavn","Tivoli park","zámek Kronborg (Hamlet)","Louisiana muzeum","ostrovy Bornholm"],
+  must_see:[
+    "🧜 Malá mořská víla v Kodani – malá soška u přístavu, součástí je pohled do přístavu a procházka podél nábřeží",
+    "🏰 Hrad Kronborg v Helsingøru (Hamlet) – skutečné místo Shakespearova Hamleta, výhled na Švédsko",
+    "🎡 Tivoli Gardens v Kodani – nejstarší lunapark světa (1843), pohádková atmosféra zejména večer",
+    "🚲 Cyklojízda Kodaní – půjčení kola a projet Nyhavn, Christianshavn a Vesterbro jako Kodaňák",
+    "🎨 Louisiana muzeum moderního umění – 45 min od Kodaně, výhled na Øresund s Calder-mobily",
+    "🌊 Bornholm – ostrov v Baltském moři s kulatými kostely, udírenskými rybárnami a kopcovitou přírodou",
+    "🍔 Smørrebrød v místní bodega – otevřený chléb s uzenou makrela nebo ráček, zapít Carlsberg",
+    "⛵ Designové muzeum Dánska a Designkvartál – Kodaň je hlavní město severského designu",
+    "🏠 Christiania – alternativní komunita v Kodani, procházka, restaurace, muzika. Fotit jen na Pusher Street nesmíš",
+    "🎶 Copenhagen Jazz Festival (červenec) – týdenní festival, stovky koncertů po celém městě, mnoho zdarma"
+  ],
+  weather:[
+    {icon:"❄️",temp:"2 °C",desc:"Chladné, dny krátké"},
+    {icon:"🌦️",temp:"2 °C",desc:"Mrzne, deštivo"},
+    {icon:"🌤️",temp:"5 °C",desc:"Jaro přichází"},
+    {icon:"🌤️",temp:"10 °C",desc:"Příjemné, tulipány"},
+    {icon:"☀️",temp:"15 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Léto, dlouhé dny"},
+    {icon:"☀️",temp:"21 °C",desc:"Nejkrásnější čas"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"16 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"11 °C",desc:"Deštivé"},
+    {icon:"🌦️",temp:"6 °C",desc:"Šedivé, větrné"},
+    {icon:"❄️",temp:"3 °C",desc:"Hygge vánoce"}
+  ]},
+
+"Švédsko":{flag:"🇸🇪",flight_pp:150,hotel_night:120,food_pp:50,services_pp:30,color:"#1565C0",vibe:"Skandinávská",
+  comment:"Švédsko je zemí skvělého designu, přírody a pohody. Stockholm na ostrovech, fjordy a polární záře na severu, Abba muzeum a výborné skandinávské jídlo.",
+  act:["Stockholm – Gamla Stan","Abba muzeum","fjordy a příroda","Abisko polární záře","Gotland ostrov"],
+  must_see:[
+    "🏙️ Gamla Stan ve Stockholmu – středověké staré město na ostrově, Nobelovo muzeum a královský palác",
+    "🎵 ABBA The Museum na Djurgårdenu – interaktivní, zpívej v nahrávacím studiu jako člen ABBA",
+    "🌌 Polární záře v Abisku (říjen–únor) – nejjasnější záře v Evropě díky lokálnímu mikroklimatu",
+    "🏔️ Kungsleden trek – 440 km Královská stezka přes Laponsko, i kratší 5denní sekce jsou fenomenální",
+    "🌊 Stockholmské souostroví – pronájem kajaku nebo výlet lodí mezi tisíci ostrůvky Baltu",
+    "🚢 Vasa Museum – perfektně zachovalá válečná loď z roku 1628, potopila se hned na první výplavě",
+    "🦌 Safari v Laponsku – setkání se sobem nebo losa, sáně a igloo hotel Jukkasjärvi",
+    "🎨 Fotografiska museum – nejlepší muzeum fotografie v Evropě s restaurací s výhledem na Stockholm",
+    "🍣 Surströmming (zkus na vlastní riziko) – fermentovaná ryba v konzervě, švédský nacionální zálitek",
+    "⛷️ Åre nebo Sälen – velká lyžařská střediska s kvalitní infrastrukturou a výbornou apres-ski scénou"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-2 °C",desc:"Zima, sníh, polární záře na severu"},
+    {icon:"❄️",temp:"-1 °C",desc:"Zima, sníh"},
+    {icon:"🌤️",temp:"3 °C",desc:"Jaro přichází"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jarní, příjemné"},
+    {icon:"☀️",temp:"15 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"20 °C",desc:"Léto, dlouhé světlé dny"},
+    {icon:"☀️",temp:"22 °C",desc:"Nejkrásnější čas"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"15 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"8 °C",desc:"Chladnoucí"},
+    {icon:"🌨️",temp:"3 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-1 °C",desc:"Zima, sníh"}
+  ]},
+
+"Finsko":{flag:"🇫🇮",flight_pp:160,hotel_night:120,food_pp:50,services_pp:30,color:"#1B5E20",vibe:"Mystic",
+  comment:"Finsko je zemí tisíců jezer, sauny a polárních září. Léto nabídne půlnoční slunce a aktivní přírodu, zima pohádkové Rovaniemi (Ježíšek) a polární záře.",
+  act:["polární záře Rovaniemi","Santa Claus Village","jezera a sauna","Helsinky design čtvrť","kajak v Lappii"],
+  must_see:[
+    "🌌 Polární záře v Saariselkä nebo Ivalo – nejlepší šance září–únor, doporučujeme Kakslauttanen igloo hotel",
+    "🎅 Santa Claus Village v Rovaniemi – arktický kruh, saně se soby, auto­entický zážitek pro děti i dospělé",
+    "🛁 Finská sauna přímo u jezera – tradiční dřevěná sauna s plungem do jezera, nezapomenutelné",
+    "🏕️ Koli National Park – výhled na jezero Pielinen z vrcholu, nejkrásnější panorama Finska",
+    "🦌 Sob safari v Laponsku – návštěva sobi-farmy a jízda na sáních (prosinec–březen)",
+    "🏙️ Helsinky dizajn čtvrť – Design District, Hakaniemi trh, Temppeliaukio kostel vytesaný do skály",
+    "🛶 Kajak na jezerech – Saimaa jezero, nejrozsáhlejší jezerní systém Evropy, klidné a čisté vody",
+    "🫐 Sběr borůvek nebo hub v lese – jokamiehenoikeus (právo pro každého), příroda jako otevřená zahrada",
+    "⛷️ Levi nebo Ruka – sjezdovky v Laponsku, sněhová záruka do dubna, kratší sjezdovky ale skvělá atmosféra",
+    "🌊 Sveaborg / Suomenlinna (UNESCO) – lodní pevnost na ostrovech před Helsinkami, výlet 15 min ferjem"
+  ],
+  weather:[
+    {icon:"🌌",temp:"-10 °C",desc:"Hluboká zima, polární záře"},
+    {icon:"🌌",temp:"-9 °C",desc:"Polární záře, sníh"},
+    {icon:"❄️",temp:"-3 °C",desc:"Pozdní zima"},
+    {icon:"🌤️",temp:"4 °C",desc:"Jaro přichází, dlouhé dny"},
+    {icon:"☀️",temp:"11 °C",desc:"Jaro, příroda se probouzí"},
+    {icon:"☀️",temp:"17 °C",desc:"Půlnoční slunce"},
+    {icon:"☀️",temp:"20 °C",desc:"Léto, jezera, turistika"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"12 °C",desc:"Podzim, ruska"},
+    {icon:"🌦️",temp:"5 °C",desc:"Chladné, deštivé"},
+    {icon:"❄️",temp:"-2 °C",desc:"Zima přichází"},
+    {icon:"🌌",temp:"-8 °C",desc:"Polární záře sezóna"}
+  ]},
+
+"Estonsko":{flag:"🇪🇪",flight_pp:140,hotel_night:75,food_pp:28,services_pp:17,color:"#1565C0",vibe:"Středověká",
+  comment:"Tallinn má nejlépe dochované středověké centrum v Evropě (UNESCO). Malý a příjemný, s výbornou restaurační scénou a dostupnou lázní na Lahemaa ostrově.",
+  act:["středověké centrum Tallinn UNESCO","Lahemaa NP","estonská sauna","ostrov Saaremaa","Viru raba rašeliniště"],
+  must_see:[
+    "🏰 Tallinn staré město (UNESCO) – nejlépe dochované středověké centrum v severní Evropě, chodníky z dlažebních kostek",
+    "🔭 Toompea – horní město s výhledem na červené střechy starého Tallinu, Kiek in de Kök věž",
+    "🌊 Lahemaa NP – estonský národní park s pobřežím, rybářskými vesnicemi a estonskými šlechtickými sídly",
+    "🏝️ Saaremaa a Muhu – ostrovy s větrníky, junipery a klidnou estonskou přírodou, ferry z Virtsu",
+    "🛁 Estonská sauna – jiný rituál než finská, s birch whisk (březové proutí) a medem",
+    "🍺 Telliskivi Creative City – opuštěná továrna přeměněná na kreativní centrum, pivovary, galerie, kavárny",
+    "🎵 Tallinn Music Week (jaro) nebo gastronomický festival – čile kulturní scéna v centru",
+    "📸 Kalamaja a Noblessner – hipsterská čtvrť se starými dřevěnými domy, street art a kavárny",
+    "🦅 Matsalu Bird Reserve – jedno z nejdůležitějších ptačích míst v Evropě, jarní migrace",
+    "🍯 Estonský černý chléb a kama – tradiční jídla, kama je mouka ze smažených zrn, jez se zakysanou smetanou"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-4 °C",desc:"Zima, sníh, krátké dny"},
+    {icon:"❄️",temp:"-3 °C",desc:"Zima, mrzne"},
+    {icon:"🌤️",temp:"1 °C",desc:"Pozdní zima"},
+    {icon:"🌤️",temp:"7 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"13 °C",desc:"Příjemné jaro"},
+    {icon:"☀️",temp:"18 °C",desc:"Léto, dlouhé dny"},
+    {icon:"☀️",temp:"21 °C",desc:"Nejlepší čas – slunečno"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"14 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé, chladné"},
+    {icon:"🌨️",temp:"2 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-2 °C",desc:"Sněžení"}
+  ]},
+
+"Lotyšsko":{flag:"🇱🇻",flight_pp:140,hotel_night:70,food_pp:25,services_pp:15,color:"#B71C1C",vibe:"Baltská",
+  comment:"Riga má nádherné secesní centrum (UNESCO) a je největší a nejkosmopolitnější z baltských hlavních měst. Jurmalas pláže v létě a čerstvé rybí trhy.",
+  act:["Riga Art Nouveau centrum UNESCO","Jūrmala pláže","Sigulda a hrady","estonská sauna","rybí trh Riga"],
+  must_see:[
+    "🏛️ Riga Art Nouveau centrum (UNESCO) – největší koncentrace secesní architektury na světě, Alberta ulice",
+    "🌊 Jūrmala – 33 km pláž s dřevěnými vilami z 19. stol., vlak z Rigy 30 min, balzámová promenáda",
+    "🏰 Sigulda – středověké hrady v Gauji NP, kabelové auto přes kaňon, bobová dráha",
+    "🎶 Riga operní festival nebo Dziesmu svētki – lotyšský zpěvní festival každých 5 let, UNESCO nemateriální dědictví",
+    "🍺 Riga Black Balsam – bylinný likér z 24 přísad, promluvit s barmany o původu",
+    "🏙️ Rīgas Centrāltirgus – centrální tržnice v pěti hangárech ze zeppelínů, nejlepší miestní jídlo",
+    "🌲 Kemeri NP – bažiny a rašeliniště se dřevěnými chodníky, výstup na pozorovatelnu",
+    "🛶 Kayak na Gauja – 5denní vodní trek přes středověká městečka Valmiera, Cēsis, Sigulda",
+    "🍲 Krāslavas novads – na východě šedé ale autentické starověrské vesnice s místní kuchyní",
+    "📸 Cape Kolka – místo kde se Baltské moře setkává s Rižským zálivem, neuvěřitelná šíře pobřeží"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-4 °C",desc:"Zima, sníh"},
+    {icon:"❄️",temp:"-3 °C",desc:"Mrzne"},
+    {icon:"🌤️",temp:"2 °C",desc:"Pozdní zima"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jaro"},
+    {icon:"☀️",temp:"14 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé, pláže"},
+    {icon:"☀️",temp:"21 °C",desc:"Nejlepší léto"},
+    {icon:"☀️",temp:"20 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"14 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé"},
+    {icon:"🌨️",temp:"2 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-2 °C",desc:"Sněhová pokrývka"}
+  ]},
+
+"Litva":{flag:"🇱🇹",flight_pp:140,hotel_night:70,food_pp:24,services_pp:14,color:"#2E7D32",vibe:"Historická",
+  comment:"Vilnius má překrásné barokní centrum (UNESCO) a je nejzelenějším hlavním městem Evropy. Kuronská kosa s písečnými dunami a Kaunas jsou skvělé doplňky.",
+  act:["Vilnius barokní centrum UNESCO","Kuronská kosa UNESCO","Kaunas downtown","Trakai hrad na jezeře","estónská sauna"],
+  must_see:[
+    "🏛️ Vilnius barokní centrum (UNESCO) – Gediminas věž, brána úsvitu, universita s freskamí",
+    "🌊 Kuronská kosa (UNESCO) – písečné duny až 60 m vysoké na úzkém poloostrově, nereálná krajina",
+    "🏰 Trakai hrad na jezeře – gotický hrad na ostrůvku, výlet lodí nebo pěšky po hrázkách",
+    "🎵 Kaunas – druhé město s Art Deco centrem, Muzeum čertů a nezávislá scéna",
+    "🦌 Aukštaitija NP – jezera, pěší turistika, kanoistika a tradiční litevské vesnice",
+    "🥟 Cepelinai – bramborové šišky plněné masem nebo tvarohem, litevský nacionál. Jez v hospodě u místních",
+    "🎭 Gaono ulice ve Vilniusu – starý židovský Vilnius, muzeum Gaona a synagoga",
+    "🌅 Nida a západ slunce na Kuronské kose – Thomasův Mann domek a výhled na Kurský záliv",
+    "🍺 Švyturys nebo Kalnapilis – litevské pivo, pivovary v Klaipedě a Panevėžysu s prohlídkami",
+    "🏄 Palanga – hlavní litevské letovisko na Baltu, jantarové muzeum a noc na pláži"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-4 °C",desc:"Zima, sníh"},
+    {icon:"❄️",temp:"-3 °C",desc:"Chladné, mrzne"},
+    {icon:"🌤️",temp:"2 °C",desc:"Pozdní zima"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"15 °C",desc:"Příjemné jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Léto, teplé"},
+    {icon:"☀️",temp:"21 °C",desc:"Nejlepší letní čas"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"14 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"7 °C",desc:"Deštivé"},
+    {icon:"🌨️",temp:"2 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-2 °C",desc:"Sníh"}
+  ]},
+
+"Kypr":{flag:"🇨🇾",flight_pp:180,hotel_night:90,food_pp:32,services_pp:23,color:"#FF8F00",vibe:"Ostrovní",
+  comment:"Kypr kombinuje krásné moře, antické ruiny a výbornou kuchyni. Paphos s mozaikami UNESCO, Kykkos klášter a večery v Ayi Napě jsou nezapomenutelné.",
+  act:["Paphos mozaiky UNESCO","Ayia Napa pláže","Kykkos klášter","středověký hrad Limassol","meze a halloumi"],
+  must_see:[
+    "🏛️ Paphos archeologický park (UNESCO) – Dionysovy mozaiky z 2.–5. stol. n.l. zachovalé v zemi",
+    "⛪ Kykkos klášter v Troodos – bohatý ortodoxní klášter v horách s ikonou Panny Marie od sv. Lukáše",
+    "🌊 Pláže Agia Napa – Nissi Beach nebo Makronissos, tyrkysové vody Středomoří",
+    "🏰 Středověký hrad Limassol a promenáda – wine festival v září s ochutnávkou kyperských vín",
+    "🍽️ Meze a halloumi – tradiční kyperská hostina s 20–30 chodci, halloumi přímo z grilu s melounem",
+    "🌄 Troodos pohoří – pěší turistika přes cedry, byzantské kláštery s freskami (UNESCO)",
+    "🏺 Larnaka a solné jezero – flamingové v zimě a mešita Hala Sultan Tekke na břehu",
+    "🛵 Pronájem motocyklu nebo scooteru – nejlepší způsob průzkumu poloostrovního pobřeží",
+    "🍷 Commandaria – nejstarší pojmenované víno světa, vyráběné na Kypru od 800 let před Kristem",
+    "🏊 Potápění u vraků u Zenobia – nejlepší wreck dive v Mediteránu, potopená trajektová loď 1980"
+  ],
+  weather:[
+    {icon:"🌤️",temp:"15 °C",desc:"Mírné, vhodné pro turistiku"},
+    {icon:"🌤️",temp:"16 °C",desc:"Příjemné, málo dešťů"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé, slunečné"},
+    {icon:"☀️",temp:"23 °C",desc:"Ideální, méně turistů"},
+    {icon:"☀️",temp:"27 °C",desc:"Skvělé, moře teplé"},
+    {icon:"🔆",temp:"31 °C",desc:"Horko, pláže plné"},
+    {icon:"🔆",temp:"34 °C",desc:"Vedro, vrchol sezóny"},
+    {icon:"🔆",temp:"34 °C",desc:"Nejhorší vedro"},
+    {icon:"☀️",temp:"30 °C",desc:"Příjemné teplo"},
+    {icon:"☀️",temp:"25 °C",desc:"Skvělý říjen"},
+    {icon:"🌤️",temp:"20 °C",desc:"Příjemné"},
+    {icon:"🌤️",temp:"16 °C",desc:"Mírné Vánoce"}
+  ]},
+
+"Malta":{flag:"🇲🇹",flight_pp:170,hotel_night:95,food_pp:33,services_pp:22,color:"#C62828",vibe:"Historická",
+  comment:"Malta je malý ostrov s obrovskou historií – rytíři, megalitické chrámy, modrá laguna Comino. Valletta (UNESCO hlavní město) je nejmenší hlavní město EU plné pokladů.",
+  act:["Valletta UNESCO centrum","Modrá laguna Comino","Mdina středověké město","megalitické chrámy","potápění Blue Hole"],
+  must_see:[
+    "🏙️ Valletta (UNESCO) – nejmenší hlavní město EU, barokní ulice, paláce rytířů a výhled na Grand Harbour",
+    "🌊 Modrá laguna Comino – přijdi lodí brzo ráno před turistickými výletními lodìmi, průzračná voda",
+    "🏰 Mdina – tichá středověká pevnost, žije v ní jen 300 lidí, za soumraku pohádková atmosféra",
+    "🛕 Megalitické chrámy Ħaġar Qim (UNESCO) – 5 500 let staré chrámy, starší než Stonehenge nebo egyptské pyramidy",
+    "🤿 Potápění na Blue Hole Gozo – excelentní potápěčská lokalita s podmořskými oblouky a skalami",
+    "⛴️ Výlet na ostrov Gozo – klidnější bratr Malty, Azure Window (padl 2017 ale scenérie zůstala), Citadela",
+    "🏛️ Národní muzeum archeologie v Siggiewi – soška Spící dámy, nejznámější maltézský artefakt",
+    "🍴 Pastizzi z pouličního stánku – listové těstíčko plněné tvarohem nebo hráškem, za pár centů",
+    "🌅 Fort St. Elmo nebo Fort Rinella – opevnění johannitských rytířů, živé historické scény v pátek večer",
+    "🎶 Festivities of the village patron saint – každá maltézská vesnice má svůj festa s ohňostrojem a průvodem"
+  ],
+  weather:[
+    {icon:"🌤️",temp:"13 °C",desc:"Mírné, deštivé"},
+    {icon:"🌤️",temp:"14 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"16 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Ideální, málo turistů"},
+    {icon:"☀️",temp:"24 °C",desc:"Skvělé, moře se hřeje"},
+    {icon:"☀️",temp:"29 °C",desc:"Horko, sezóna"},
+    {icon:"🔆",temp:"31 °C",desc:"Vedro, přeplněno"},
+    {icon:"🔆",temp:"32 °C",desc:"Vrchol sezóny"},
+    {icon:"☀️",temp:"28 °C",desc:"Příjemné teplo"},
+    {icon:"☀️",temp:"23 °C",desc:"Ideální říjen"},
+    {icon:"🌤️",temp:"18 °C",desc:"Příjemné"},
+    {icon:"🌤️",temp:"14 °C",desc:"Mírné"}
+  ]},
+
+"Irsko":{flag:"🇮🇪",flight_pp:160,hotel_night:110,food_pp:45,services_pp:30,color:"#2E7D32",vibe:"Zelená",
+  comment:"Irsko je zemí zelených kopců, útesů Mohér, pohádkových hradů a přátelského irského pubu. Dublin s Guinness Storehouse a divoký západ jsou nezapomenutelné.",
+  act:["útesy Mohér","Dublin & Guinness Storehouse","Ring of Kerry","Galway živé centrum","hrad Blarney"],
+  must_see:[
+    "🌊 Útesy Mohér – 214 m kolmá stěna nad Atlantikem, projdi celý 8km pobřežní chodník",
+    "🏰 Rock of Cashel – gotická katedrála na skální ostrožně, jeden z nejimpozantnějších skalních hradů v Irsku",
+    "🍺 Guinness Storehouse v Dublinu – prohlídka továrny, pivní degustace a výhled z Gravity Bar na město",
+    "⛰️ Ring of Kerry – okružní cesta po pobřeží konce Kerry, výhled na Skellig Michael",
+    "🧙 Skellig Michael (UNESCO) – středověký klášter na skálnatém ostrůvku, lokace Star Wars, přeprava lodí",
+    "🎵 Živá tradiční hudba v pubu – Doolin nebo Galway, každý večer session bez vstupného",
+    "🏰 Hrad Blarney – polibek Blarney Stone pro dar výmluvnosti, parkové zahrady a jeskyně",
+    "🌿 Connemara NP – divoká vřesoviště, rašeliniště a kamenné zídky, procházka na Diamond Hill",
+    "🗿 Newgrange (UNESCO) – megalitická hrobka z roku 3 200 př.n.l., starší než Stonehenge, slunovratové světlo",
+    "🦞 Čerstvé krevety nebo ustřice v přístavu Dingle nebo Killybegs – irské mořské plody jsou výjimečné"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"6 °C",desc:"Chladné, větrné, deštivé"},
+    {icon:"🌦️",temp:"6 °C",desc:"Chladné, deštivé"},
+    {icon:"🌤️",temp:"8 °C",desc:"Jaro přichází, zeleno"},
+    {icon:"🌤️",temp:"11 °C",desc:"Jarní, příjemné"},
+    {icon:"🌤️",temp:"14 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"17 °C",desc:"Nejlepší čas – vzácné slunce"},
+    {icon:"☀️",temp:"18 °C",desc:"Irské léto, příjemné"},
+    {icon:"☀️",temp:"18 °C",desc:"Teplé irské léto"},
+    {icon:"🌤️",temp:"15 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"11 °C",desc:"Deštivé, větrné"},
+    {icon:"🌦️",temp:"8 °C",desc:"Šedivé, deštivé"},
+    {icon:"🌦️",temp:"6 °C",desc:"Chladné, puby vyhřáté"}
+  ]},
+
+"Velká Británie":{flag:"🇬🇧",flight_pp:140,hotel_night:130,food_pp:50,services_pp:40,color:"#1565C0",vibe:"Kosmopolitní",
+  comment:"Velká Británie nabídne Londýn s nekonečnými muzei, skotské vrchoviny, Wales a anglický venkov. Počasí je nevypočitatelné, ale kultura je světová.",
+  act:["Londýn – Big Ben, Tower Bridge","Scottish Highlands","Stonehenge","Edinburgh hrad","Lake District"],
+  must_see:[
+    "🏛️ Britské muzeum v Londýně – vstup zdarma, Rosettský kámen, Elginovy mramory, hodiny pro minimálně 3 hodiny",
+    "🏰 Tower of London – Strážci jelenů, korunovační klenoty, popravné místy a příběhy vězeňkyň",
+    "🎭 Broadway – West End muzikály v Londýně, levné lístky den předem nebo standing na balkoně",
+    "🏔️ Scottish Highlands – Ben Nevis, Loch Ness, Glen Coe – neuvěřitelná divokost severozápadního Skotska",
+    "🏙️ Edinburgh – hrad na sopečné skále, Royal Mile a noční prohlídky Closes s průvodcem-hercem",
+    "🗿 Stonehenge a Avebury – kruhové kamenné formace na Salisbury Plain, Avebury je přístupnější a méně turistů",
+    "🏊 Lake District – jezera Windermere a Grasmere, pěší turistika na Scafell Pike, nejkrásnější Anglie",
+    "🎨 Tate Modern v Londýně – zdarma vstup do moderního umění v přestavěné elektrárně",
+    "🚂 Hogwarts Express (Jacobite Steam Train) ve Skotsku – přejezd viaduktu Glenfinnan z Harryho Pottera",
+    "🍺 Autentický britský pub – real ale, Sunday Roast, quiz night a darts – základ britské kultury"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"5 °C",desc:"Chladné, deštivé"},
+    {icon:"🌦️",temp:"6 °C",desc:"Mírné, nestabilní"},
+    {icon:"🌤️",temp:"9 °C",desc:"Jarní, občasné slunce"},
+    {icon:"🌤️",temp:"12 °C",desc:"Teplé dny, déšť možný"},
+    {icon:"🌤️",temp:"16 °C",desc:"Příjemné jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Léto, terasy otevřeny"},
+    {icon:"☀️",temp:"21 °C",desc:"Nejlepší letní čas"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"17 °C",desc:"Zlatý podzim"},
+    {icon:"🌦️",temp:"12 °C",desc:"Deštivé, větrné"},
+    {icon:"🌦️",temp:"8 °C",desc:"Chladné, šedivé"},
+    {icon:"🌦️",temp:"5 °C",desc:"Vánoce v Londýně"}
+  ]},
+
+// ════════════════════════ ASIE ════════════════════════
+
+"Thajsko":{flag:"🇹🇭",flight_pp:500,hotel_night:40,food_pp:20,services_pp:15,color:"#FF8F00",vibe:"Exotická",
+  comment:"Thajsko je klasická exotická dovolená – teplé moře, levné street food, buddhistické chrámy a přátelští lidé. Bangkok je kosmopolitní, ostrovy pohádkové.",
+  act:["Velký palác Bangkok","Koh Samui & Phi Phi","thajská masáž","street food trhy","safari Chiang Mai"],
+  must_see:[
+    "🏯 Velký palác a Wat Phra Kaew v Bangkoku – zlatý Chrám smaragdového Buddhy, vstup se slušným oblečením",
+    "🌅 Západ slunce z vrcholu Doi Inthanon nebo Doi Suthep u Chiang Mai – nejkrásnější výhled v Thajsku",
+    "🤿 Šnorchlování nebo potápění u Ko Tao – nejlevnější potápěčský kurz PADI na světě, průzračná voda",
+    "🍜 Street food na nočním trhu – Pad Thai, Tom Kha Gai, Som Tam, mango sticky rice – jez u stánků kde jsou fronty",
+    "🐘 Elephant Nature Park v Chiang Mai – etický sloní azyl, žádné jízdy, jen krmení a koupání",
+    "🛶 Výlet kanoí přes plovoucí tržiště Damnoen Saduak – brzo ráno před turisty za úsvitu",
+    "🏖️ Ko Phi Phi nebo Ko Lanta – Phi Phi je ikonická, Lanta klidnější a levnější",
+    "⛩️ Chrámy Wat Pho (Ležící Buddha) a Wat Arun (Chrám úsvitu) v Bangkoku – procházej pěšky mezi nimi",
+    "💆 Thajská tradiční masáž – ne spa, ale street massage za 200 Baht (150 Kč) za hodinu",
+    "🎉 Songkran (thajský Nový rok, duben) – největší vodní bitva světa, celé Thajsko se polévá"
+  ],
+  weather:[
+    {icon:"☀️",temp:"32 °C",desc:"Sucho, ideální čas"},
+    {icon:"☀️",temp:"33 °C",desc:"Horko, sucho – skvělé"},
+    {icon:"☀️",temp:"35 °C",desc:"Velmi horko, sucho"},
+    {icon:"🌤️",temp:"35 °C",desc:"Horko, přechod na déšť"},
+    {icon:"🌦️",temp:"34 °C",desc:"Začínají přeháňky"},
+    {icon:"🌧️",temp:"32 °C",desc:"Dešťová sezóna"},
+    {icon:"🌧️",temp:"32 °C",desc:"Monzun na jihu"},
+    {icon:"🌧️",temp:"32 °C",desc:"Silné deště"},
+    {icon:"🌧️",temp:"31 °C",desc:"Deštivo, levnější"},
+    {icon:"🌤️",temp:"31 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"31 °C",desc:"Suchý čas se vrací"},
+    {icon:"☀️",temp:"31 °C",desc:"Ideální, sezóna začíná"}
+  ]},
+
+"Japonsko":{flag:"🇯🇵",flight_pp:700,hotel_night:90,food_pp:40,services_pp:30,color:"#EF5350",vibe:"Fascinující",
+  comment:"Japonsko je dokonalou kombinací tradice a budoucnosti. Kjóto se chrámy, Tokio s energií, hora Fuji – vše funguje jako hodinky.",
+  act:["chrámový okruh Kjóto","Tokio Shibuya","hora Fuji","suši & ramen Osaka","bambusový háj Arashiyama"],
+  must_see:[
+    "🌸 Sakura hanami (jaro, konec března–začátek dubna) – pikniku pod třešněmi v Maruyama Parku nebo Shinjuku Gyoen",
+    "🏯 Himeji Castle – nejlépe zachovalý japonský hrad, Bílá volavka, výhled přes plodná pole",
+    "🍜 Ramen v autentické restauraci – lokální izakaya, vybereš ze zásuvky s fotografiemi na automatu",
+    "🎎 Geišy v Gion, Kjóto – při procházce Hanamikoji při soumraku spatříš Maiko nebo Geiko",
+    "🏔️ Výstup na Fuji (červenec–září) – noční výstup Yoshida Trail, svítání z vrcholu za stoupající mraky",
+    "🛁 Onsen – termální lázně v Hakone, Beppu nebo Kusatsu, nezapomeň na tatérová pravidla",
+    "🎪 Dotonbori v Osace – neonové světla, Giant Glico man a nejlepší street food v Japonsku (takoyaki, okonomiyaki)",
+    "🏺 Itsukushima (Miyajima) – plovoucí brána torii při přílivu, ostrov jelenů, výstup na Misen",
+    "🎆 Hanabi matsuri (letní ohňostrojové festivaly, červenec–srpen) – statisíce ohňostrojů nad řekami",
+    "🌅 Arashiyama bambusový háj – přijď v 6 ráno před turisty, zvuky bambusu ve větru jsou meditativní"
+  ],
+  weather:[
+    {icon:"❄️",temp:"5 °C",desc:"Zima, sníh v horách, lyžování"},
+    {icon:"❄️",temp:"6 °C",desc:"Chladné, suché"},
+    {icon:"🌤️",temp:"10 °C",desc:"Jaro přichází"},
+    {icon:"🌸",temp:"16 °C",desc:"SAKURA! Nejkrásnější čas"},
+    {icon:"🌤️",temp:"21 °C",desc:"Teplé, příjemné"},
+    {icon:"🌧️",temp:"24 °C",desc:"Tsuyu – dešťová sezóna"},
+    {icon:"🔆",temp:"28 °C",desc:"Horko a vlhko"},
+    {icon:"🔆",temp:"30 °C",desc:"Vedro, vlhko – nepříjemné"},
+    {icon:"☀️",temp:"24 °C",desc:"Koyo – červené listy, skvělé"},
+    {icon:"🌤️",temp:"18 °C",desc:"Příjemné podzimní počasí"},
+    {icon:"🌤️",temp:"12 °C",desc:"Chladné, klidné"},
+    {icon:"❄️",temp:"7 °C",desc:"Zima, sníh v horách"}
+  ]},
+
+"Bali":{flag:"🇮🇩",flight_pp:550,hotel_night:45,food_pp:18,services_pp:12,color:"#43A047",vibe:"Duchovní",
+  comment:"Bali je ostrov bohů – rýžové terasy, hinduistické chrámy, surfové vlny. Ubud je ráj pro jógu a kulturu, Seminyak pro pláže.",
+  act:["rýžové terasy Tegallalang","chrám Tanah Lot","surfování Kuta","Ubud monkey forest","keceňský tanec"],
+  must_see:[
+    "🌄 Východ slunce z Gunung Batur – aktivní sopka s výstupem ve 4 ráno, výhled na jezero v kráteru",
+    "🌾 Rýžové terasy Tegallalang – přijdi v 7 ráno, mlha se vznáší nad terasami, fotografický ráj",
+    "⛩️ Uluwatu – chrám na útesu 70 m nad mořem, keceňský tanec při západu slunce každý den",
+    "🏄 Surfování u Uluwatu nebo Canggu – nejlepší vlny pro pokročilé, Kuta pro začátečníky",
+    "🌺 Ubud Monkey Forest – opice jsou divocí, schovej brýle a jídlo, přijdi ráno",
+    "💆 Masáž a wellness v Ubudu – Balinéská masáž za 100–200 Kč za hodinu, v Ubudu vyšší standard",
+    "🎭 Keceňský tanec v Ubud Royal Palace – tradiční tanec s chórem 50+ mužů, každý večer",
+    "🤿 Potápění u Blue Lagoon nebo Amed – vraky lodí, želvičky a barevné korálové zahrady",
+    "🏝️ Výlet na Nusa Penida – stovka metrů vysoké útesy nad tyrkysovým mořem, Kelingking Beach",
+    "🌊 Tanah Lot – chrám na skalnatém ostrůvku uprostřed příboje, nejkrásnější při západu slunce"
+  ],
+  weather:[
+    {icon:"🌧️",temp:"28 °C",desc:"Dešťová sezóna, vlhko"},
+    {icon:"🌧️",temp:"28 °C",desc:"Deště, vlhko"},
+    {icon:"🌦️",temp:"28 °C",desc:"Přechodné, méně deštů"},
+    {icon:"☀️",temp:"29 °C",desc:"Suchší, příjemné"},
+    {icon:"☀️",temp:"28 °C",desc:"Skvělé, méně turistů"},
+    {icon:"☀️",temp:"27 °C",desc:"Suchá sezóna začíná"},
+    {icon:"☀️",temp:"26 °C",desc:"Suchá sezóna, ideální"},
+    {icon:"☀️",temp:"26 °C",desc:"Nejlepší čas – sucho"},
+    {icon:"☀️",temp:"27 °C",desc:"Stále skvělé"},
+    {icon:"🌤️",temp:"28 °C",desc:"Přechod, déšť možný"},
+    {icon:"🌦️",temp:"28 °C",desc:"Začínají deště"},
+    {icon:"🌧️",temp:"28 °C",desc:"Dešťová sezóna"}
+  ]},
+
+"Vietnam":{flag:"🇻🇳",flight_pp:520,hotel_night:35,food_pp:15,services_pp:10,color:"#D32F2F",vibe:"Pulzující",
+  comment:"Vietnam je zemí s obrovskou rozmanitostí od Hanoje přes Hoi An po Ho Či Minovo město. Jídlo je vynikající a ceny nízké.",
+  act:["záliv Ha Long","staré město Hoi An","pho & bánh mì","Hanoj staré čtvrti","motorbike tour"],
+  must_see:[
+    "⛵ Plavba zálivem Ha Long – 2–3 denní cruise s kajaky, stalaktitovými jeskyněmi a plovoucími vesnicemi",
+    "🏮 Hoi An při svitu lampionů – Full Moon Lantern Festival, fotografický ráj, lampiony na řece",
+    "🛵 Motorka z Huế do Hoi An přes Hai Van Pass – nejkrásnější pobřežní cesta Vietnamu, půjčeš za 5 USD",
+    "🍜 Phở bo ráno u místní rodiny – autentická pho se vaří 12 hodin, jez v 7 ráno na chodníku",
+    "🏺 Moje An (Hoi An staré město) – žlutě natřené domy, řemeslnická dílny, krejčí za 1 den ušijí cokoliv",
+    "🌾 Sapa a rýžové terasy – výlet vlákem z Hanoje, pěší trek přes vesnice etnik Hmong a Dao",
+    "🗼 Dobývání věže Delta MeKong – lodní výlet mezi mangrovy a plovoucími rybník, degustace tropického ovoce",
+    "🏖️ Phu Quoc Island – palmové pláže na jihu, lov perly, továrna na rybi omáčku (nuoc mam)",
+    "🍲 Bún bò Huế – ostřejší verze pho ze starého hlavního města Huế, s hovězím a citronovou trávou",
+    "🌊 Mũi Né – písečné duny u pobřeží, kitesurf resort a červené i bílé duny za úsvitu"
+  ],
+  weather:[
+    {icon:"☀️",temp:"20 °C",desc:"Sever: chladno. Jih: teplé sucho"},
+    {icon:"🌤️",temp:"21 °C",desc:"Střední: déšť. Jih: suché teplo"},
+    {icon:"☀️",temp:"24 °C",desc:"Sever: teplé. Jih: nejlepší čas"},
+    {icon:"🌤️",temp:"28 °C",desc:"Teplo, přeháňky na severu"},
+    {icon:"🌦️",temp:"30 °C",desc:"Horko, přeháňky"},
+    {icon:"🌧️",temp:"30 °C",desc:"Dešťová sezóna na jihu"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deště, levnější"},
+    {icon:"🌧️",temp:"29 °C",desc:"Silné deště na jihu"},
+    {icon:"🌦️",temp:"27 °C",desc:"Přechod, Hoi An skvělé"},
+    {icon:"🌤️",temp:"26 °C",desc:"Střed & sever: nejlepší čas"},
+    {icon:"🌤️",temp:"24 °C",desc:"Sever i jih příjemné"},
+    {icon:"☀️",temp:"22 °C",desc:"Jih: suché, Sever: chladno"}
+  ]},
+
+"Srí Lanka":{flag:"🇱🇰",flight_pp:480,hotel_night:50,food_pp:20,services_pp:15,color:"#FDD835",vibe:"Malebná",
+  comment:"Kompaktní ostrov plný kontrastů – čajové plantáže, starověká království, sloni v divočině a pláže. Ideální pro kulturně-přírodní dovolenou.",
+  act:["Sigiriya lví skála","safari Yala","čajové plantáže Nuwara Eliya","chrám zubu Kandy","kite surfing"],
+  must_see:[
+    "🦁 Sigiriya – výstup po schodech vytesaných ve skále na vrchol, fresky lvic v půlce cesty",
+    "🐘 Minneriya NP – největší shlukování slonů v Asii (srpen–září), stáda až 200 kusů u jezera",
+    "🚂 Vlak z Kandy do Ella – nejkrásnější vlakový výlet v Asii, sedíš ve dveřích s nohama ven",
+    "🌿 Čajové plantáže Nuwara Eliya – prohlídka továrny na čaj a degustace Ceylon Tea přímo u pramene",
+    "🏖️ Mirissa – sledování velryb (prosinec–duben), modré velryby nejsnadněji spatřit na světě",
+    "⛪ Chrám zubu (Maligawa) v Kandii – nejposvátnější buddhistický chrám na Srí Lance, se zubem Buddhy",
+    "🏄 Arugam Bay – nejlepší surfové vlny na východním pobřeží, relaxovaná vesnice s bungalovy",
+    "🐆 Safari Yala NP – největší hustota leopardů na světě, jeep safari za svítání",
+    "🌊 Galle Fort (UNESCO) – holandské opevnění na mysu, kolonialní kavárny a galerie uvnitř hradeb",
+    "🐊 Crocodile Rock v Bentotě – kajak nebo člun podél řeky Madu s krokodýly, kormorány a mangrovami"
+  ],
+  weather:[
+    {icon:"☀️",temp:"30 °C",desc:"Západ: sucho, nejlepší čas"},
+    {icon:"☀️",temp:"31 °C",desc:"Západ: skvělé"},
+    {icon:"🌤️",temp:"32 °C",desc:"Celý ostrov příjemný"},
+    {icon:"🌤️",temp:"32 °C",desc:"Teplé, sem tam přeháňky"},
+    {icon:"🌦️",temp:"31 °C",desc:"Jihozápad: déšť"},
+    {icon:"🌧️",temp:"29 °C",desc:"Západ: monsun"},
+    {icon:"🌧️",temp:"28 °C",desc:"Západ: déšť, Východ: sucho"},
+    {icon:"🌦️",temp:"28 °C",desc:"Přechodné"},
+    {icon:"🌤️",temp:"29 °C",desc:"Sever a východ skvělé"},
+    {icon:"☀️",temp:"29 °C",desc:"Západ se vrací sucho"},
+    {icon:"🌦️",temp:"29 °C",desc:"Severovýchod: déšť"},
+    {icon:"☀️",temp:"29 °C",desc:"Západ: skvělý čas"}
+  ]},
+
+"Indie":{flag:"🇮🇳",flight_pp:480,hotel_night:40,food_pp:18,services_pp:12,color:"#FF8F00",vibe:"Intenzivní",
+  comment:"Indie je intenzivní zážitek – barvy, vůně a neuvěřitelná architektura. Rájasthán se zlatými paláci nebo Kerala s backwaters jsou ikonické destinace.",
+  act:["Tádž Mahal","Jaisalmer zlaté město","houseboating Kerala","indická kuchyně","Váránasí u Gangy"],
+  must_see:[
+    "🕌 Tádž Mahal v Agra – přijdi 30 min před otevřením pro zlaté ranní světlo, páteční zavírání",
+    "🏰 Amber Fort u Jaipuru – výjezd na slonovi nebo pěšky, zlaté výhledy na okolní hory",
+    "🚣 Plavba po Ganze ve Váránasí – ranní sunrise plavba, sledování pohřebních rituálů na ghátech",
+    "🎨 Holi festival (únor–březen) – největší barevný festival světa, Mathura nebo Delhi pro autentický zážitek",
+    "🏖️ Houseboat na Kerala Backwaters – dva dny na plovoucím domku mezi mangrovy, rýžovými poli a mostyčky",
+    "🌅 Západ slunce z pevnosti Mehrangarh v Jodhpuru – výhled na modré město a Rajastánskou poušť",
+    "🐅 Safari v Ranthambhore NP – nejlepší šance vidět tygra v přirozené přírodě v Indii",
+    "🍛 Thali v místní dhaba (silniční restaurace) – celá vegetariánská hostina za 100–200 rupií (30–60 Kč)",
+    "⛵ Backpackerská cesta přes Goa – koloniální Portuguesa architektura, pláže a noční trhy",
+    "🏯 Červená pevnost v Dillí (Lal Qila) – moghulská architektura, světelná show večer, UNESCO"
+  ],
+  weather:[
+    {icon:"☀️",temp:"22 °C",desc:"Sever: ideální sucho. Jih: příjemné"},
+    {icon:"☀️",temp:"25 °C",desc:"Sever: skvělé. Jih: teplé"},
+    {icon:"☀️",temp:"30 °C",desc:"Sever: horko přichází"},
+    {icon:"🔆",temp:"35 °C",desc:"Vedro na severu"},
+    {icon:"🔆",temp:"38 °C",desc:"Extrémní horko před monzunem"},
+    {icon:"🌧️",temp:"33 °C",desc:"Monzun přichází"},
+    {icon:"🌧️",temp:"30 °C",desc:"Monzun, silné deště"},
+    {icon:"🌧️",temp:"30 °C",desc:"Deštivo"},
+    {icon:"🌤️",temp:"28 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"26 °C",desc:"Skvělý čas – sucho a teplo"},
+    {icon:"☀️",temp:"23 °C",desc:"Příjemné, suché"},
+    {icon:"☀️",temp:"21 °C",desc:"Ideální – chladné ráno, teplý den"}
+  ]},
+
+"Maledivy":{flag:"🇲🇻",flight_pp:600,hotel_night:300,food_pp:50,services_pp:30,color:"#00ACC1",vibe:"Luxusní",
+  comment:"Definice ráje – bungalovy nad vodou, korálové útesy a křišťálově čisté moře. Drahá destinace bez kompromisů, ideální pro líbánky.",
+  act:["bungalov nad vodou","šnorchlování s rejnoky","potápění korálový útes","soukromá pláž","sunset cruise"],
+  must_see:[
+    "🤿 Šnorchlování s rejnoky u písečných lavic – manta paprsky, žraloci kladivounů a barevné korály",
+    "🛖 Snídaně podávána do vody na plovoucí plošinu – quintessential Maldives experience",
+    "🌅 Bioluminiscenční pláž v noci – mikroorganismy svítí v přívoji, léto–podzim, Beach Walk at Night",
+    "🛥️ Sunset fishing cruise – tradiční dívání na lovení tuňáků, večeře z vlastního úlovku",
+    "🐠 Potápění s whale sharks u South Ari Atoll – sezonní výskyt, nejlepší říjen–prosinec",
+    "🏖️ Vlastní ostrov – výlet na opuštěný písečný ostrov (sandbank), hodina přeplavání s čistou vodou",
+    "🌊 Surfování v Chickens nebo Cokes – worldclass vlny u North Male Atoll",
+    "🍣 Maledivské rybí kari (mas riha) – lokální kuchyně daleko levnější než resort restaurace",
+    "📸 Nadvodní bungalov – přímý přístup do moře z terasy, průzračná voda, život mezi korálovými rybami",
+    "🚤 Výlet lodí na místní ostrov (local island) – Maafushi nebo Guraidhoo, autentická maledivská kultura"
+  ],
+  weather:[
+    {icon:"☀️",temp:"29 °C",desc:"Sucho, skvělé pro plážování"},
+    {icon:"☀️",temp:"30 °C",desc:"Nejlepší čas – sucho"},
+    {icon:"☀️",temp:"31 °C",desc:"Skvělé, moře průzračné"},
+    {icon:"🌤️",temp:"31 °C",desc:"Příjemné"},
+    {icon:"🌦️",temp:"30 °C",desc:"Začínají přeháňky"},
+    {icon:"🌧️",temp:"29 °C",desc:"Dešťová sezóna"},
+    {icon:"🌦️",temp:"29 °C",desc:"Deštivo, levnější"},
+    {icon:"🌦️",temp:"29 °C",desc:"Deštivo"},
+    {icon:"🌦️",temp:"29 °C",desc:"Přechodné"},
+    {icon:"☀️",temp:"29 °C",desc:"Sucho se vrací"},
+    {icon:"☀️",temp:"29 °C",desc:"Příjemné, méně turistů"},
+    {icon:"☀️",temp:"29 °C",desc:"Skvělý čas, sezóna začíná"}
+  ]},
+
+"Filipíny":{flag:"🇵🇭",flight_pp:560,hotel_night:50,food_pp:20,services_pp:15,color:"#1565C0",vibe:"Ostrovní",
+  comment:"Přes 7 000 ostrovů. Palawan s laguny je nejkrásnější destinací světa, Boracay pro plážovou zábavu, Siargao pro surf.",
+  act:["laguna El Nido Palawan","Boracay White Beach","potápění Tubbataha","čokoládové kopce Bohol","island hopping"],
+  must_see:[
+    "🌊 El Nido Palawan – island hopping mezi lagůnami, skalní oblouky a průzračné zátoky",
+    "🤿 Tubbataha Reef (UNESCO) – nejlépe zachovalý korálový útes v Asii, dostupný jen live-aboard dive trip",
+    "🍫 Čokoládové kopce Bohol – unikátní zemní pyramidy, motocyklem projíždíš kolem 1 700 kopců",
+    "🐟 Whaleshark watching u Oslob – obrovské žraloci velrybí při ranním šnorchlování (etické kontroverze)",
+    "🌋 Sopka Mayon u Legaspi – dokonalý sopečný kužel, výhled z kakaových plantáží",
+    "🏄 Siargao – surfová vlna Cloud 9, nejlepší v jihovýchodní Asii pro pokročilé",
+    "🚣 Underground River Puerto Princesa (UNESCO) – podzemní řeka 8 km délky, loďka přes jeskyně",
+    "🦎 Tarsier Sanctuary Bohol – nejmenší primáti světa, noční živočichové velký jak pomeranč",
+    "🏖️ Nacpan Beach Palawan – dvojitá 8km pláž, minimum turistů, stín kokosových palem",
+    "🐬 Delfíni a kosatky u Tanon Strait – Cebu průliv hostí největší populaci delfínů v Asii"
+  ],
+  weather:[
+    {icon:"☀️",temp:"28 °C",desc:"Sucho – ideální čas"},
+    {icon:"☀️",temp:"29 °C",desc:"Nejlepší sezóna"},
+    {icon:"☀️",temp:"31 °C",desc:"Teplé, suché"},
+    {icon:"☀️",temp:"32 °C",desc:"Horko, stále suché"},
+    {icon:"🌤️",temp:"32 °C",desc:"Začínají přeháňky"},
+    {icon:"🌧️",temp:"30 °C",desc:"Dešťová sezóna"},
+    {icon:"🌧️",temp:"29 °C",desc:"Silné deště, tajfúny"},
+    {icon:"🌧️",temp:"29 °C",desc:"Tajfúny možné"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivo"},
+    {icon:"🌦️",temp:"29 °C",desc:"Deště ustupují"},
+    {icon:"🌤️",temp:"28 °C",desc:"Sucho přichází"},
+    {icon:"☀️",temp:"28 °C",desc:"Skvělá sezóna"}
+  ]},
+
+"Dubaj":{flag:"🇦🇪",flight_pp:280,hotel_night:140,food_pp:50,services_pp:40,color:"#FFB300",vibe:"Okázalá",
+  comment:"Město superlativů – Burdž Chalífa, poušť, luxus. Kombinuje poušť s futuristickou architekturou. Ideální říjen–duben, léto nesnesitelné.",
+  act:["Burdž Chalífa","safari v poušti","Dubai Mall & Souk","zlatý trh","jachting Dubai Marina"],
+  must_see:[
+    "🏙️ Burdž Chalífa Top (148. nebo 124. patro) – rezervuj online, vizibilita na 80 km, západ slunce",
+    "🌊 Dubaj Fontána – největší tanečnicí fontána světa před Dubai Mall, show každých 30 min večer (zdarma)",
+    "🐪 Pouštní safari 4x4 – dune bashing, jízda na velbloudu, sandboarding a beduínský tábor se shisha",
+    "🛍️ Zlatý souk a Spice souk v Deira – autentický orientální trh, smlouvání povinné",
+    "🏄 Kitesurf nebo wakeboard v Dubai Creek Harbour – moderní přístav s výhledem na Burdž Khalifa",
+    "🌅 Sunrise z Jabal Jais v Ras Al Khaimah – nejdelší zip line světa přes hory",
+    "🎡 Dubai Frame – 150m vysoký obdélníkový rám s prosklenou podlahou, výhled na Starý i Nový Dubaj",
+    "🍽️ Al Fahidi historická čtvrť – nejstarší část Dubaje, Muzeum Dubaje v pevnosti z 1787",
+    "🌃 Yacht dinner na Dubai Marina – večeře na lodi s výhledem na mrakodrapy",
+    "❄️ Ski Dubai v Mall of the Emirates – lyžování ve 30stupňovém vedru v obrovském středisku"
+  ],
+  weather:[
+    {icon:"☀️",temp:"20 °C",desc:"Ideální – příjemné a suché"},
+    {icon:"☀️",temp:"22 °C",desc:"Skvělé, teplé"},
+    {icon:"☀️",temp:"26 °C",desc:"Výborné"},
+    {icon:"☀️",temp:"32 °C",desc:"Teplé, ještě únosné"},
+    {icon:"🔆",temp:"38 °C",desc:"Velmi horko"},
+    {icon:"🔆",temp:"41 °C",desc:"Vedro – jen bazén"},
+    {icon:"🔆",temp:"43 °C",desc:"Extrémní horko, nedoporučeno"},
+    {icon:"🔆",temp:"43 °C",desc:"Nesnesitelné vedro"},
+    {icon:"🔆",temp:"38 °C",desc:"Stále velmi horko"},
+    {icon:"☀️",temp:"33 °C",desc:"Horko, ale únosné"},
+    {icon:"☀️",temp:"27 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"22 °C",desc:"Ideální sezóna"}
+  ]},
+
+"Singapur":{flag:"🇸🇬",flight_pp:560,hotel_night:150,food_pp:45,services_pp:35,color:"#E53935",vibe:"Futuristická",
+  comment:"Čistý, bezpečný a fascinující city-state. Gardens by the Bay, Marina Bay Sands a hawker food scéna. Ideální jako zastávka při cestě dál.",
+  act:["Gardens by the Bay","Marina Bay Sands infinity pool","hawker centra","Universal Studios","Singapore Zoo"],
+  must_see:[
+    "🌿 Gardens by the Bay a Supertree Grove – laserová show Supertrees každý večer (zdarma), Cloud Forest",
+    "♾️ Marina Bay Sands Infinity Pool – nejfotografovanější bazén světa na 57. patře (přístup pro hosty hotelu)",
+    "🍜 Hawker Centre Maxwell nebo Lau Pa Sat – Hainanese chicken rice, Char Kway Teow, Satay za 2–5 SGD",
+    "🦁 Singapurská Zoo nebo Night Safari – nejlepší zoo na světě, noční prohlídka s pochodněmi",
+    "🏝️ Sentosa Island – Universal Studios, plážování, cable car, S.E.A. Aquarium",
+    "🌃 Clarke Quay v noci – řada nástupních loděk a barů podél řeky Singapur, výhled na Colonial District",
+    "🎨 National Gallery Singapore – bývalý Nejvyšší soud a radnice, kolekce jihovýchodní asijské moderny",
+    "🚡 Lanovka na Sentosa z Mount Faber – nejlepší pohled na přístav a okolní ostrovy",
+    "🧁 Katong Laksa v Peranakan čtvrti – ostré kuřecí kari s rýžovými nudlemi, singapurské specifikum",
+    "🌆 Výhled z Henderson Waves Bridge – vlnitý chodník ve výšce 36 m nad zemí přes přírodu Henderson Park"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"26 °C",desc:"Nejteplejší a nejdeštivější"},
+    {icon:"🌦️",temp:"27 °C",desc:"Teplo, deštivé"},
+    {icon:"🌦️",temp:"28 °C",desc:"Teplé, přeháňky"},
+    {icon:"☀️",temp:"29 °C",desc:"Méně deštů"},
+    {icon:"☀️",temp:"29 °C",desc:"Relativně suchý"},
+    {icon:"🌦️",temp:"29 °C",desc:"Teplé, odpolední bouřky"},
+    {icon:"🌦️",temp:"28 °C",desc:"Teplé, odpolední deště"},
+    {icon:"🌦️",temp:"28 °C",desc:"Podobné"},
+    {icon:"🌦️",temp:"28 °C",desc:"Teplé, přeháňky"},
+    {icon:"🌦️",temp:"28 °C",desc:"Teplé a vlhké"},
+    {icon:"🌦️",temp:"27 °C",desc:"Deštivé"},
+    {icon:"🌧️",temp:"26 °C",desc:"Nejdeštivější období"}
+  ]},
+
+"Izrael":{flag:"🇮🇱",flight_pp:280,hotel_night:100,food_pp:35,services_pp:25,color:"#1565C0",vibe:"Historická",
+  comment:"Izrael je unikátní mix náboženské historie, moderního Tel Avivu a přírodních divů. Jeruzalém, Mrtvé moře, poušť Negev a party centrum Tel Aviv.",
+  act:["Jeruzalém Starý Město","Mrtvé moře","Tel Aviv plaža & noční život","Masada pevnost","poušť Negev"],
+  must_see:[
+    "🕌 Jeruzalémský Starý Město – čtvrť za čtvrtí: Mešita Al-Aqsa, Zeď nářků, Kostel Hrobu Páně – vše v 1 km²",
+    "🌊 Plavání v Mrtvém moři – koupaliště Ein Bokek, floating bez úsilí a bahenní maska na obličej",
+    "🏖️ Tel Aviv pláže a Rothschild Blvd – bauhaus architektura (UNESCO), nejlepší hummus, noční život",
+    "🍃 Masada pevnost – kabelovou nebo pěšky Hadí stezkou, výhled na Mrtvé moře, příběh odporu Židů",
+    "🌺 Baha\'i zahrady v Haifě (UNESCO) – 19 teras symetricky sesazených na hoře Karmel",
+    "🚢 Akko (Akr) staré město (UNESCO) – křížácké podzemí, osmanský bazar, výborné arabské jídlo",
+    "🏺 Muzeum Izraele v Jeruzalémě – svitky od Mrtvého moře originály, model Jeruzaléma v době 2. chrámu",
+    "🍢 Šwarma a falafel v Mahane Yehuda tržišti – životní hummus u Abu Hassan nebo Lina v Jeruzalémě",
+    "🏔️ Ramon Crater (Makhtesh Ramon) – největší erozní kráter světa v Negevské poušti, geologický zázrak",
+    "🤿 Potápění v Eilatu – korálový útes Rudého moře přímo z pláže, delfíni v Dolphin Reef"
+  ],
+  weather:[
+    {icon:"🌤️",temp:"13 °C",desc:"Příjemné, deštivé"},
+    {icon:"🌤️",temp:"15 °C",desc:"Mírné, občas déšť"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"24 °C",desc:"Ideální, sucho"},
+    {icon:"☀️",temp:"28 °C",desc:"Horko, málo turistů"},
+    {icon:"🔆",temp:"31 °C",desc:"Vedro"},
+    {icon:"🔆",temp:"33 °C",desc:"Horko, pláže plné"},
+    {icon:"🔆",temp:"33 °C",desc:"Nejhorší vedro"},
+    {icon:"☀️",temp:"30 °C",desc:"Teplé, příjemné"},
+    {icon:"☀️",temp:"26 °C",desc:"Skvělé podzimní teplo"},
+    {icon:"🌤️",temp:"20 °C",desc:"Příjemné"},
+    {icon:"🌤️",temp:"14 °C",desc:"Mírné"}
+  ]},
+
+// ════════════════════════ AFRIKA ════════════════════════
+
+"Egypt":{flag:"🇪🇬",flight_pp:280,hotel_night:55,food_pp:20,services_pp:15,color:"#F9A825",vibe:"Historická",
+  comment:"Kolébka civilizace – pyramidy v Gíze, chrámy v Luxoru, plavba po Nilu. Hurghada a Sharm nabídnou pláže s potápěním v Rudém moři.",
+  act:["Pyramidy & Sfinga","plavba po Nilu","Luxor & Karnak","potápění Rudé moře","trh Khan el-Khalili"],
+  must_see:[
+    "🏛️ Pyramidy v Gíze za svítání – přijď první, fotografie bez turistů a krámy, vstup do jedné pyramidy",
+    "⛵ Falúka plavba po Nilu z Assuánu – dvoudenní plavba tradiční dřevěnou lodí přes Edfu na Kom Ombo",
+    "🌅 Západ slunce nad Luxorem z Doliny králů – výstup na horu po neoznačené stezce za průvodcem",
+    "🤿 Potápění v Dahab – Blue Hole (pozor na nebezpečí) nebo Canyon lokalita, klidný potápěčský resort",
+    "🏛️ Muzeum Národní civilizace nebo Egyptské muzeum v Káhiře – zlatá maska Tutanchamona, mumie",
+    "🕌 Khan el-Khalili a al-Mu\'izz ulice – středověký islámský Káhira, kawárna El Fishawi z roku 1773",
+    "🏺 Chrámy Abu Simbel – letecky nebo nočním busem z Assuánu, Ramesses II. 66 m v skalním masivu",
+    "🌊 Šnorchlování v Sharm el-Sheikh nebo Hurghada – Tiran Island nebo Giftun Island, tisíce ryb",
+    "🐪 Větrný pohyb pouští u Aswánu – projíždění na velbloudu při západu slunce",
+    "🌟 Noční show světla na Pyramidách – každý večer, trochu kýčovité ale atmosferické"
+  ],
+  weather:[
+    {icon:"☀️",temp:"20 °C",desc:"Ideální – příjemné sucho"},
+    {icon:"☀️",temp:"22 °C",desc:"Skvělé"},
+    {icon:"☀️",temp:"26 °C",desc:"Teplé, výborné"},
+    {icon:"☀️",temp:"30 °C",desc:"Začíná být horko"},
+    {icon:"🔆",temp:"34 °C",desc:"Velmi horko"},
+    {icon:"🔆",temp:"37 °C",desc:"Vedro, Hurghada ok"},
+    {icon:"🔆",temp:"38 °C",desc:"Extrémní horko – jen u moře"},
+    {icon:"🔆",temp:"38 °C",desc:"Vrchol vedra"},
+    {icon:"🔆",temp:"34 °C",desc:"Stále horko"},
+    {icon:"☀️",temp:"30 °C",desc:"Příjemné moře"},
+    {icon:"☀️",temp:"25 °C",desc:"Výborný čas"},
+    {icon:"☀️",temp:"21 °C",desc:"Ideální sezóna"}
+  ]},
+
+"Maroko":{flag:"🇲🇦",flight_pp:180,hotel_night:60,food_pp:20,services_pp:15,color:"#E53935",vibe:"Smyslová",
+  comment:"Maroko okouzlí barvami médín, vůní koření a kontrastem pouště s Atlantikem. Marrákeš, Fès, modré Chefchaouen a bivak v Sahaře.",
+  act:["médína Marrákeš","nocování v Sahaře","Chefchaouen modré město","hammam","tádžin & kuskus"],
+  must_see:[
+    "🧭 Ztratit se v médině Fezu – nejstarší střední věk médína na světě, labyrint 9 000 uliček, průvodce nutný",
+    "🐪 Bivak v Sahaře u Merzouga – přejezd na velbloudu za západ slunce, noc v berberskémtanu pod hvězdami",
+    "🔵 Chefchaouen – modré město v horách Rifu, snídaně na střeše s výhledem na terasy",
+    "🏙️ Djemaa el-Fna v Marrákešu – největší venkovní divadlo světa, akrobaté, hadí zaklínači, večeře u stánku",
+    "🛁 Hammam – tradiční marocká parní lázeň s kese (exfoliací), veřejný hammam za 30 Kč",
+    "🏺 Kožiářský souk (Chouara Tannery) ve Fezu – výhled z balkonů obchodů, nejbarevnější místo v Maroku",
+    "🌊 Essaouira – atlantické přístavní město s modrými loďkami, windsurf a fortifikace Orson Welles",
+    "🍵 Gunpowder čaj v berberkém domu – zelený čaj s mátou a cukrem, rituál pohostinnosti",
+    "🏔️ Trek v pohoří Atlas – výstup na Jbel Toubkal (4 167 m), nejvyšší horu severní Afriky za 2 dny",
+    "🎨 Medersa Ben Youssef v Marrákešu – nejkrásnější islámská škola v Maroku, zeluo-modrá zdobení"
+  ],
+  weather:[
+    {icon:"🌤️",temp:"15 °C",desc:"Mírné, příjemné"},
+    {icon:"🌤️",temp:"17 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"21 °C",desc:"Příjemné, méně turistů"},
+    {icon:"☀️",temp:"24 °C",desc:"Teplé, ideální"},
+    {icon:"☀️",temp:"28 °C",desc:"Horko přichází"},
+    {icon:"🔆",temp:"33 °C",desc:"Horko, Sahara pekelná"},
+    {icon:"🔆",temp:"36 °C",desc:"Vedro, zejména vnitrozemí"},
+    {icon:"🔆",temp:"36 °C",desc:"Vrchol vedra"},
+    {icon:"☀️",temp:"30 °C",desc:"Teplo, příjemnější"},
+    {icon:"☀️",temp:"24 °C",desc:"Ideální podzim"},
+    {icon:"🌤️",temp:"19 °C",desc:"Příjemné"},
+    {icon:"🌤️",temp:"15 °C",desc:"Mírné, méně turistů"}
+  ]},
+
+"Keňa":{flag:"🇰🇪",flight_pp:520,hotel_night:100,food_pp:35,services_pp:25,color:"#1B5E20",vibe:"Divoká",
+  comment:"Domov největšího putování zvěře – Velká migrace v Masai Maře. Národní parky jsou vynikající, Zanzibar doplní pláž.",
+  act:["safari Masai Mara","Velká migrace gnú","Amboseli – sloni","potápění Mombasa","masajská vesnice"],
+  must_see:[
+    "🦁 Safari v Masai Mara – Big Five v jednom parku, ranní výjezd 4x4, guide-naturalist povinný",
+    "🦓 Velká migrace (červenec–říjen) – statisíce gnú překračují řeku Mara, křižování je dramatické",
+    "🏔️ Výstup na Kilimandžáro z keňské strany – trasa přes Tanzanii, ale keňská strana je odrazovým místem",
+    "🐘 Amboseli NP – sloni s Kilimandžárem v pozadí, nejfotografičtější záběr v celé Africe",
+    "🌅 Jezero Nakuru – plameňáci, nosorožci a výhled z vyhlídky Baboon Cliff",
+    "🏖️ Diani Beach u Mombasy – bílá korálová pláž, potápění u Wasini Island, atrakce colobus opice",
+    "🤿 Malindi Marine NP – šnorchlování s mořskými želvami a pestrobarevnými rybkami",
+    "🎭 Masajská vesnice – tradiční tanec, výskok, koupení šperků přímo od výrobce (ne turistický kemp)",
+    "☕ Ochutnat keňskou kávu na kafové farmě – Kericho nebo Kiambu, kávové turista jsou vítáni",
+    "🌊 Hell\'s Gate NP – gejzíry, soutěsky a jízda na kole mezi zebry a žirafami"
+  ],
+  weather:[
+    {icon:"☀️",temp:"26 °C",desc:"Sucho – ideální safari"},
+    {icon:"☀️",temp:"27 °C",desc:"Teplé, suché"},
+    {icon:"🌦️",temp:"26 °C",desc:"Dlouhé deště přicházejí"},
+    {icon:"🌧️",temp:"24 °C",desc:"Deštivé, safari možné"},
+    {icon:"🌦️",temp:"22 °C",desc:"Deštivo"},
+    {icon:"☀️",temp:"21 °C",desc:"Sucho, chladno v noci"},
+    {icon:"☀️",temp:"21 °C",desc:"Migrace! Nejlepší čas"},
+    {icon:"☀️",temp:"22 °C",desc:"Vrchol migrace, sucho"},
+    {icon:"🌦️",temp:"24 °C",desc:"Krátké deště"},
+    {icon:"🌦️",temp:"24 °C",desc:"Přechodné"},
+    {icon:"☀️",temp:"25 °C",desc:"Suchý čas"},
+    {icon:"☀️",temp:"25 °C",desc:"Ideální pro safari"}
+  ]},
+
+"Tanzanie":{flag:"🇹🇿",flight_pp:550,hotel_night:120,food_pp:40,services_pp:30,color:"#4CAF50",vibe:"Epická",
+  comment:"Kilimandžáro, Serengeti a Zanzibar – kombinace safari a pláže je nepřekonatelná. Vyžaduje delší pobyt (min. 12–14 dní).",
+  act:["Kilimandžáro trek","safari Serengeti","ostrov Zanzibar","Ngorongoro kráter","potápění Zanzibar"],
+  must_see:[
+    "⛰️ Kilimandžáro – výstup na 5 895 m, trasa Machame nebo Lemosho, aklimatizace nutná (5–8 dní)",
+    "🦒 Serengeti – stáda buvolů, gepardi a lvi, vzdálenější od davu než Masai Mara",
+    "🌋 Ngorongoro kráter – největší neporušený vulkanický kráter světa, safari v kráteru s Big Five",
+    "🏝️ Zanzibar – Stone Town (UNESCO), koupaliště Nungwi nebo Paje, výlety na Prisone Island se želvami",
+    "🌊 Mafia Island – neznámý ale vynikající potápěčský ráj s korály, žraloci velrybími a rybími hejna",
+    "🐆 Selous Game Reserve – největší game reserve na světě, boat safari po řece Rufiji",
+    "🏖️ Kitesurf v Paje, Zanzibar – stálé větry, levné kurzy, nádherná laguna za nízké vody",
+    "🎣 Rybolov na modrého marlina u Zanzibaru – světoznámé sportovní ryboloviště",
+    "🦅 Birding v Arusha NP – kolem 400 druhů ptáků, výstup na Mount Meru vedle Kilimandžára",
+    "🍺 Safari Lager nebo Kilimanjaro Beer u táboráku – rituál každého večera po safari"
+  ],
+  weather:[
+    {icon:"🌦️",temp:"28 °C",desc:"Deštivé pobřeží, safari ok"},
+    {icon:"🌦️",temp:"28 °C",desc:"Přechodné"},
+    {icon:"🌦️",temp:"27 °C",desc:"Deštivo"},
+    {icon:"🌧️",temp:"25 °C",desc:"Silné deště"},
+    {icon:"🌧️",temp:"24 °C",desc:"Deštivé"},
+    {icon:"☀️",temp:"22 °C",desc:"Sucho, chladno v noci"},
+    {icon:"☀️",temp:"22 °C",desc:"Ideální safari – sucho"},
+    {icon:"☀️",temp:"24 °C",desc:"Skvělé, sucho"},
+    {icon:"🌤️",temp:"25 °C",desc:"Krátké deště"},
+    {icon:"🌦️",temp:"26 °C",desc:"Přechodné"},
+    {icon:"🌦️",temp:"27 °C",desc:"Deštivé"},
+    {icon:"☀️",temp:"28 °C",desc:"Suché pobřeží, Zanzibar"}
+  ]},
+
+// ════════════════════════ AMERIKA ════════════════════════
+
+"USA (New York)":{flag:"🇺🇸",flight_pp:400,hotel_night:200,food_pp:65,services_pp:55,color:"#1A237E",vibe:"Pulzující",
+  comment:"Město, které nikdy nespí – Broadway, Central Park, muzea a nejlepší gastronomická scéna USA. Drahé, ale energii Manhattanu nezažijete jinde.",
+  act:["Central Park","Times Square & Broadway","MoMA & Metropolitan","Brooklyn Bridge","pizza & bagels"],
+  must_see:[
+    "🗽 Svoboda z Staten Island Ferry (zdarma) – nejlepší výhled na sochu Svobody bez vstupného",
+    "🎭 Broadway off-peak – lístky TKTS v Times Square den předem za 50% ceny, večerní show",
+    "🌆 High Line Park – nadzemní park na starých železničních kolejích, výhled na Chelsea a Hudson Yards",
+    "🏛️ Met Museum nebo MoMA – Met má doporučenou cenu (platíš co chceš), MoMA je fixní vstupné",
+    "🌳 Central Park pěšky nebo na kole – Belvedere Castle, Strawberry Fields, zoo a Jacqueline Lake",
+    "🍕 Pizzeria Di Fara v Brooklynu nebo Joe\'s Pizza – nejlepší NY pizza od rodinných provozů",
+    "🌉 Brooklyn Bridge při východu slunce – přejdi most z Manhattanu do Brooklynu, pak snídaně v Brooklynu",
+    "🎶 Jazz v Blue Note nebo Village Vanguard – legends of jazz, rezervace nutná, drink minimum",
+    "🏙️ One World Observatory (WTC) – výhled z 100. patra a muzeum 9/11 Memorial jsou nedaleko",
+    "🍜 Čtvrte Chinatown, Little Italy, Flushing – každá má své jídlo, Flushing je nejautentičtější"
+  ],
+  weather:[
+    {icon:"❄️",temp:"1 °C",desc:"Zima, sníh možný, klidnější"},
+    {icon:"❄️",temp:"2 °C",desc:"Chladné, proměnlivé"},
+    {icon:"🌤️",temp:"8 °C",desc:"Jaro přichází"},
+    {icon:"🌤️",temp:"14 °C",desc:"Příjemné jarní dny"},
+    {icon:"☀️",temp:"20 °C",desc:"Skvělé – teplé a slunné"},
+    {icon:"☀️",temp:"25 °C",desc:"Léto, parky plné lidí"},
+    {icon:"🔆",temp:"29 °C",desc:"Horko a vlhko"},
+    {icon:"🔆",temp:"28 °C",desc:"Horké léto"},
+    {icon:"☀️",temp:"23 °C",desc:"Zlatý podzim – ideální"},
+    {icon:"🌤️",temp:"16 °C",desc:"Příjemné"},
+    {icon:"🌦️",temp:"9 °C",desc:"Chladné"},
+    {icon:"❄️",temp:"3 °C",desc:"Vánoce v NYC"}
+  ]},
+
+"USA (Florida)":{flag:"🇺🇸",flight_pp:420,hotel_night:150,food_pp:55,services_pp:45,color:"#F57F17",vibe:"Sluneční",
+  comment:"Stát zábavy – Disney World, Kennedy Space Center, Miami Beach a Everglades. Pro rodiny s dětmi je to ideální destinace.",
+  act:["Walt Disney World","Miami South Beach","Everglades kajak","Kennedy Space Center","Key West"],
+  must_see:[
+    "🏰 Walt Disney World – Magic Kingdom, Epcot, Hollywood Studios – kupuj lístky online, FastPass nutný",
+    "🐊 Airboat tour v Everglades – adrenalínová jízda přes mokřady s průvodcem hledáš aligátory",
+    "🚀 Kennedy Space Center – přelet raketoplánu, dotek lunárního kamene, launch experience",
+    "🌴 Key West – Duval Street, přívoz na Dry Tortugas NP, nejjižnější bod USA (90 mil od Kuby)",
+    "🐬 Dolphin Research Center na Grassy Key – plavání s delfíny, zápis nutný měsíce předem",
+    "🏖️ South Beach Miami – Art Deco architektura na Ocean Drive, Wynwood Walls street art",
+    "🌊 Snorkeling v John Pennekamp Coral Reef SP – nejkrásnější podmořský park na floridských Klíčích",
+    "🎡 Universal Studios Orlando – Harry Potter Wizarding World, Jurassic World, Hogwarts Express",
+    "🏄 Cocoa Beach – nejbližší pláž k Orlandou, Ron Jon Surf Shop, levné surf lekce",
+    "🌅 Fort Lauderdale nebo Naples – klidnější alternativa Miami, plavba kanály nebo výhledy na západ slunce"
+  ],
+  weather:[
+    {icon:"☀️",temp:"20 °C",desc:"Ideální – sucho a příjemné teplo"},
+    {icon:"☀️",temp:"22 °C",desc:"Skvělé"},
+    {icon:"☀️",temp:"24 °C",desc:"Teplé"},
+    {icon:"☀️",temp:"27 °C",desc:"Horko začíná"},
+    {icon:"🌤️",temp:"30 °C",desc:"Horko, začínají bouřky"},
+    {icon:"🌧️",temp:"31 °C",desc:"Tropické bouřky"},
+    {icon:"🌧️",temp:"32 °C",desc:"Horko a denní bouřky"},
+    {icon:"🌧️",temp:"32 °C",desc:"Hurikánová sezóna"},
+    {icon:"🌦️",temp:"30 °C",desc:"Horko, bouřky"},
+    {icon:"☀️",temp:"27 °C",desc:"Teplé, méně turistů"},
+    {icon:"☀️",temp:"24 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"21 °C",desc:"Ideální zimní sluníčko"}
+  ]},
+
+"Mexiko":{flag:"🇲🇽",flight_pp:450,hotel_night:80,food_pp:30,services_pp:20,color:"#2E7D32",vibe:"Barvitá",
+  comment:"Zemí mayských ruin, barvitých měst a nádherného Karibiku. Cancún, Tulum, Mexiko City nebo gastronomická Oaxaca.",
+  act:["ruins Chichén Itzá","Cancún & Tulum cenotes","mexická kuchyně","Oaxaca centro","Frida Kahlo muzeum"],
+  must_see:[
+    "🏛️ Chichén Itzá – Maya pyramid El Castillo, Slunovratový efekt světla 21. března a 21. září",
+    "💧 Cenoty u Tulum – podzemní jeskyně s průzračnou vodou, Gran Cenote nebo Dos Ojos potápění",
+    "🏖️ Playa Norte na Isla Mujeres – nejkrásnější pláž Karibiku, přívoz z Cancúnu 20 min",
+    "🏙️ Mexico City Zócalo, Bellas Artes a Frida Kahlo muzeum – nejbohatší kulturní nabídka v Latinské Americe",
+    "🍴 Oaxaca gastronomy tour – mole negro, tlayudas, mezcal ochutnávka přímo u výrobce",
+    "🐋 Velrybí safari v Baja California (leden–březen) – šedé velryby přicházejí rodit do zátoky Guerrero Negro",
+    "⛪ San Cristóbal de las Casas v Chiapas – koloniální město mayských Čipasů, trhy a okolní indiánské vesnice",
+    "🌋 Teotihuacán pyramidy – Slunce a Měsíce 50 km od Mexico City, výstup na vrchol při západu slunce",
+    "🎉 Day of the Dead (1–2. listopadu) – pohrební slavnost s cukrovými lebkami a rodinným picnicem na hrobě",
+    "🦋 Monarch Butterfly Reserve v Michoacánu (listopadu–únoru) – miliony motýlů na stromech"
+  ],
+  weather:[
+    {icon:"☀️",temp:"27 °C",desc:"Karibik: ideální sucho"},
+    {icon:"☀️",temp:"28 °C",desc:"Skvělé"},
+    {icon:"☀️",temp:"30 °C",desc:"Teplé, moře průzračné"},
+    {icon:"🌤️",temp:"31 °C",desc:"Horko přichází"},
+    {icon:"🔆",temp:"32 °C",desc:"Horko"},
+    {icon:"🌧️",temp:"30 °C",desc:"Deštivá sezóna na Karibiku"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé, hurikány"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé, hurikány"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé"},
+    {icon:"🌤️",temp:"29 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"28 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"27 °C",desc:"Skvělý čas – sucho"}
+  ]},
+
+"Dominikánská republika":{flag:"🇩🇴",flight_pp:500,hotel_night:90,food_pp:30,services_pp:20,color:"#1B5E20",vibe:"Karibská",
+  comment:"Klasická karibská dovolená – all-inclusive, bílé pláže, palmy a rum. Punta Cana pro relaxaci, Santo Domingo pro historii.",
+  act:["pláže Punta Cana","all-inclusive resort","potápění","Santo Domingo staré město","rum & salsa"],
+  must_see:[
+    "🏖️ Playa Rincón – jedna z nejkrásnějších pláží Karibiku, dostupná jen lodí nebo 4x4 přes kopce",
+    "🐋 Velrybí safari ze Samany (leden–březen) – humpback velryby se páří v zátoce Samaná",
+    "🌊 Výlet na Isla Saona – karibský ostrov s přírodními bazény z hvězdice, celodenní výlet lodí",
+    "🏙️ Santo Domingo – Colón Cathedral (první katedrála Ameriky), Calle Las Damas, pevnost Ozama",
+    "💃 Merenque lekce – národní tanec Dominikánské republiky, výuka ve škole nebo v beach baru",
+    "🏄 Surfování v Cabarete – jeden z nejlepších kitesurfingových míst světa, trvalý vítr",
+    "🦜 Excurze do parku Los Haitises NP – mangrovové porosty, jeskynní malby Taíno indiánů, pelikány",
+    "🎺 Salsa večer v Santo Domingu – živá hudba v baru Guácara Taina vytesaném v jeskyni",
+    "🍹 Rum Barceló nebo Brugal ve výrobně – prohlídky rumové továrny s degustací",
+    "🌴 Waterfalls Damajaqua (27 waterfalls) – plávání přes řadu přírodních kaskád"
+  ],
+  weather:[
+    {icon:"☀️",temp:"27 °C",desc:"Sucho – skvělý čas"},
+    {icon:"☀️",temp:"27 °C",desc:"Ideální"},
+    {icon:"☀️",temp:"28 °C",desc:"Teplé, moře krásné"},
+    {icon:"🌤️",temp:"29 °C",desc:"Teplé, málo dešťů"},
+    {icon:"🌦️",temp:"30 °C",desc:"Začínají přeháňky"},
+    {icon:"🌧️",temp:"30 °C",desc:"Dešťová sezóna"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé, hurikány"},
+    {icon:"🌧️",temp:"29 °C",desc:"Hurikánová sezóna"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé"},
+    {icon:"🌤️",temp:"28 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"28 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"27 °C",desc:"Sezóna začíná"}
+  ]},
+
+"Kuba":{flag:"🇨🇺",flight_pp:480,hotel_night:70,food_pp:25,services_pp:20,color:"#C62828",vibe:"Nostalgická",
+  comment:"Kuba je jako zamrzlý čas – vintage auta, salsa, barevná koloniální architektura a doutníky. Havana a Trinidad jsou UNESCO klenoty. Berte hotovost.",
+  act:["Havana Malecón & Staré město","salsa El Floridita","Viñales – tabák","Trinidad","vintage taxi"],
+  must_see:[
+    "🚗 Výlet starým americkým autem – kolekce 50s Chevroletů a Buicků jezdí jako turistické taxi",
+    "🎵 Live salsa v Casa de la Música v Havanê – kubánci zde tančí, ne turisté, jdi ve středu",
+    "🏙️ Starý Havana (Habana Vieja) pěšky – Plaza de la Catedral, Plaza de Armas, Bar Bodeguita del Medio",
+    "🌿 Viñales Valley – jízda na koni přes tabákové plantáže, výzdoba jeskynní malby na skálách",
+    "🎶 Buena Vista Social Club v Santiago de Cuba nebo Havanê – legendární hudební večery",
+    "🏖️ Varadero – nejdelší bílá pláž Karibiku (20 km), all-inclusive resorty nebo jen pláž",
+    "🍻 Mojito u Ernesta Hemingwaye – La Floridita pro daiquiri, Bodeguita del Medio pro mojito",
+    "🏺 Trinidad – nejlépe zachovalé koloniální město Kuby, Plaza Mayor a salsa v ulici",
+    "🦩 Cienaga de Zapata – největší mokřad Karibiku, plameňáci, krokodýli a Bay of Pigs historické místo",
+    "☕ Kubánský espresso – cortadito ráno v místní kafeteria za pár centů, nikdy ne v turistické kavárně"
+  ],
+  weather:[
+    {icon:"☀️",temp:"26 °C",desc:"Sucho, ideální"},
+    {icon:"☀️",temp:"27 °C",desc:"Skvělé"},
+    {icon:"☀️",temp:"29 °C",desc:"Teplé, slunné"},
+    {icon:"🌤️",temp:"30 °C",desc:"Teplé, sem tam přeháňka"},
+    {icon:"🌦️",temp:"30 °C",desc:"Začínají deště"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivá sezóna"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé, hurikány"},
+    {icon:"🌧️",temp:"29 °C",desc:"Hurikánová sezóna"},
+    {icon:"🌧️",temp:"29 °C",desc:"Deštivé"},
+    {icon:"🌤️",temp:"28 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"27 °C",desc:"Příjemné"},
+    {icon:"☀️",temp:"26 °C",desc:"Skvělý čas"}
+  ]},
+
+"Brazílie":{flag:"🇧🇷",flight_pp:600,hotel_night:80,food_pp:28,services_pp:22,color:"#1B5E20",vibe:"Živá",
+  comment:"Brazílie je zemí karnevalu, Amazonky a nádherných pláží. Rio s Kristem a Copacabanou, Iguazú vodopády a Amazonie jsou nezapomenutelné.",
+  act:["Kristus Vykupitel Rio","pláže Copacabana & Ipanema","vodopády Iguazú","Amazonie tour","karneval v Riu"],
+  must_see:[
+    "🌊 Rio – pláže Copacabana a Ipanema, výstup na Corcovado k Ježíšovi, výhled ze Sugarloaf",
+    "💃 Samba škola rehearsal v Riu (pátek a sobota večer) – vstupné 20–30 BRL, tančíš s místními",
+    "🌈 Karneval v Riu (únor) – sambodromo nebo Bloco de rua (pouliční blok), spontánní a nezapomenutelné",
+    "💧 Vodopády Iguazú – argentinská strana nabídne lepší výhled, brazilská panorama, dojdi k Devil\'s Throat",
+    "🐟 Amazonie lodge u Manausu – 3 noci v džungli, piranha fishing, noční kajakování, setkání s domorodci",
+    "🏖️ Jericoacoara – dunové pláže v Cearé, kite surfing a západ slunce z písečné duny",
+    "🎨 São Paulo – Museu do Ipiranga, galerie Pinacoteca a Vila Madalena street art",
+    "🌴 Fernando de Noronha – ostrovy s nejčistší vodou Brazílie, omezený počet turistů, přístup povolení",
+    "🦜 Pantanal – největší mokřad světa, leguáni, kapybary, divoké kočky a nejlepší pozorování ptáků",
+    "🌮 Churrascaria – brazilský gril, rodízio (nonstop přinášení masa), caipirinha s limou"
+  ],
+  weather:[
+    {icon:"🌧️",temp:"28 °C",desc:"Horko a deště (Rio)"},
+    {icon:"🌧️",temp:"28 °C",desc:"Karneval! Deštivo ale slavnostní"},
+    {icon:"🌦️",temp:"27 °C",desc:"Přechodné"},
+    {icon:"🌤️",temp:"26 °C",desc:"Méně dešťů"},
+    {icon:"☀️",temp:"24 °C",desc:"Suchší, příjemné"},
+    {icon:"☀️",temp:"22 °C",desc:"Suché zimní období"},
+    {icon:"☀️",temp:"22 °C",desc:"Ideální – suché a teplé"},
+    {icon:"☀️",temp:"23 °C",desc:"Skvělé"},
+    {icon:"🌤️",temp:"23 °C",desc:"Jaro, přeháňky"},
+    {icon:"🌦️",temp:"25 °C",desc:"Deštivé"},
+    {icon:"🌧️",temp:"27 °C",desc:"Deštivá sezóna"},
+    {icon:"🌧️",temp:"28 °C",desc:"Horko a deště"}
+  ]},
+
+"Kanada":{flag:"🇨🇦",flight_pp:480,hotel_night:140,food_pp:50,services_pp:30,color:"#C62828",vibe:"Přírodní",
+  comment:"Extrémní přírodní krása – skalnaté hory v Albertě, Niagarské vodopády, kosmopolitní Toronto a Vancouver. Ideální pro outdoorové milovníky.",
+  act:["Banff & Jasper NP","Niagarské vodopády","grizzly safari BC","Vancouver Island","Rocky Mountains"],
+  must_see:[
+    "🏔️ Icefields Parkway – nejkrásnější cesta světa, 232 km přes Banff a Jasper NP, ledovce a výhledy",
+    "🐻 Grizzly watching v Khutzeymateen BC – fjord přístupný jen lodí, grizzly matky s medvíďaty",
+    "💦 Niagara Falls za západ slunce a v noci – kanadská strana má lepší výhled, Maid of the Mist loď",
+    "🦅 Telegraph Cove – watching Orca kosatek v říjnu, plovoucí vesnice dřevěné na pilotech",
+    "🌲 Pacific Rim NP na Vancouver Island – prales staré hory, surfování Tofino a velrybí safari",
+    "🌈 Vancouver – Stanley Park kolem ostrova, Granville Island trh a chobotnice sushi",
+    "🏒 Hokej – lístek NHL v Torontu nebo Vancouveru, neuvěřitelná atmosféra, kanadský národní sport",
+    "🌌 Dark Sky Preserve v Jasper – nejlépe přístupný tmavý obloha v světě, hvězdárna a astrofotografie",
+    "🦌 Jasper NP jezerem Maligne – lodí na Spirit Island, elk a caribou na loukách",
+    "🍁 Quebec City v říjnu – podzimní listí kolem hradeb, Château Frontenac a Vieux-Québec (UNESCO)"
+  ],
+  weather:[
+    {icon:"❄️",temp:"-10 °C",desc:"Hluboká zima, lyžování"},
+    {icon:"❄️",temp:"-8 °C",desc:"Zima, lyžování"},
+    {icon:"🌨️",temp:"-2 °C",desc:"Zima ustupuje"},
+    {icon:"🌤️",temp:"7 °C",desc:"Jaro přichází"},
+    {icon:"🌤️",temp:"14 °C",desc:"Příjemné jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé léto"},
+    {icon:"☀️",temp:"22 °C",desc:"Nejlepší čas pro přírodu"},
+    {icon:"☀️",temp:"21 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"15 °C",desc:"Zlatý podzim – nádherné barvy"},
+    {icon:"🌤️",temp:"7 °C",desc:"Chladný podzim"},
+    {icon:"❄️",temp:"-2 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"-8 °C",desc:"Zima, lyžování"}
+  ]},
+
+"Peru":{flag:"🇵🇪",flight_pp:520,hotel_night:70,food_pp:22,services_pp:18,color:"#C62828",vibe:"Tajemná",
+  comment:"Machu Picchu je jedním ze sedmi divů světa, Lima má světoznámou gastronomii (ceviche!) a Amazonie volá k průzkumu.",
+  act:["Machu Picchu","Inca Trail trek","Lima ceviche","jezero Titicaca","Amazonie tour"],
+  must_see:[
+    "🏛️ Machu Picchu ranní mlha – přijď první bus (5:30 ráno), brána Slunce nebo výstup na Huayna Picchu",
+    "🚶 Inca Trail 4denní trek – přes 4 horské průsmyky, zbytky pevností, rezervace 6 měsíců předem",
+    "🌊 Titicacové jezero a plovoucí ostrovy Uros – výlet na rákosové ostrovy, přespání u rodiny na Taquile",
+    "🍽️ Lima gastronomická scéna – Ceviche v La Mar, Causa v Maido, Lima je 3x zvolena za nejlepší město Latinské Ameriky",
+    "🐦 Kolibříci a papoušci v Cloud Forest – výlet z Cusca do Santa Teresa, neznámá biologická diverzita",
+    "🏜️ Nasca Lines letecky – záhadné geoglyfy v poušti, viditelné jen z letadla, 30minutový let z Icy",
+    "🌋 Colca Canyon – dvakrát hlubší než Grand Canyon, kondori klouzají v termikách při svítání",
+    "🏺 Muzeum Larco v Limě – erotická keramika Moche civilizace a zlaté předkolumbovské šperky",
+    "🚣 Zálivy a pingvíni u Paracas – výlet lodí na Islas Ballestas, lachtan a tučňáci od zálivu Paracas",
+    "🍺 Chicha morada (fermentovaná kukuřice) nebo Pisco Sour – peruánský národní drink, Pisco je ze švestek"
+  ],
+  weather:[
+    {icon:"🌧️",temp:"22 °C",desc:"Deštivá sezóna v Andách"},
+    {icon:"🌧️",temp:"22 °C",desc:"Deštivé, Machu Picchu mlhavé"},
+    {icon:"🌦️",temp:"22 °C",desc:"Deště ustupují"},
+    {icon:"☀️",temp:"22 °C",desc:"Suchší, příjemné"},
+    {icon:"☀️",temp:"20 °C",desc:"Sucho, trochu chladno"},
+    {icon:"☀️",temp:"18 °C",desc:"Suchá sezóna, jasno"},
+    {icon:"☀️",temp:"17 °C",desc:"Nejlepší čas – sucho"},
+    {icon:"☀️",temp:"18 °C",desc:"Skvělé, suché"},
+    {icon:"🌤️",temp:"19 °C",desc:"Stále příjemné"},
+    {icon:"🌤️",temp:"20 °C",desc:"Přechodné"},
+    {icon:"🌦️",temp:"21 °C",desc:"Deštivo přichází"},
+    {icon:"🌧️",temp:"21 °C",desc:"Dešťová sezóna"}
+  ]},
+
+// ════════════════════════ OCEÁNIE ════════════════════════
+
+"Austrálie":{flag:"🇦🇺",flight_pp:950,hotel_night:130,food_pp:55,services_pp:35,color:"#E65100",vibe:"Dobrodružná",
+  comment:"Kontinent sám pro sebe – Sydney Opera, Uluru, Velký bariérový útes a unikátní wildlife. Dálky jsou obrovské, doporučujeme zaměřit se na jednu oblast.",
+  act:["Velký bariérový útes","Sydney Opera House","Uluru (Ayers Rock)","koaly & klokan","Blue Mountains"],
+  must_see:[
+    "🤿 Velký bariérový útes – přijedi lodí z Cairnsu na outer reef, šnorchlování nebo potápění s průvodcem",
+    "🦘 Kangaroo Island v SA – největší koncentrace divokých klokanů, wallaby, koal a mořských lvů",
+    "🏛️ Sydney Opera House – prohlídka interiéru nebo večerní koncert, výhled z Circular Quay přístavu",
+    "🌅 Uluru za úsvitu a soumraku – posvátná červená skála Anangu, obcházení pěšky 10 km",
+    "🐚 Whitsunday Islands – bílý písek Whitehaven Beach, plachetnice v tyrkysové vodě",
+    "🌿 Daintree Rainforest – nejstarší tropický les světa (135 milionů let), krokodýli a cassowary",
+    "🏄 Bondi Beach a Bondi to Coogee walk – chodník podél útesů, tidepool koupaliště, surf scene",
+    "🌌 Dark sky pozorování hvězd v Outback – bez světelného znečištění, Mléčná dráha jako pohled z jiné planety",
+    "🦎 Kakadu NP – aboridžinské skalní malby staré 20 000 let a neporušená mokřadní příroda",
+    "🚗 Great Ocean Road – 12 Apoštolů, vzdušné útesy a vlny Jižního oceánu, výlet z Melbourne"
+  ],
+  weather:[
+    {icon:"☀️",temp:"26 °C",desc:"Léto (jižní polokoule) – horko"},
+    {icon:"☀️",temp:"25 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"23 °C",desc:"Podzim přichází"},
+    {icon:"🌤️",temp:"18 °C",desc:"Příjemný podzim"},
+    {icon:"☀️",temp:"15 °C",desc:"Mírná zima"},
+    {icon:"☀️",temp:"12 °C",desc:"Zima (jižní polokoule)"},
+    {icon:"☀️",temp:"11 °C",desc:"Nejchladnější čas"},
+    {icon:"🌤️",temp:"13 °C",desc:"Zima ustupuje"},
+    {icon:"🌤️",temp:"17 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"21 °C",desc:"Příjemné jarní teplo"},
+    {icon:"☀️",temp:"23 °C",desc:"Teplé, turistická sezóna"},
+    {icon:"☀️",temp:"25 °C",desc:"Léto začíná"}
+  ]},
+
+"Nový Zéland":{flag:"🇳🇿",flight_pp:980,hotel_night:110,food_pp:50,services_pp:30,color:"#1B5E20",vibe:"Epická",
+  comment:"Krajina Pána prstenů – vulkány, fjordy, zelené pastviny. Dobrodružství na každém kroku, od bungee jumpingu po helikoptéru nad ledovci.",
+  act:["Milford Sound fjord","Rotorua gejzíry","bungee jumping Queenstown","Hobbiton filmový set","ledovce Franz Josef"],
+  must_see:[
+    "⛰️ Tongariro Alpine Crossing – 19 km vrcholový trek přes aktivní sopky Tongariro, jednodenní epopej",
+    "🛶 Milford Sound kruizem – fjord z oblíbené filmy, delfíni, tučňáci a vodopády přímo ze stěn fjordu",
+    "🎬 Hobbiton u Matamata – filmový set Středozemě, zachovalý s průvodcem, zelená anglická krajina",
+    "❄️ Ledovce Franz Josef nebo Fox – helikoptéra s přistáním na ledovci, modrý led a krevety",
+    "🏄 Surfování v Raglan – levicová vlna světové kvality, nejdelší breaker v NZ",
+    "🦜 Kiwi spotting v Te Anau – noční tour v ptačím centru, uvidíš živého kiwi zaručeně",
+    "🌌 Tekapo Dark Sky Reserve – nejlepší hvězdné nebe na jižní polokouli, Church of the Good Shepherd s hvězdami",
+    "🌋 Rotorua geotermální oblast – gejzíry v Wai-O-Tapu, bažiny a bahno, Māori kulturní večer",
+    "🏔️ Ben Lomond trek z Queenstown – 4–5 hodin nahoru, výhled na jezero Wakatipu a Remarkables",
+    "🦭 Kaikōura – šnorchlování s mořskými lvy, delfíni Dusky a keporkakové velryby v Pacifiku"
+  ],
+  weather:[
+    {icon:"☀️",temp:"20 °C",desc:"Léto (jižní polokoule), skvělé"},
+    {icon:"☀️",temp:"19 °C",desc:"Teplé léto"},
+    {icon:"🌤️",temp:"17 °C",desc:"Podzim, barvy listů"},
+    {icon:"🌤️",temp:"14 °C",desc:"Chladnoucí podzim"},
+    {icon:"🌦️",temp:"11 °C",desc:"Zima přichází"},
+    {icon:"❄️",temp:"8 °C",desc:"Zima, lyžování v Alpách"},
+    {icon:"❄️",temp:"7 °C",desc:"Nejchladnější"},
+    {icon:"🌤️",temp:"9 °C",desc:"Zima ustupuje"},
+    {icon:"☀️",temp:"12 °C",desc:"Jaro přichází"},
+    {icon:"☀️",temp:"15 °C",desc:"Příjemné jaro"},
+    {icon:"🌤️",temp:"17 °C",desc:"Teplé jaro"},
+    {icon:"☀️",temp:"19 °C",desc:"Léto začíná, skvělé"}
+  ]},
+};
+
+// ── META: bezpečnost, délka letu, víza, měna ──────────────────────────────
+// safety: 1(nebezpečné)–5(velmi bezpečné)
+// safety_txt: popis
+// fh: hodiny letu z Prahy
+// visa: "bez víza" / "e-víza" / "víza na místě" / "víza nutná"
+// cur: místní měna
+const META = {
+  "Španělsko": {safety:4,safety_txt:"Velmi bezpečné",fh:"3h",visa:"bez víza",cur:"EUR €",best_months:"máj,červen,září,říjen",lang_tip:"Španělsky pozdrav: ¡Hola! Děkuji: ¡Gracias! — angličtina ve turistických oblastech funguje, ve vnitrozemí méně",budget:"💰💰"},
+  "Itálie": {safety:4,safety_txt:"Velmi bezpečné",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"duben,květen,září,říjen",lang_tip:"Italsky pozdrav: Ciao! Děkuji: Grazie! — angličtina v turistických centrech ok, v malých restauracích méně",budget:"💰💰"},
+  "Řecko": {safety:4,safety_txt:"Bezpečné",fh:"3h",visa:"bez víza",cur:"EUR €",best_months:"duben,květen,září,říjen",lang_tip:"Řecky: Γεια σας (já sas)! Děkuji: Ευχαριστώ! — angličtina na ostrovech výborně funguje",budget:"💰💰"},
+  "Chorvatsko": {safety:4,safety_txt:"Velmi bezpečné",fh:"1,5h",visa:"bez víza",cur:"EUR €",best_months:"červen,září",lang_tip:"Chorvatsky: Dobar dan! Hvala! — angličtina funguje dobře, mladí lidé mluví výborně",budget:"💰💰"},
+  "Francie": {safety:3,safety_txt:"Bezpečné, pozor kapesní krádeže",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"duben,květen,září,říjen",lang_tip:"Francouzsky aspoň: Bonjour! Merci! — místní angličtinu znají ale oceňují snahu o francouzsky",budget:"💰💰💰"},
+  "Portugalsko": {safety:5,safety_txt:"Jedna z nejbezpečnějších zemí",fh:"3h",visa:"bez víza",cur:"EUR €",best_months:"duben,říjen",lang_tip:"Portugalsky: Olá! Obrigado/a! — angličtina výborně, zejména v Lisabonu a Portu",budget:"💰💰"},
+  "Rakousko": {safety:5,safety_txt:"Velmi bezpečné",fh:"1h (auto)",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen,prosinec",lang_tip:"Německy: Guten Tag! Danke! — němčina je nutnost, angličtina ve Vídni ok",budget:"💰💰"},
+  "Švýcarsko": {safety:5,safety_txt:"Jedna z nejbezpečnějších zemí",fh:"1,5h",visa:"bez víza",cur:"CHF Fr",best_months:"červen,červenec,srpen",lang_tip:"Němčina/Francouzština/Italština dle regionu — angličtina všude skvěle funguje",budget:"💰💰💰💰"},
+  "Norsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"3h",visa:"bez víza",cur:"NOK kr",best_months:"červen,červenec,srpen",lang_tip:"Norsky: Hei! Takk! — angličtina na skvělé úrovni, téměř každý mluví plynně",budget:"💰💰💰"},
+  "Island": {safety:5,safety_txt:"Nejbezpečnější země světa",fh:"3h",visa:"bez víza",cur:"ISK kr",best_months:"červen,červenec,srpen",lang_tip:"Islandsky: Hæ! Takk! — angličtina na výborné úrovni, turisté bez problémů",budget:"💰💰💰"},
+  "Maďarsko": {safety:4,safety_txt:"Bezpečné",fh:"1h (auto)",visa:"bez víza",cur:"HUF Ft",best_months:"duben,květen,září,říjen",lang_tip:"Maďarsky: Szia! Köszönöm! — angličtina v Budapešti ok, mimo méně; starší generace nerozumí",budget:"💰"},
+  "Polsko": {safety:4,safety_txt:"Bezpečné",fh:"1h (auto)",visa:"bez víza",cur:"PLN zł",best_months:"duben,červen,září",lang_tip:"Polsky: Dzień dobry! Dziękuję! — angličtina u mladých výborně, turistické centrum Krakova v pohodě",budget:"💰"},
+  "Bulharsko": {safety:3,safety_txt:"Bezpečné, opatrnost v noci",fh:"2h",visa:"bez víza",cur:"BGN лв",best_months:"červen,září",lang_tip:"Bulharsky: Здравейте! Благодаря! — angličtina v letoviscích, jinde méně; ×odmítnutí hlavou = souhlas!",budget:"💰"},
+  "Rumunsko": {safety:3,safety_txt:"Bezpečné, pozor na podvody",fh:"2h",visa:"bez víza",cur:"RON lei",best_months:"duben,září,říjen",lang_tip:"Rumunsky: Bună ziua! Mulțumesc! — angličtina u mladých ok, ve větších městech",budget:"💰"},
+  "Albánie": {safety:3,safety_txt:"Obecně bezpečné, opatrnost",fh:"2h",visa:"bez víza",cur:"ALL L",best_months:"duben,červen,září",lang_tip:"Albánsky: Mirëdita! Faleminderit! — angličtina u mladých funguje, italština také rozšířená",budget:"💰"},
+  "Černá Hora": {safety:4,safety_txt:"Bezpečné",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"červen,září",lang_tip:"Černohorsky: Dobar dan! Hvala! — angličtina v letoviscích výborně",budget:"💰💰"},
+  "Srbsko": {safety:3,safety_txt:"Bezpečné ve městech",fh:"1,5h",visa:"bez víza",cur:"RSD din",best_months:"duben,září,říjen",lang_tip:"Srbsky: Dobar dan! Hvala! — angličtina v Bělehradě ok, jinde méně",budget:"💰"},
+  "Slovinsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"1h",visa:"bez víza",cur:"EUR €",best_months:"duben,červen,září",lang_tip:"Slovinsky: Dober dan! Hvala! — angličtina výborná, Slovinci jsou jazykově nadaní",budget:"💰💰"},
+  "Bosna a Hercegovina": {safety:3,safety_txt:"Bezpečné, miny mimo cesty!",fh:"1,5h",visa:"bez víza",cur:"BAM KM",best_months:"duben,říjen",lang_tip:"Bosnicky: Dobar dan! Hvala! — angličtina v turistech místech funguje",budget:"💰"},
+  "Makedonie": {safety:3,safety_txt:"Obecně bezpečné",fh:"2h",visa:"bez víza",cur:"MKD ден",best_months:"duben,září",lang_tip:"Makedonsky: Добар ден! Благодарам! — angličtina u mladých funguje",budget:"💰"},
+  "Slovensko": {safety:5,safety_txt:"Velmi bezpečné",fh:"0,5h (auto)",visa:"bez víza",cur:"EUR €",best_months:"duben,červen,září",lang_tip:"Slovensky je blízko češtině — angličtina u mladých výborně, domluvíme se česky",budget:"💰"},
+  "Nizozemsko": {safety:4,safety_txt:"Bezpečné, pozor kapesní krádeže",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"duben,červen",lang_tip:"Holandsky: Hallo! Dank je! — angličtina na nejlepší úrovni v Evropě, doslova každý mluví perfektně",budget:"💰💰"},
+  "Belgie": {safety:3,safety_txt:"Bezpečné, opatrnost v noci",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"duben,září",lang_tip:"Francouzsky/Holandsky dle regionu — angličtina výborně v celé zemi",budget:"💰💰"},
+  "Dánsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"2h",visa:"bez víza",cur:"DKK kr",best_months:"červen,červenec,srpen",lang_tip:"Dánsky: Hej! Tak! — angličtina na absolutně nejvyšší úrovni, každý mluví plynně",budget:"💰💰💰"},
+  "Švédsko": {safety:4,safety_txt:"Bezpečné",fh:"2,5h",visa:"bez víza",cur:"SEK kr",best_months:"červen,červenec,srpen",lang_tip:"Švédsky: Hej! Tack! — angličtina na nejlepší úrovni v Evropě",budget:"💰💰💰"},
+  "Finsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"2,5h",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen",lang_tip:"Finsky: Hei! Kiitos! — angličtina na skvělé úrovni, finština je vzácně složitá",budget:"💰💰💰"},
+  "Estonsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen",lang_tip:"Estonsky: Tere! Aitäh! — angličtina výborně, mladá generace mluví plynně",budget:"💰💰"},
+  "Lotyšsko": {safety:4,safety_txt:"Bezpečné",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen",lang_tip:"Lotyšsky: Sveiki! Paldies! — angličtina v Rize výborně",budget:"💰💰"},
+  "Litva": {safety:4,safety_txt:"Bezpečné",fh:"2h",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen",lang_tip:"Litevsky: Sveiki! Ačiū! — angličtina u mladých výborně, ve Vilniusu bez problémů",budget:"💰💰"},
+  "Kypr": {safety:4,safety_txt:"Velmi bezpečné",fh:"3,5h",visa:"bez víza",cur:"EUR €",best_months:"duben,říjen",lang_tip:"Řecky/anglicky — angličtina na výborné úrovni (britská kolonie do 1960), vše anglicky funguje",budget:"💰💰"},
+  "Malta": {safety:4,safety_txt:"Velmi bezpečné",fh:"3h",visa:"bez víza",cur:"EUR €",best_months:"duben,říjen",lang_tip:"Maltsky: Bonġu! Grazzi! — angličtina je druhý úřední jazyk, vše perfektně funguje",budget:"💰💰"},
+  "Irsko": {safety:5,safety_txt:"Velmi bezpečné",fh:"3h",visa:"bez víza",cur:"EUR €",best_months:"červen,červenec,srpen",lang_tip:"Angličtina rodná! — irský přízvuk ti chvíli trvá, ale gaelsky nás neočekávají",budget:"💰💰"},
+  "Velká Británie": {safety:3,safety_txt:"Bezpečné, opatrnost v noci",fh:"2,5h",visa:"bez víza",cur:"GBP £",best_months:"červen,červenec,srpen",lang_tip:"Angličtina rodná! — různé přízvuky (skotský, cockney, walský), ale rozumíme",budget:"💰💰💰"},
+  "Thajsko": {safety:3,safety_txt:"Turisticky bezpečné, opatrnost",fh:"11h",visa:"bez víza 30 dní",cur:"THB ฿",best_months:"prosinec,leden,únor",lang_tip:"Thajsky: Sawadee kha/khrap! Khob khun! — angličtina v turistech místech výborně, smějí se pokusům o thajsky",budget:"💰"},
+  "Japonsko": {safety:5,safety_txt:"Jedna z nejbezpečnějších zemí",fh:"13h",visa:"bez víza 90 dní",cur:"JPY ¥",best_months:"duben,říjen,listopad",lang_tip:"Japonsky: Konnichiwa! Arigatou! — angličtina omezená mimo Tokyo/Osaka, ale Japonci jsou nesmírně nápomocní",budget:"💰💰💰"},
+  "Bali": {safety:3,safety_txt:"Bezpečné, opatrnost na silnici",fh:"14h",visa:"e-víza",cur:"IDR Rp",best_months:"červen,červenec,srpen",lang_tip:"Balíjsky: Rahajeng! — angličtina v turistech místech výborně, mimo Ubud/Seminyak méně",budget:"💰"},
+  "Vietnam": {safety:3,safety_txt:"Bezpečné, pozor na provoz",fh:"11h",visa:"e-víza",cur:"VND ₫",best_months:"leden,únor,duben,prosinec",lang_tip:"Vietnamsky: Xin chào! Cảm ơn! — angličtina v turistech místech ok, komunikace s úsměvem a gestikulací funguje vždy",budget:"💰"},
+  "Srí Lanka": {safety:3,safety_txt:"Bezpečné pro turisty",fh:"10h",visa:"e-víza",cur:"LKR Rs",best_months:"leden,únor,srpen,září",lang_tip:"Singhalsky: Ayubowan! — angličtina výborná (britská kolonie), prakticky vše anglicky",budget:"💰"},
+  "Indie": {safety:2,safety_txt:"Opatrnost nutná, zejména v noci",fh:"9h",visa:"e-víza",cur:"INR ₹",best_months:"říjen,listopad,únor,březen",lang_tip:"Hindsky/Angličtina! — angličtina v turistech centrech výborně, v malých vesnicích méně. Indický anglický přízvuk chvíli trvá.",budget:"💰"},
+  "Maledivy": {safety:4,safety_txt:"Bezpečné resorty",fh:"10h",visa:"bez víza",cur:"MVR Rf",best_months:"leden,únor,březen",lang_tip:"Dhivehi: Assalamu alaikum! — angličtina v resortech naprosto perfektní, místní kultura na local islands jiná",budget:"💰💰💰💰"},
+  "Filipíny": {safety:3,safety_txt:"Turisticky ok, opatrnost",fh:"13h",visa:"bez víza 30 dní",cur:"PHP ₱",best_months:"prosinec,leden,únor",lang_tip:"Tagalog: Salamat! — angličtina na vysoké úrovni (druhý úřední jazyk), turisté bez problémů",budget:"💰"},
+  "Dubaj": {safety:4,safety_txt:"Velmi bezpečné, přísné zákony",fh:"6h",visa:"bez víza 90 dní",cur:"AED د.إ",best_months:"říjen,listopad,únor,březen",lang_tip:"Arabsky: Marhaba! Shukran! — angličtina absolutně výborně, Dubai je anglofónní město",budget:"💰💰💰"},
+  "Singapur": {safety:5,safety_txt:"Velmi přísné zákony = bezpečno",fh:"12h",visa:"bez víza 90 dní",cur:"SGD $",best_months:"únor,březen,červen",lang_tip:"Singlish (místní angličtina)! — komunikace bez problémů, ale nezapomeň: přísné zákony (žvýkačky zakázány!)",budget:"💰💰💰"},
+  "Izrael": {safety:2,safety_txt:"Napjatá bezpečnostní situace",fh:"4h",visa:"bez víza",cur:"ILS ₪",best_months:"duben,říjen",lang_tip:"Hebrejsky: Shalom! Toda! — angličtina výborná, zejm. v Tel Avivu a turistech místech. Arabština v arabských čtvrtích.",budget:"💰💰"},
+  "Egypt": {safety:2,safety_txt:"Resorty bezpečné, jinak opatrnost",fh:"4h",visa:"víza na místě",cur:"EGP £",best_months:"říjen,listopad,únor,březen",lang_tip:"Arabsky: Ahlan! Shukran! — angličtina v resortech výborně, na trhu nutné smlouvání, odmítat nabídky pevně",budget:"💰"},
+  "Maroko": {safety:3,safety_txt:"Turisticky bezpečné, opatrnost",fh:"3,5h",visa:"bez víza",cur:"MAD DH",best_months:"duben,říjen",lang_tip:"Arabsky/Francouzsky: Marhaba! — francouzština velmi rozšířená, angličtina v turistech místech ok, smlouvání nutné",budget:"💰"},
+  "Keňa": {safety:2,safety_txt:"Opatrnost mimo turistické zóny",fh:"9h",visa:"e-víza",cur:"KES KSh",best_months:"červenec,srpen,září",lang_tip:"Svahilsky: Jambo! Asante! — angličtina úřední jazyk, v turistech místech výborně",budget:"💰💰"},
+  "Tanzanie": {safety:3,safety_txt:"Turisticky bezpečné",fh:"9h",visa:"víza na místě",cur:"TZS TSh",best_months:"červenec,srpen",lang_tip:"Svahilsky: Habari! Asante! — angličtina v turistech oblastech ok, průvodce na safari hovoří výborně",budget:"💰💰"},
+  "USA (New York)": {safety:3,safety_txt:"Bezpečné centrum, opatrnost v noci",fh:"10h",visa:"ESTA nutná",cur:"USD $",best_months:"červen,září",lang_tip:"Angličtina! — New York je multikulturní, v každé čtvrti uslyšíš jiný jazyk, angličtina vždy postačí",budget:"💰💰💰"},
+  "USA (Florida)": {safety:3,safety_txt:"Turisticky bezpečné",fh:"11h",visa:"ESTA nutná",cur:"USD $",best_months:"leden,únor,březen",lang_tip:"Angličtina! — na jihu Floridy velmi rozšířená španělština (Miami), jinak plně anglofónní",budget:"💰💰💰"},
+  "Mexiko": {safety:2,safety_txt:"Turistické zóny ok, jinak riziková",fh:"13h",visa:"bez víza",cur:"MXN $",best_months:"prosinec,leden,duben",lang_tip:"Španělsky: ¡Hola! ¡Gracias! — angličtina v turistech zónách ok, španělština nutná pro autentické zkušenosti",budget:"💰"},
+  "Dominikánská republika": {safety:2,safety_txt:"Resorty ok, opatrnost venku",fh:"11h",visa:"bez víza",cur:"DOP RD$",best_months:"prosinec,leden,únor",lang_tip:"Španělsky: ¡Hola! ¡Gracias! — v resortech angličtina, mimo ní nutná španělština",budget:"💰💰"},
+  "Kuba": {safety:3,safety_txt:"Bezpečné pro turisty",fh:"11h",visa:"turistická karta",cur:"CUP $",best_months:"prosinec,únor",lang_tip:"Španělsky: ¡Hola! ¡Gracias! — angličtina omezená, španělština nutná, Kubánci přesto nesmírně pohostinní",budget:"💰"},
+  "Brazílie": {safety:2,safety_txt:"Kapesní krádeže, opatrnost nutná",fh:"14h",visa:"bez víza",cur:"BRL R$",best_months:"červen,červenec,srpen",lang_tip:"Portugalsky: Olá! Obrigado/a! — angličtina v São Paulo/Rio ok, jinde méně, španělština rozumí ale odmítají ji",budget:"💰"},
+  "Kanada": {safety:5,safety_txt:"Velmi bezpečné",fh:"10h",visa:"eTA nutná",cur:"CAD $",best_months:"červen,červenec,srpen",lang_tip:"Angličtina/Francouzština — angličtina všude, v Québecu francouzština primárně",budget:"💰💰💰"},
+  "Peru": {safety:2,safety_txt:"Turisticky ok, opatrnost nutná",fh:"16h",visa:"bez víza",cur:"PEN S/",best_months:"červen,červenec,srpen",lang_tip:"Španělsky: ¡Hola! ¡Gracias! — angličtina v turistech místech ok, průvodci na Inca Trail výborně",budget:"💰"},
+  "Austrálie": {safety:5,safety_txt:"Velmi bezpečné",fh:"22h",visa:"ETA nutná",cur:"AUD $",best_months:"září,říjen,duben",lang_tip:"Angličtina s australským přízvukem — naučte: arvos = afternoon, arvo = odpoledne, ta = děkuju",budget:"💰💰💰"},
+  "Nový Zéland": {safety:5,safety_txt:"Velmi bezpečné",fh:"24h",visa:"NZeTA nutná",cur:"NZD $",best_months:"prosinec,leden,únor",lang_tip:"Angličtina! — novozelanďané jsou nejpřátelštější anglofoni světa, māorské pozdravy oceňují: Kia ora!",budget:"💰💰💰"},
+};
+
+const SAFETY_LABELS = ["","Rizikové","Zvýšená opatrnost","Mírná opatrnost","Bezpečné","Velmi bezpečné"];
+const SAFETY_COLORS = ["","var(--safe1)","var(--safe2)","var(--safe3)","var(--safe4)","var(--safe5)"];
+
+const GROUPS = {
+  "🌍 Evropa – západ & jih": ["Španělsko","Itálie","Řecko","Chorvatsko","Francie","Portugalsko","Rakousko","Švýcarsko","Irsko","Velká Británie","Belgie","Nizozemsko","Malta","Kypr"],
+  "🌍 Evropa – sever": ["Norsko","Island","Dánsko","Švédsko","Finsko","Estonsko","Lotyšsko","Litva"],
+  "🌍 Evropa – střed & východ": ["Maďarsko","Polsko","Bulharsko","Rumunsko","Albánie","Černá Hora","Srbsko","Slovinsko","Bosna a Hercegovina","Makedonie","Slovensko"],
+  "🌏 Asie & Střední východ": ["Thajsko","Japonsko","Bali","Vietnam","Srí Lanka","Indie","Maledivy","Filipíny","Dubaj","Singapur","Izrael"],
+  "🌍 Afrika": ["Egypt","Maroko","Keňa","Tanzanie"],
+  "🌎 Amerika": ["USA (New York)","USA (Florida)","Mexiko","Dominikánská republika","Kuba","Brazílie","Kanada","Peru"],
+  "🌏 Oceánie": ["Austrálie","Nový Zéland"],
+};
+
+const selDest = document.getElementById('selDest');
+for(const [gname, keys] of Object.entries(GROUPS)){
+  const og = document.createElement('optgroup');
+  og.label = gname;
+  for(const k of keys){
+    const o = document.createElement('option');
+    o.value = k; o.textContent = DB[k].flag + ' ' + k;
+    og.appendChild(o);
+  }
+  selDest.appendChild(og);
+}
+
+const EUR_CZK = 25.3;
+function kc(n){ return Math.round(n * EUR_CZK).toLocaleString('cs-CZ') + ' Kč'; }
+function eu(n){ return '(' + Math.round(n) + ' €)'; }
+
+function calcCosts(dest, nights, persons){
+  const d = DB[dest];
+  const rooms = Math.ceil(persons / 2);
+  const f    = d.flight_pp * persons;
+  const h    = d.hotel_night * nights * rooms;
+  const food = d.food_pp * nights * persons;
+  const svc  = d.services_pp * nights * persons;
+  return { f, h, food, svc, total: f + h + food + svc };
+}
+
+let cards = [], uid = 0;
+
+function addCard(){
+  const dest    = document.getElementById('selDest').value;
+  const month   = parseInt(document.getElementById('selMonth').value);
+  const nights  = parseInt(document.getElementById('inDays').value);
+  const persons = parseInt(document.getElementById('selPersons').value);
+  if(!dest)               return alert('Vyberte destinaci.');
+  if(!nights || nights<1) return alert('Zadejte počet nocí.');
+  cards.push({ id:++uid, dest, month, nights, persons });
+  render();
+}
+
+function removeCard(id){ cards = cards.filter(c=>c.id!==id); render(); }
+function clearAll(){ cards=[]; render(); }
+
+function safetyBar(level){
+  return `<div class="safety-bar"><div class="safety-bar-fill s${level}"></div></div>`;
+}
+
+function render(){
+  const grid    = document.getElementById('grid');
+  const emptyEl = document.getElementById('emptyEl');
+  const toolbar = document.getElementById('toolbar');
+  const resLbl  = document.getElementById('resLabel');
+  const cmpSec  = document.getElementById('cmpSection');
+  const cmpBody = document.getElementById('cmpBody');
+
+  emptyEl.style.display = cards.length ? 'none' : '';
+
+  if(!cards.length){
+    toolbar.classList.remove('vis'); cmpSec.classList.remove('vis');
+    grid.innerHTML=''; return;
+  }
+
+  toolbar.classList.add('vis');
+  const n = cards.length;
+  const suffix = n===1?'destinace':n<5?'destinace':'destinací';
+  resLbl.textContent = `${n} ${suffix}`;
+
+  const totals   = cards.map(c=>calcCosts(c.dest,c.nights,c.persons).total);
+  const maxTotal = Math.max(...totals);
+  const minTotal = Math.min(...totals);
+
+  // Sort cards according to sortMode
+  const sortedCards = [...cards].sort((a,b)=>{
+    if(sortMode==='price')   return calcCosts(a.dest,a.nights,a.persons).total - calcCosts(b.dest,b.nights,b.persons).total;
+    if(sortMode==='price_d') return calcCosts(b.dest,b.nights,b.persons).total - calcCosts(a.dest,a.nights,a.persons).total;
+    if(sortMode==='safety')  return (META[b.dest]||{safety:3}).safety - (META[a.dest]||{safety:3}).safety;
+    if(sortMode==='name')    return a.dest.localeCompare(b.dest,'cs');
+    if(sortMode==='flight')  return parseFloat((META[a.dest]||{fh:'99'}).fh) - parseFloat((META[b.dest]||{fh:'99'}).fh);
+    return a.id - b.id; // 'added' – pořadí přidání
+  });
+
+  grid.innerHTML = sortedCards.map((c,i)=>{
+    const d   = DB[c.dest];
+    const m   = META[c.dest] || {safety:3,safety_txt:'Neznámé',fh:'?',visa:'–',cur:'–'};
+    const co  = calcCosts(c.dest,c.nights,c.persons);
+    const bw  = Math.round((co.total/maxTotal)*100);
+    const best= n>1 && co.total===minTotal;
+    const ppd = co.total / c.nights / c.persons;
+    const wth = d.weather[c.month];
+    const mn  = MONTHS[c.month];
+    const visaClass = m.visa==='bez víza'||m.visa.startsWith('bez víza')?'':'m.visa.includes("nutná")||m.visa.includes("hard")?"hard":"warn"';
+    const visaBadgeClass = (m.visa.includes('nutná')||m.visa==='víza nutná') ? 'hard' : (m.visa.includes('e-víza')||m.visa.includes('na místě')||m.visa.includes('ESTA')||m.visa.includes('eTA')||m.visa.includes('ETA')||m.visa.includes('NZeTA')||m.visa.includes('turistická')) ? 'warn' : '';
+
+    const accColor = d.color + '44';
+    const bestMonths = (m.best_months||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const ciMax = Math.max(co.f,co.h,co.food,co.svc)||1;
+
+    return `<div class="card" style="animation-delay:${i*65}ms;--card-accent-color:${d.color}66">
+      <div class="card-hero" style="background:linear-gradient(135deg,${d.color}28 0%,${d.color}0A 50%,transparent 100%),var(--bg3)">
+        <div class="card-hero-flag">${d.flag}</div>
+        <div class="card-hero-dest">
+          <div class="dest-name">${c.dest}</div>
+          <div class="dest-meta">
+            <span>${c.nights} nocí</span><span>·</span>
+            <span>${c.persons} ${c.persons===1?'osoba':c.persons<5?'osoby':'osob'}</span><span>·</span>
+            <span>${mn}</span>
+          </div>
+        </div>
+      </div>
+      ${best?'<div class="ribbon">✓ Nejlevnější</div>':''}
+      <button class="btn-rm" onclick="removeCard(${c.id})" title="Odebrat">✕</button>
+
+      <div class="badges">
+        <span class="badge badge-vibe">${d.vibe}</span>
+        <span class="badge badge-info">✈ ${m.fh||'?'}</span>
+        <span class="badge badge-visa ${visaBadgeClass}">🛂 ${m.visa||'–'}</span>
+        <span class="badge badge-info">💱 ${m.cur||'–'}</span>
+        ${m.budget?`<span class="badge badge-budget">${m.budget}</span>`:''}
+      </div>
+
+      <div class="safety-row">
+        ${safetyBar(m.safety||3)}
+        <div class="safety-label">
+          <b style="color:${SAFETY_COLORS[m.safety||3]}">${SAFETY_LABELS[m.safety||3]}</b>
+          <span>${m.safety_txt||''}</span>
+        </div>
+      </div>
+
+      ${bestMonths.length?`<div class="months-row"><span class="months-label">✦ Nejlepší měsíce</span>${bestMonths.map(mo=>`<span class="month-chip">${mo}</span>`).join('')}</div>`:''}
+
+      <div class="weather-box">
+        <div class="weather-icon">${wth.icon}</div>
+        <div class="weather-info">
+          <div class="weather-month-lbl">Počasí – ${mn}</div>
+          <div class="weather-temp">${wth.temp}</div>
+          <div class="weather-desc">${wth.desc}</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="cost-section-title">Rozpad nákladů</div>
+
+        <div class="ci">
+          <span class="ci-lbl"><span class="ci-ico">✈️</span>Letenky (${c.persons}×)</span>
+          <div class="ci-right"><div class="ci-val">${kc(co.f)} <span class="ci-eur">${eu(co.f)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.f/ciMax*100)}%"></div></div></div>
+        </div>
+        <div class="ci">
+          <span class="ci-lbl"><span class="ci-ico">🏨</span>Ubytování (${c.nights}n, ${Math.ceil(c.persons/2)} pok.)</span>
+          <div class="ci-right"><div class="ci-val">${kc(co.h)} <span class="ci-eur">${eu(co.h)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.h/ciMax*100)}%"></div></div></div>
+        </div>
+        <div class="ci">
+          <span class="ci-lbl"><span class="ci-ico">🍽️</span>Jídlo & pití (${c.persons}× ${c.nights}d)</span>
+          <div class="ci-right"><div class="ci-val">${kc(co.food)} <span class="ci-eur">${eu(co.food)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.food/ciMax*100)}%"></div></div></div>
+        </div>
+        <div class="ci">
+          <span class="ci-lbl"><span class="ci-ico">🎟️</span>Doprava, vstupné, služby</span>
+          <div class="ci-right"><div class="ci-val">${kc(co.svc)} <span class="ci-eur">${eu(co.svc)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.svc/ciMax*100)}%"></div></div></div>
+        </div>
+
+        <div class="bar-wrap"><div class="bar-fill" style="width:${bw}%"></div></div>
+
+        <div class="total-row">
+          <div>
+            <div class="total-lbl">Celkem odhadem</div>
+            <div class="total-sub" style="margin-top:.25rem">${c.persons} ${c.persons===1?'osoba':c.persons<5?'osoby':'osob'} · ${c.nights} nocí · ${mn}</div>
+          </div>
+          <div class="total-val">
+            <div class="total-kc">${kc(co.total)}</div>
+            <div class="total-sub">${eu(co.total)} · ${EUR_CZK} Kč/€</div>
+          </div>
+        </div>
+        <div class="ppd">Na osobu / den: <b style="color:var(--ink2)">${kc(ppd)}</b> ${eu(ppd)}</div>
+
+        ${m.lang_tip?`<div class="lang-tip"><span class="lang-tip-ico">💬</span><span>${m.lang_tip}</span></div>`:''}
+
+        <div class="comment">
+          <div class="comment-lbl">✦ Co čekat</div>
+          ${d.comment}
+        </div>
+
+        <div class="pills">${d.act.map(a=>`<span class="pill">${a}</span>`).join('')}</div>
+
+        <div class="must-see">
+          <div class="must-see-toggle" onclick="toggleMS(this)">
+            <div class="must-see-title">📍 Co musíš vidět & zažít (${d.must_see.length} tipů)</div>
+            <span class="must-see-chevron">▼</span>
+          </div>
+          <div class="must-see-body">
+            <ul class="must-see-list">
+              ${d.must_see.map((t,idx)=>`<li><span class="ms-num">${idx+1}</span><span>${t}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if(n<2){ cmpSec.classList.remove('vis'); return; }
+  cmpSec.classList.add('vis');
+
+  cmpBody.innerHTML = [...cards]
+    .sort((a,b)=>calcCosts(a.dest,a.nights,a.persons).total - calcCosts(b.dest,b.nights,b.persons).total)
+    .map(c=>{
+      const d  = DB[c.dest];
+      const m  = META[c.dest]||{};
+      const co = calcCosts(c.dest,c.nights,c.persons);
+      const best = co.total===minTotal;
+      const wth = d.weather[c.month];
+      return `<tr>
+        <td>${d.flag} ${c.dest}${best?'<span class="cheapest-badge">✓ nejlevnější</span>':''}</td>
+        <td>${c.nights}</td>
+        <td>${c.persons}</td>
+        <td>${MONTHS[c.month]} ${wth.icon} ${wth.temp}</td>
+        <td>${kc(co.f)}</td>
+        <td>${kc(co.h)}</td>
+        <td>${kc(co.food)}</td>
+        <td>${kc(co.svc)}</td>
+        <td style="font-weight:600;color:var(--gold)">${kc(co.total)}</td>
+      </tr>`;
+    }).join('');
+}
+
+document.getElementById('inDays').addEventListener('keydown', e=>{ if(e.key==='Enter') addCard(); });
+
+function toggleMS(el){
+  const body = el.nextElementSibling;
+  const chev = el.querySelector('.must-see-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+let sortMode = 'added';
+function setSort(mode){
+  sortMode = mode;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.toggle('active', b.dataset.sort===mode));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
