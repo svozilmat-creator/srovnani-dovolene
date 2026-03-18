@@ -2,7 +2,9 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>VoyageAI — Porovnání dovolených</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -364,6 +366,146 @@ tbody tr:hover td{background:rgba(255,255,255,.03);color:var(--ink)}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+/* ══════════════════════════════════════════════
+   MOBILNÍ RESPONSIVITA – iPhone / Safari
+   ══════════════════════════════════════════════ */
+
+/* iOS safe area support */
+header{
+  padding-left:max(1.2rem, env(safe-area-inset-left));
+  padding-right:max(1.2rem, env(safe-area-inset-right));
+  padding-top:max(.9rem, env(safe-area-inset-top));
+}
+main{
+  padding-left:max(1rem, env(safe-area-inset-left));
+  padding-right:max(1rem, env(safe-area-inset-right));
+  padding-bottom:max(5rem, env(safe-area-inset-bottom));
+}
+
+/* iOS CRITICAL: font-size >= 16px na inputs/selects zamezí automatickému
+   zoomu stránky při fokusu na Safari */
+select,input[type=number]{
+  font-size:16px !important;
+  -webkit-appearance:none;
+  border-radius:10px; /* iOS jinak přidá vlastní rádius */
+}
+
+/* Sticky header - iOS potřebuje -webkit-sticky */
+header{ position:-webkit-sticky; position:sticky; }
+
+/* Grid – na mobilu vždy 1 sloupec */
+@media(max-width:640px){
+  .grid{ grid-template-columns:1fr; gap:1rem; }
+}
+
+/* Karta – na mobilu zrušit hover transform (zbytečné na touch) */
+@media(hover:none){
+  .card:hover{ transform:none; box-shadow:0 4px 24px var(--sh); }
+  .card:hover::before{ border-color:var(--border); }
+}
+
+/* Form grid – mobilní layout */
+@media(max-width:860px){
+  .form-grid{ grid-template-columns:1fr 1fr 1fr; }
+}
+@media(max-width:600px){
+  .form-grid{ grid-template-columns:1fr 1fr; }
+  .form-grid .btn-add{ grid-column:1/-1; width:100%; justify-self:stretch; }
+}
+@media(max-width:380px){
+  .form-grid{ grid-template-columns:1fr; }
+  .form-grid .btn-add{ width:100%; }
+}
+
+/* Input panel padding na mobilu */
+@media(max-width:600px){
+  .input-panel{ padding:1.2rem 1rem 1rem; }
+  main{ padding-top:1.2rem; }
+}
+
+/* Toolbar + sort buttons – na mobilu scroll horizontálně */
+@media(max-width:640px){
+  .toolbar{ flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .toolbar-left{ width:100%; }
+  .sort-btns{ overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:.2rem; flex-wrap:nowrap; width:100%; }
+  .sort-btn{ white-space:nowrap; flex-shrink:0; }
+}
+
+/* Badges wrap na úzkém mobilu */
+@media(max-width:400px){
+  .badges{ padding:.55rem .9rem .1rem; gap:.25rem; }
+  .badge{ font-size:.57rem; padding:.17rem .45rem; }
+}
+
+/* Card hero výška na mobilu */
+@media(max-width:640px){
+  .card-hero{ min-height:80px; }
+  .card-hero-flag{ font-size:2.8rem; right:1rem; }
+  .dest-name{ font-size:1.4rem; }
+}
+
+/* Weather box – zmenšit na mobilu */
+@media(max-width:400px){
+  .weather-box{ padding:.5rem .7rem; gap:.4rem; }
+  .weather-icon{ font-size:1.4rem; }
+  .weather-temp{ font-size:.95rem; }
+}
+
+/* Total row – nepřetékat na mobilu */
+@media(max-width:400px){
+  .total-kc{ font-size:1.45rem; }
+  .total-row{ padding:.65rem .75rem; }
+}
+
+/* Must-see list na mobilu */
+@media(max-width:640px){
+  .must-see-list li{ font-size:.79rem; }
+}
+
+/* Tabulka – horizontální scroll s momentum na iOS */
+.tbl-wrap{
+  -webkit-overflow-scrolling:touch;
+  overflow-x:auto;
+}
+@media(max-width:640px){
+  table{ font-size:.72rem; }
+  thead th, tbody td{ padding:.45rem .65rem; white-space:nowrap; }
+}
+
+/* Tlačítka – min tap target 44px pro iOS (Apple HIG) */
+.btn-add{ min-height:44px; }
+.btn-rm{ min-width:34px; min-height:34px; display:flex; align-items:center; justify-content:center; }
+.sort-btn{ min-height:34px; }
+.btn-clear{ min-height:34px; }
+
+/* Zamezit dvojitému tap-to-zoom na tlačítkách */
+button, select, input{ touch-action:manipulation; }
+
+/* Opravit focus outline na iOS Safari */
+:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+select:focus, input:focus{ outline:none; }
+
+/* Karty – padding na mobilu */
+@media(max-width:400px){
+  .card-body{ padding:0 .9rem 1.1rem; }
+  .badges{ padding:.5rem .9rem .1rem; }
+  .safety-row{ margin:0 .9rem .6rem; padding:.5rem .7rem; }
+  .weather-box{ margin:0 .9rem .6rem; }
+  .best-months-row{ margin:0 .9rem .6rem; }
+}
+
+/* Header na velmi malých displejích */
+@media(max-width:380px){
+  .logo{ font-size:1.5rem; }
+  header{ padding:.8rem 1rem; }
+}
+
+/* Zamezit přetékání textu v kommentáři */
+.comment, .must-see-list li span{ word-break:break-word; overflow-wrap:break-word; }
+
+/* Smooth scrolling na iOS */
+html{ -webkit-overflow-scrolling:touch; }
+
 </style>
 </head>
 <body>
