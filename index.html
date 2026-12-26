@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080A12">
+<meta name="description" content="Porovnání dovolených · 60+ destinací. Orientační ceny z ČR: letenky, ubytování, jídlo, služby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>VoyageAI — Porovnání dovolených</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -628,12 +632,64 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .empty-state{padding:3.2rem 1.2rem}
 }
 
+
+/* ══════════════════════════════════════════════
+   POUŽITELNOST A PŘÍSTUPNOST – vrstva 2
+   větší cíle, fokus, hledání, zpětná vazba, tisk
+   ══════════════════════════════════════════════ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:300;background:var(--gold);color:#080A12;font-weight:700;padding:.7rem 1.1rem;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select:focus-visible,input[type=number]:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+[aria-invalid="true"]{border-color:#E06848 !important;box-shadow:0 0 0 3px rgba(224,104,72,.25)}
+.form-error{display:none;margin-top:.9rem;padding:.7rem 1rem;border:1px solid rgba(224,104,72,.55);border-radius:12px;background:rgba(224,104,72,.12);color:#FFB59D;font-size:.88rem;font-weight:600}
+.form-error.vis{display:block}
+.sort-btn,.btn-clear,.btn-copy{min-height:44px}
+.sort-btn[aria-pressed="true"]{color:#080A12;background:var(--gold);border-color:var(--gold);font-weight:700}
+.btn-rm{min-width:44px;min-height:44px;color:rgba(255,255,255,.85)}
+.btn-rm:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+.toolbar-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.btn-copy{font-size:.78rem;font-weight:600;color:var(--ink);background:rgba(240,165,0,.14);border:1px solid rgba(240,165,0,.45);padding:.42rem .9rem;border-radius:9px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background .18s}
+.btn-copy:hover{background:rgba(240,165,0,.26)}
+.share-status{font-size:.78rem;color:var(--sage-lt);min-height:1em}
+.card-search{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:var(--ink);background:rgba(255,255,255,.055);border:1px solid var(--border2);border-radius:10px;min-height:44px;padding:.5rem .85rem;width:190px;max-width:100%}
+.card-search::placeholder{color:var(--ink3)}
+.filter-empty{display:none;text-align:center;padding:2.6rem 1.5rem;color:var(--ink2);font-size:.95rem;border:1px dashed var(--border2);border-radius:var(--r);margin-bottom:2rem}
+.filter-empty.vis{display:block}
+.undo-bar{display:none;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;padding:.75rem 1.1rem;border:1px solid var(--border2);border-radius:14px;background:var(--bg3);color:var(--ink2);font-size:.88rem}
+.undo-bar.vis{display:flex}
+.undo-bar button{min-height:44px;padding:.45rem 1rem;border-radius:9px;border:1px solid rgba(240,165,0,.5);background:rgba(240,165,0,.14);color:var(--gold-lt);font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.undo-bar button:hover{background:rgba(240,165,0,.26)}
+.form-grid>*{min-width:0}
+.field select,.field input{width:100%;min-width:0}
+.must-see-toggle{width:100%;background:none;border:none;font:inherit;text-align:left;min-height:44px;align-items:center}
+.tbl-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){
+  .toolbar-actions{width:100%}
+  .btn-copy,.btn-clear{flex:1}
+  .card-search{width:100%}
+  .share-status{width:100%}
+}
+@media(forced-colors:active){
+  .sort-btn[aria-pressed="true"]{forced-color-adjust:none}
+  .card,.input-panel,.tbl-wrap{border:1px solid CanvasText}
+}
+@media print{
+  header{position:static}
+  .input-panel,.toolbar,.btn-rm,.undo-bar,.skip-link{display:none !important}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .must-see-body{max-height:none !important;opacity:1 !important}
+  main{padding:1rem}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Přeskočit na obsah</a>
 <header>
   <div>
-    <div class="logo">Voyage<em style="font-style:italic;-webkit-text-fill-color:var(--terra-lt)">AI</em></div>
+    <h1 class="logo">Voyage<em style="font-style:italic;-webkit-text-fill-color:var(--terra-lt)">AI</em></h1>
     <div class="logo-sub">Porovnání dovolených · 60+ destinací</div>
   </div>
   <div class="header-right">
@@ -642,16 +698,16 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="input-panel">
-    <div class="panel-title">✦ Přidat destinaci</div>
+    <h2 class="panel-title">✦ Přidat destinaci</h2>
     <div class="form-grid">
       <div class="field">
-        <label>Destinace</label>
-        <select id="selDest"><option value="">— vyberte zemi —</option></select>
+        <label for="selDest">Destinace</label>
+        <select id="selDest" aria-describedby="formError"><option value="">— vyberte zemi —</option></select>
       </div>
       <div class="field">
-        <label>Měsíc cesty</label>
+        <label for="selMonth">Měsíc cesty</label>
         <select id="selMonth">
           <option value="0">leden</option><option value="1">únor</option>
           <option value="2">březen</option><option value="3">duben</option>
@@ -662,11 +718,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
         </select>
       </div>
       <div class="field">
-        <label>Počet nocí</label>
-        <input type="number" id="inDays" min="1" max="90" value="7">
+        <label for="inDays">Počet nocí</label>
+        <input type="number" id="inDays" min="1" max="90" value="7" inputmode="numeric" autocomplete="off" aria-describedby="formError">
       </div>
       <div class="field">
-        <label>Osob</label>
+        <label for="selPersons">Osob</label>
         <select id="selPersons">
           <option value="1">1 osoba</option>
           <option value="2" selected>2 osoby</option>
@@ -676,41 +732,51 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
           <option value="6">6 osob</option>
         </select>
       </div>
-      <button class="btn-add" onclick="addCard()">＋ Přidat</button>
+      <button type="button" class="btn-add" onclick="addCard()">＋ Přidat</button>
     </div>
+    <div class="form-error" id="formError" role="alert"></div>
   </div>
+
+  <div class="undo-bar" id="undoBar"><span id="undoText"></span><button type="button" onclick="undoRemove()">Vrátit zpět</button></div>
 
   <div class="toolbar" id="toolbar">
     <div class="toolbar-left">
-      <div class="res-label" id="resLabel"></div>
+      <div class="res-label" id="resLabel" aria-live="polite"></div>
       <div class="sort-btns">
-        <button class="sort-btn active" data-sort="added"    onclick="setSort('added')">Přidáno</button>
-        <button class="sort-btn"        data-sort="price"    onclick="setSort('price')">Cena ↑</button>
-        <button class="sort-btn"        data-sort="price_d"  onclick="setSort('price_d')">Cena ↓</button>
-        <button class="sort-btn"        data-sort="safety"   onclick="setSort('safety')">Bezpečnost</button>
-        <button class="sort-btn"        data-sort="name"     onclick="setSort('name')">A–Z</button>
-        <button class="sort-btn"        data-sort="flight"   onclick="setSort('flight')">Let ↑</button>
+        <button type="button" class="sort-btn active" data-sort="added" aria-pressed="true"    onclick="setSort('added')">Přidáno</button>
+        <button type="button" class="sort-btn" data-sort="price" aria-pressed="false"    onclick="setSort('price')">Cena ↑</button>
+        <button type="button" class="sort-btn" data-sort="price_d" aria-pressed="false"  onclick="setSort('price_d')">Cena ↓</button>
+        <button type="button" class="sort-btn" data-sort="safety" aria-pressed="false"   onclick="setSort('safety')">Bezpečnost</button>
+        <button type="button" class="sort-btn" data-sort="name" aria-pressed="false"     onclick="setSort('name')">A–Z</button>
+        <button type="button" class="sort-btn" data-sort="flight" aria-pressed="false"   onclick="setSort('flight')">Let ↑</button>
       </div>
+      <label class="sr-only" for="cardSearch">Hledat v přidaných destinacích</label>
+      <input type="search" class="card-search" id="cardSearch" placeholder="Hledat…" autocomplete="off" oninput="render()">
     </div>
-    <button class="btn-clear" onclick="clearAll()">× Vymazat vše</button>
+    <div class="toolbar-actions">
+      <span class="share-status" id="shareStatus" aria-live="polite"></span>
+      <button type="button" class="btn-copy" onclick="copyShareLink()">Kopírovat odkaz</button>
+      <button type="button" class="btn-clear" onclick="clearAll()">× Vymazat vše</button>
+    </div>
   </div>
 
   <div class="grid" id="grid"></div>
+  <div class="filter-empty" id="filterEmpty">Žádná přidaná destinace hledání neodpovídá.</div>
 
   <div class="empty-state" id="emptyEl">
-    <div class="ei">🌍</div>
+    <div class="ei" aria-hidden="true">🌍</div>
     <h3>Přidejte první destinaci</h3>
     <p style="font-size:.88rem">Vyberte zemi, měsíc, počet nocí a osob — srovnáme vše za vás.</p>
   </div>
 
   <div class="cmp-section" id="cmpSection">
-    <div class="cmp-title">Srovnávací přehled</div>
-    <div class="tbl-wrap">
+    <h2 class="cmp-title">Srovnávací přehled</h2>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Srovnávací přehled">
       <table>
         <thead>
           <tr>
-            <th>Destinace</th><th>Noci</th><th>Osob</th><th>Měsíc</th>
-            <th>Letenky</th><th>Ubytování</th><th>Jídlo&amp;pití</th><th>Služby</th><th>Celkem</th>
+            <th scope="col">Destinace</th><th scope="col">Noci</th><th scope="col">Osob</th><th scope="col">Měsíc</th>
+            <th scope="col">Letenky</th><th scope="col">Ubytování</th><th scope="col">Jídlo&amp;pití</th><th scope="col">Služby</th><th scope="col">Celkem</th>
           </tr>
         </thead>
         <tbody id="cmpBody"></tbody>
@@ -2582,23 +2648,150 @@ function calcCosts(dest, nights, persons){
 }
 
 let cards = [], uid = 0;
+let undoSnapshot = null, undoTimer = null;
+
+function showFormError(msg, fieldId){
+  const err = document.getElementById('formError');
+  err.textContent = msg;
+  err.classList.add('vis');
+  ['selDest','inDays'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(id === fieldId) el.setAttribute('aria-invalid','true');
+    else el.removeAttribute('aria-invalid');
+  });
+  document.getElementById(fieldId).focus();
+}
+function clearFormError(){
+  const err = document.getElementById('formError');
+  err.textContent = '';
+  err.classList.remove('vis');
+  ['selDest','inDays'].forEach(id=>document.getElementById(id).removeAttribute('aria-invalid'));
+}
+
+function syncHash(){
+  try{
+    if(!cards.length){
+      history.replaceState(null,'',location.pathname + location.search);
+      return;
+    }
+    const s = cards.map(c=>[encodeURIComponent(c.dest),c.month,c.nights,c.persons].join('|')).join(';');
+    history.replaceState(null,'','#s=' + s);
+  }catch(e){}
+}
+function loadFromHash(){
+  try{
+    const m = location.hash.match(/^#s=(.+)$/);
+    if(!m) return;
+    m[1].split(';').slice(0,20).forEach(part=>{
+      const [dest,month,nights,persons] = part.split('|');
+      const name = decodeURIComponent(dest || '');
+      const mo = parseInt(month), ni = parseInt(nights), pe = parseInt(persons);
+      if(DB[name] && mo>=0 && mo<=11 && ni>=1 && ni<=90 && pe>=1 && pe<=6)
+        cards.push({ id:++uid, dest:name, month:mo, nights:ni, persons:pe });
+    });
+  }catch(e){}
+}
+async function copyShareLink(){
+  syncHash();
+  const status = document.getElementById('shareStatus');
+  const url = location.href;
+  try{
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Odkaz zkopírován';
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e2){}
+    ta.remove();
+    status.textContent = ok ? 'Odkaz zkopírován' : 'Odkaz je v adresním řádku';
+  }
+  clearTimeout(copyShareLink._t);
+  copyShareLink._t = setTimeout(()=>{ status.textContent=''; }, 4000);
+}
+
+function savePrefs(){
+  try{
+    localStorage.setItem('voyageai-ui', JSON.stringify({
+      dest: document.getElementById('selDest').value,
+      month: document.getElementById('selMonth').value,
+      nights: document.getElementById('inDays').value,
+      persons: document.getElementById('selPersons').value,
+      sort: sortMode
+    }));
+  }catch(e){}
+}
+function loadPrefs(){
+  try{
+    const raw = localStorage.getItem('voyageai-ui');
+    if(!raw) return;
+    const p = JSON.parse(raw);
+    if(p.dest && DB[p.dest]) document.getElementById('selDest').value = p.dest;
+    if(p.month !== undefined && +p.month>=0 && +p.month<=11) document.getElementById('selMonth').value = p.month;
+    if(+p.nights>=1 && +p.nights<=90) document.getElementById('inDays').value = p.nights;
+    if(+p.persons>=1 && +p.persons<=6) document.getElementById('selPersons').value = p.persons;
+    if(['added','price','price_d','safety','name','flight'].includes(p.sort)){
+      sortMode = p.sort;
+      document.querySelectorAll('.sort-btn').forEach(b=>{
+        const on = b.dataset.sort===sortMode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }catch(e){}
+}
+
+function showUndo(text){
+  const bar = document.getElementById('undoBar');
+  document.getElementById('undoText').textContent = text;
+  bar.classList.add('vis');
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(()=>{ bar.classList.remove('vis'); undoSnapshot = null; }, 12000);
+}
+function undoRemove(){
+  if(!undoSnapshot) return;
+  cards = undoSnapshot;
+  undoSnapshot = null;
+  document.getElementById('undoBar').classList.remove('vis');
+  syncHash();
+  render();
+}
 
 function addCard(){
   const dest    = document.getElementById('selDest').value;
   const month   = parseInt(document.getElementById('selMonth').value);
   const nights  = parseInt(document.getElementById('inDays').value);
   const persons = parseInt(document.getElementById('selPersons').value);
-  if(!dest)               return alert('Vyberte destinaci.');
-  if(!nights || nights<1) return alert('Zadejte počet nocí.');
+  if(!dest)               return showFormError('Vyberte destinaci.', 'selDest');
+  if(!nights || nights<1) return showFormError('Zadejte počet nocí.', 'inDays');
+  if(nights>90)           return showFormError('Počet nocí může být nejvýše 90.', 'inDays');
+  clearFormError();
   cards.push({ id:++uid, dest, month, nights, persons });
+  savePrefs();
+  syncHash();
   render();
 }
 
-function removeCard(id){ cards = cards.filter(c=>c.id!==id); render(); }
-function clearAll(){ cards=[]; render(); }
+function removeCard(id){
+  const gone = cards.find(c=>c.id===id);
+  undoSnapshot = cards.slice();
+  cards = cards.filter(c=>c.id!==id);
+  syncHash();
+  render();
+  if(gone) showUndo(gone.dest + ' odebrána.');
+}
+function clearAll(){
+  if(!cards.length) return;
+  undoSnapshot = cards.slice();
+  cards=[];
+  syncHash();
+  render();
+  showUndo('Všechny destinace vymazány.');
+}
 
 function safetyBar(level){
-  return `<div class="safety-bar"><div class="safety-bar-fill s${level}"></div></div>`;
+  return `<div class="safety-bar" aria-hidden="true"><div class="safety-bar-fill s${level}"></div></div>`;
 }
 
 function render(){
@@ -2613,6 +2806,7 @@ function render(){
 
   if(!cards.length){
     toolbar.classList.remove('vis'); cmpSec.classList.remove('vis');
+    document.getElementById('filterEmpty').classList.remove('vis');
     grid.innerHTML=''; return;
   }
 
@@ -2635,7 +2829,15 @@ function render(){
     return a.id - b.id; // 'added' – pořadí přidání
   });
 
-  grid.innerHTML = sortedCards.map((c,i)=>{
+  const q = (document.getElementById('cardSearch').value || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  const visibleCards = q
+    ? sortedCards.filter(c=>c.dest.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q))
+    : sortedCards;
+  document.getElementById('filterEmpty').classList.toggle('vis', !visibleCards.length);
+  if(q) resLbl.textContent = visibleCards.length + ' z ' + n + ' ' + suffix;
+
+  grid.innerHTML = visibleCards.map((c,i)=>{
     const d   = DB[c.dest];
     const m   = META[c.dest] || {safety:3,safety_txt:'Neznámé',fh:'?',visa:'–',cur:'–'};
     const co  = calcCosts(c.dest,c.nights,c.persons);
@@ -2651,11 +2853,11 @@ function render(){
     const bestMonths = (m.best_months||'').split(',').map(s=>s.trim()).filter(Boolean);
     const ciMax = Math.max(co.f,co.h,co.food,co.svc)||1;
 
-    return `<div class="card" style="animation-delay:${i*65}ms;--card-accent-color:${d.color}66">
+    return `<article class="card" style="animation-delay:${i*65}ms;--card-accent-color:${d.color}66">
       <div class="card-hero" style="background:linear-gradient(135deg,${d.color}28 0%,${d.color}0A 50%,transparent 100%),var(--bg3)">
-        <div class="card-hero-flag">${d.flag}</div>
+        <div class="card-hero-flag" aria-hidden="true">${d.flag}</div>
         <div class="card-hero-dest">
-          <div class="dest-name">${c.dest}</div>
+          <h3 class="dest-name">${c.dest}</h3>
           <div class="dest-meta">
             <span>${c.nights} nocí</span><span>·</span>
             <span>${c.persons} ${c.persons===1?'osoba':c.persons<5?'osoby':'osob'}</span><span>·</span>
@@ -2664,7 +2866,7 @@ function render(){
         </div>
       </div>
       ${best?'<div class="ribbon">✓ Nejlevnější</div>':''}
-      <button class="btn-rm" onclick="removeCard(${c.id})" title="Odebrat">✕</button>
+      <button type="button" class="btn-rm" onclick="removeCard(${c.id})" title="Odebrat" aria-label="Odebrat ${c.dest}"><span aria-hidden="true">✕</span></button>
 
       <div class="badges">
         <span class="badge badge-vibe">${d.vibe}</span>
@@ -2737,10 +2939,10 @@ function render(){
         <div class="pills">${d.act.map(a=>`<span class="pill">${a}</span>`).join('')}</div>
 
         <div class="must-see">
-          <div class="must-see-toggle" onclick="toggleMS(this)">
-            <div class="must-see-title">📍 Co musíš vidět & zažít (${d.must_see.length} tipů)</div>
-            <span class="must-see-chevron">▼</span>
-          </div>
+          <button type="button" class="must-see-toggle" onclick="toggleMS(this)" aria-expanded="false">
+            <span class="must-see-title">📍 Co musíš vidět & zažít (${d.must_see.length} tipů)</span>
+            <span class="must-see-chevron" aria-hidden="true">▼</span>
+          </button>
           <div class="must-see-body">
             <ul class="must-see-list">
               ${d.must_see.map((t,idx)=>`<li><span class="ms-num">${idx+1}</span><span>${t}</span></li>`).join('')}
@@ -2748,13 +2950,13 @@ function render(){
           </div>
         </div>
       </div>
-    </div>`;
+    </article>`;
   }).join('');
 
-  if(n<2){ cmpSec.classList.remove('vis'); return; }
+  if(visibleCards.length<2){ cmpSec.classList.remove('vis'); return; }
   cmpSec.classList.add('vis');
 
-  cmpBody.innerHTML = [...cards]
+  cmpBody.innerHTML = [...visibleCards]
     .sort((a,b)=>calcCosts(a.dest,a.nights,a.persons).total - calcCosts(b.dest,b.nights,b.persons).total)
     .map(c=>{
       const d  = DB[c.dest];
@@ -2781,17 +2983,28 @@ document.getElementById('inDays').addEventListener('keydown', e=>{ if(e.key==='E
 function toggleMS(el){
   const body = el.nextElementSibling;
   const chev = el.querySelector('.must-see-chevron');
-  body.classList.toggle('open');
-  chev.classList.toggle('open');
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+  el.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 let sortMode = 'added';
 function setSort(mode){
   sortMode = mode;
-  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.toggle('active', b.dataset.sort===mode));
+  document.querySelectorAll('.sort-btn').forEach(b=>{
+    const on = b.dataset.sort===mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  savePrefs();
   render();
 }
 
+['selDest','selMonth','inDays','selPersons'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', ()=>{ clearFormError(); savePrefs(); });
+});
+loadPrefs();
+loadFromHash();
 render();
 </script>
 </body>
