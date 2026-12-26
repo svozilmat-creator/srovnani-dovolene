@@ -683,6 +683,79 @@ select:focus-visible,input[type=number]:focus-visible{outline:2px solid var(--go
   .must-see-body{max-height:none !important;opacity:1 !important}
   main{padding:1rem}
 }
+
+/* ══════════════════════════════════════════════
+   PŘÍSTUPNOST + POHYB – vrstva 3 (audit WCAG 2.2 AA)
+   kontrast, fokus, skrytý obsah, účelný pohyb
+   ══════════════════════════════════════════════ */
+:root{ --safe1:#E57373; } /* text úrovně 1: z 3,5:1 na 5,7:1 */
+
+/* Stuha „Nejlevnější“: bílý text měl 2,5:1 a 9px – tmavší zelená + čitelná velikost */
+.ribbon{
+  background:linear-gradient(135deg,#1E7A46,#166534);
+  font-size:.66rem;padding:.3rem .7rem;
+}
+.cheapest-badge{font-size:.66rem}
+
+/* Hledání: fokus byl jen slabý stín (outline:none z obecného pravidla) */
+input[type=search]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Skip-link: pohyb přes transform místo layout vlastnosti top */
+.skip-link{top:1rem;transform:translateY(-4.5rem);transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.skip-link:focus{transform:translateY(0)}
+
+/* Sbalený obsah nesmí číst odečítač ani brát fokus */
+.must-see-body{
+  visibility:hidden;
+  transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease-out,visibility 0s linear .38s;
+}
+.must-see-body.open{
+  visibility:visible;
+  transition:max-height .42s cubic-bezier(.22,1,.36,1),opacity .3s ease-out,visibility 0s;
+}
+.must-see-chevron{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+
+/* Pohyb: vstupy ease-out, mikrointerakce 120–250 ms, žádné transition:all
+   (all rozmazávalo i outline při tabulátoru) */
+.card{animation:up .42s cubic-bezier(.22,1,.36,1) both;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-3px)}
+.btn-add{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease-out}
+.btn-add:hover{transform:translateY(-1px)}
+.sort-btn,.btn-clear{transition:color .16s ease-out,background-color .16s ease-out,border-color .16s ease-out,transform .12s ease-out}
+.btn-copy{transition:background-color .16s ease-out,transform .12s ease-out}
+.btn-rm{transition:color .16s ease-out,background-color .16s ease-out,border-color .16s ease-out,transform .12s ease-out}
+.sort-btn:active,.btn-clear:active,.btn-copy:active,.btn-rm:active,.undo-bar button:active{transform:scale(.96)}
+.undo-bar button{transition:background-color .16s ease-out,transform .12s ease-out}
+.pill{transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.must-see-list li{transition:background-color .15s ease-out}
+select,input[type=number],input[type=search]{transition:border-color .18s ease-out,background-color .18s ease-out,box-shadow .18s ease-out}
+
+/* Dekorativní nekonečný pohyb zjemnit: vlajka se jen usadí, prázdný stav pluje míň */
+.card-hero-flag{animation:flagSettle .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes flagSettle{from{transform:translateY(-52%)}to{transform:translateY(-60%)}}
+.empty-state .ei{animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Datové proužky: růst přes transform (GPU), 450 ms místo width 600–900 ms */
+.safety-bar-fill,.ci-minibar-fill,.bar-fill{
+  transform-origin:left center;
+  animation:barGrow .45s cubic-bezier(.22,1,.36,1) both;
+  transition:none;
+}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Potvrzení akce: chyba, vrácení, kopírování, prázdný filtr – jemný nástup */
+.form-error.vis,.undo-bar.vis,.filter-empty.vis{animation:fadeSlide .26s cubic-bezier(.22,1,.36,1) both}
+.share-status:not(:empty){animation:fadeSlide .26s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+@media(prefers-reduced-motion:reduce){
+  .card-hero-flag,.empty-state .ei,.safety-bar-fill,.ci-minibar-fill,.bar-fill,
+  .form-error.vis,.undo-bar.vis,.filter-empty.vis,.share-status:not(:empty){animation:none !important}
+  .skip-link{transition:none}
+  .must-see-body,.must-see-body.open{transition:none}
+}
 </style>
 </head>
 <body>
@@ -2853,7 +2926,7 @@ function render(){
     const bestMonths = (m.best_months||'').split(',').map(s=>s.trim()).filter(Boolean);
     const ciMax = Math.max(co.f,co.h,co.food,co.svc)||1;
 
-    return `<article class="card" style="animation-delay:${i*65}ms;--card-accent-color:${d.color}66">
+    return `<article class="card" style="animation-delay:${Math.min(i,8)*40}ms;--card-accent-color:${d.color}66">
       <div class="card-hero" style="background:linear-gradient(135deg,${d.color}28 0%,${d.color}0A 50%,transparent 100%),var(--bg3)">
         <div class="card-hero-flag" aria-hidden="true">${d.flag}</div>
         <div class="card-hero-dest">
@@ -2887,7 +2960,7 @@ function render(){
       ${bestMonths.length?`<div class="months-row"><span class="months-label">✦ Nejlepší měsíce</span>${bestMonths.map(mo=>`<span class="month-chip">${mo}</span>`).join('')}</div>`:''}
 
       <div class="weather-box">
-        <div class="weather-icon">${wth.icon}</div>
+        <div class="weather-icon" aria-hidden="true">${wth.icon}</div>
         <div class="weather-info">
           <div class="weather-month-lbl">Počasí – ${mn}</div>
           <div class="weather-temp">${wth.temp}</div>
@@ -2899,19 +2972,19 @@ function render(){
         <div class="cost-section-title">Rozpad nákladů</div>
 
         <div class="ci">
-          <span class="ci-lbl"><span class="ci-ico">✈️</span>Letenky (${c.persons}×)</span>
+          <span class="ci-lbl"><span class="ci-ico" aria-hidden="true">✈️</span>Letenky (${c.persons}×)</span>
           <div class="ci-right"><div class="ci-val">${kc(co.f)} <span class="ci-eur">${eu(co.f)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.f/ciMax*100)}%"></div></div></div>
         </div>
         <div class="ci">
-          <span class="ci-lbl"><span class="ci-ico">🏨</span>Ubytování (${c.nights}n, ${Math.ceil(c.persons/2)} pok.)</span>
+          <span class="ci-lbl"><span class="ci-ico" aria-hidden="true">🏨</span>Ubytování (${c.nights}n, ${Math.ceil(c.persons/2)} pok.)</span>
           <div class="ci-right"><div class="ci-val">${kc(co.h)} <span class="ci-eur">${eu(co.h)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.h/ciMax*100)}%"></div></div></div>
         </div>
         <div class="ci">
-          <span class="ci-lbl"><span class="ci-ico">🍽️</span>Jídlo & pití (${c.persons}× ${c.nights}d)</span>
+          <span class="ci-lbl"><span class="ci-ico" aria-hidden="true">🍽️</span>Jídlo & pití (${c.persons}× ${c.nights}d)</span>
           <div class="ci-right"><div class="ci-val">${kc(co.food)} <span class="ci-eur">${eu(co.food)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.food/ciMax*100)}%"></div></div></div>
         </div>
         <div class="ci">
-          <span class="ci-lbl"><span class="ci-ico">🎟️</span>Doprava, vstupné, služby</span>
+          <span class="ci-lbl"><span class="ci-ico" aria-hidden="true">🎟️</span>Doprava, vstupné, služby</span>
           <div class="ci-right"><div class="ci-val">${kc(co.svc)} <span class="ci-eur">${eu(co.svc)}</span></div><div class="ci-minibar"><div class="ci-minibar-fill" style="width:${Math.round(co.svc/ciMax*100)}%"></div></div></div>
         </div>
 
@@ -2929,7 +3002,7 @@ function render(){
         </div>
         <div class="ppd">Na osobu / den: <b style="color:var(--ink2)">${kc(ppd)}</b> ${eu(ppd)}</div>
 
-        ${m.lang_tip?`<div class="lang-tip"><span class="lang-tip-ico">💬</span><span>${m.lang_tip}</span></div>`:''}
+        ${m.lang_tip?`<div class="lang-tip"><span class="lang-tip-ico" aria-hidden="true">💬</span><span>${m.lang_tip}</span></div>`:''}
 
         <div class="comment">
           <div class="comment-lbl">✦ Co čekat</div>
@@ -2939,7 +3012,7 @@ function render(){
         <div class="pills">${d.act.map(a=>`<span class="pill">${a}</span>`).join('')}</div>
 
         <div class="must-see">
-          <button type="button" class="must-see-toggle" onclick="toggleMS(this)" aria-expanded="false">
+          <button type="button" class="must-see-toggle" onclick="toggleMS(this)" aria-expanded="false" aria-label="Co musíš vidět a zažít – ${c.dest}">
             <span class="must-see-title">📍 Co musíš vidět & zažít (${d.must_see.length} tipů)</span>
             <span class="must-see-chevron" aria-hidden="true">▼</span>
           </button>
